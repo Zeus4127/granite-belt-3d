@@ -356,7 +356,7 @@ body[data-page=quote] .ph{min-height:0!important;display:block}
 @media (max-width:1000px){.ap-ph{min-height:220px!important}}
 @media (max-width:760px){.ap-how,.ap-go{grid-template-columns:minmax(0,1fr)}.ap-go a{min-height:0}.ap-c{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px}.ap-c svg{grid-row:span 2}.ap-c ol{grid-column:2}.ap-ph{min-height:150px!important}}
 .np-fig{position:relative;margin:0;border-radius:26px;overflow:hidden;aspect-ratio:16/9;align-self:start;background:#2D5162;box-shadow:0 26px 60px rgba(16,40,52,.22)}
-.np-fig .np-ill{position:absolute;inset:0;width:100%;height:100%}
+.np-fig .np-ill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .np-fig .chip{position:absolute;left:14px;top:14px}
 .np-pts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
 .np-pts li{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600;color:var(--gb-ink)}.np-pts li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gb-acc)}.np-pts{gap:6px 18px}
@@ -398,10 +398,7 @@ body[data-page=quote] .ph{min-height:0!important;display:block}
 <ul class="np-pts"><li>Coming later</li><li>Made to order</li></ul>
 <div class="np-cta"><a class="btn" href="quote.html?about=laser">Ask about engraving</a><a class="btn ghost" href="shop.html">Browse 3D prints</a></div>
 </div>
-<figure class="np-fig"><svg class="np-ill" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="400" height="225" fill="#2D5162"/><path d="M0 166h400v59H0z" fill="#22414F"/>
-<rect x="70" y="92" width="260" height="78" rx="8" fill="#C9A679"/><path d="M78 110q120-8 244 0M78 130q120 6 244-2M78 150q120-6 244 2" stroke="#B48D5E" stroke-width="2" fill="none"/>
-<text x="200" y="142" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-style="italic" fill="#5B3A1E">Your name</text><path d="M120 156h160" stroke="#5B3A1E" stroke-width="2"/>
-<rect x="268" y="22" width="70" height="36" rx="6" fill="#16232A"/><rect x="282" y="58" width="18" height="10" fill="#3A4A52"/><path d="M291 68 L296 124" stroke="#F2C3A4" stroke-width="3"/><path d="M291 68 L296 124" stroke="#fff" stroke-width="1"/><circle cx="296" cy="125" r="7" fill="#F2C3A4" opacity=".6"/><circle cx="296" cy="125" r="3" fill="#fff"/><path d="M250 38h100" stroke="#3A4A52" stroke-width="6" stroke-linecap="round"/></svg><span class="chip c1"><i></i>Drawing until our own photos go in</span></figure>
+<figure class="np-fig"><img class="np-ill" src="m/laser_coaster_2400.webp" alt="Free stock photo: a laser engraving words onto a wooden coaster" width="2400" height="1600" fetchpriority="high"><span class="chip c1"><i></i>Stock photo, not our work yet</span></figure>
 </div></section>
 <section class="ap-band"><div class="wrap">
 <div class="sh"><div><span class="k">How it will work</span><h2>Send it, see it, then we make it.</h2></div><p>The same way as a 3D print quote: nothing is made until you say yes.</p></div>
@@ -422,7 +419,7 @@ body[data-page=quote] .ph{min-height:0!important;display:block}
 <div class="fa"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M16 3 27 9v14l-11 6L5 23V9z" stroke-linejoin="round"/><path d="M10 13.5h12M10 18h12M12.5 22.5h7M12.5 9.2h7"/></svg>Granite Belt 3D</a><p>3D printing, scanning and replacement parts. Garden concrete and laser engraving coming. Stanthorpe QLD 4380. Prints posted Australia-wide.</p></div>
 <div class="fl"><a href="shop.html">Catalogue</a><a href="concrete.html">Garden concrete</a><a href="laser.html">Laser engraving</a><a href="custom.html">Custom parts</a><a href="prices.html">Plastics and prices</a><a href="printer.html">The printer</a><a href="quote.html">Get a quote</a><a href="app.html">Get the app</a></div>
 <p class="fc"><span>Phone and email: coming with launch</span><span>Print studio visits by appointment</span></p>
-</div><p class="wrap fb2">Every catalogue design is licensed for selling prints, with licence and credit details linked on each item. Photos and video are free stock from Pexels until our own go in. Concrete and laser pictures are drawings.</p></footer>
+</div><p class="wrap fb2">Every catalogue design is licensed for selling prints, with licence and credit details linked on each item. Photos and video are free stock from Pexels until our own go in.</p></footer>
 <a class="qbar" href="quote.html?about=laser">Ask about engraving <span>No prices yet</span></a>
 <button id="opt-btn" type="button" aria-controls="opt">Design options</button>
 <div id="opt" hidden role="dialog" aria-label="Design options">
