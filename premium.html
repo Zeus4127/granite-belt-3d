@@ -1058,9 +1058,14 @@ body:has(#view>.flt) .pm-lead-wrap .sconsole { width: 100% !important; margin-to
 <span class="pm-eyebrow">Active paid commercial licence · Separate from free catalogue</span>
 <h1 id="ph-t">Premium licensed models, printed to order.</h1>
 <p class="lead" id="ph-p"><b data-total>466</b> articulated Cinderwing3D dragons, crystal eggs and creatures printed in Stanthorpe on our Bambu Lab X2D. Physical prints only (no digital file downloads), quoted to your size and colours.</p>
-<form class="srch" id="srch" role="search"><input id="q" type="search" placeholder="Search, e.g. dragon or egg" aria-label="Search premium models"><button class="btn" type="submit">Search</button></form>
+<form class="srch" id="srch" role="search"><input id="q" type="search" placeholder="Search dragons or eggs" aria-label="Search premium models"><button class="btn" type="submit">Search</button></form>
 </div>
 <div class="pm-spot" id="pm-spot" aria-label="Featured Cinderwing3D prints"></div>
+<div class="pm-tiers" aria-label="How custom sizing and quoting works">
+<div class="pm-tier"><b>1. Pick any of 466 models</b><span>Articulated dragons, crystal eggs, hatchlings &amp; woodland creatures printed under active Cinderwing3D licence.</span></div>
+<div class="pm-tier"><b>2. Choose scale &amp; silk colours</b><span>Scaled from palm size (15 cm) to full desk length (65 cm+) in 1 to 4 silk or matte colours on our Bambu Lab X2D.</span></div>
+<div class="pm-tier"><b>3. $15 set-up + plastic + print hours</b><span>Because size and extra plastic colours add printing hours, we confirm your exact fixed price in 1 working day before printing.</span></div>
+</div>
 </div></header>
 <section class="b-stone shop"><div class="wrap">
 <div class="secs" id="secs" role="group" aria-label="Premium model sections"></div>
@@ -1073,7 +1078,7 @@ body:has(#view>.flt) .pm-lead-wrap .sconsole { width: 100% !important; margin-to
 <div class="fa"><a class="logo" href="index.html"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M16 3 27 9v14l-11 6L5 23V9z" stroke-linejoin="round"/><path d="M10 13.5h12M10 18h12M12.5 22.5h7M12.5 9.2h7"/></svg>Granite Belt 3D</a><p>3D printing, scanning and replacement parts. Garden concrete and laser engraving coming. Stanthorpe QLD 4380. Prints posted Australia-wide.</p></div>
 <div class="fl"><a href="shop.html">Catalogue</a><a href="premium.html">Premium models</a><a href="concrete.html">Garden concrete</a><a href="laser.html">Laser engraving</a><a href="preorder.html">Pre-order</a><a href="custom.html">Custom parts</a><a href="prices.html">Plastics and prices</a><a href="printer.html">The printer</a><a href="quote.html">Get a quote</a><a href="app.html">Get the app</a></div>
 <p class="fc"><a href="mailto:granitebelt3d@gmail.com">granitebelt3d@gmail.com</a><a href="tel:+61418151495">0418 151 495</a><span>Print studio visits by appointment</span></p>
-</div><p class="wrap fb2">Premium models are printed in Stanthorpe by Granite Belt 3D under active paid commercial memberships (starting with Cinderwing3D on Thangs) and kept separate from our free open-licence catalogue. Digital 3D files are never sold or shared.</p></footer>
+</div><p class="wrap fb2">Premium models are printed in Stanthorpe by Granite Belt 3D under active paid commercial memberships (starting with Cinderwing3D) and kept separate from our free open-licence catalogue. Digital 3D files are never sold or shared.</p></footer>
 <a class="qbar" href="quote.html">Get a quote <span>Fixed price in 1 working day</span></a>
 <button id="opt-btn" type="button" aria-controls="opt">Design options</button>
 <div id="opt" hidden role="dialog" aria-label="Design options">
@@ -1110,7 +1115,7 @@ var T=t=>{let e=Math.floor(t/j),a=t%j;return`background-image:url(m/pm/s${e}.web
 var cardImgStyle=item=>item.our_photo?`background-image:url(${encodeURI(item.our_photo)});background-size:cover;background-position:center`:T(item.sprite_idx);
 var gbSl=t=>String(t).toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
-var _=`<details class="lic"><summary>About our Premium Models commercial licence</summary><p>Every model in this section comes from a paid commercial membership Ryan actively holds (currently Cinderwing3D on Thangs) and is kept strictly separate from our 10,508 free open-licence catalogue. We sell physical 3D prints made in Stanthorpe on our Bambu Lab X2D — digital 3D model files are never sold, shared or offered for download. If a membership ever ends, its listings come off the same day.</p></details>`;
+var _=`<details class="lic"><summary>About our Premium Models commercial licence</summary><p>Every model in this section comes from a paid commercial membership Ryan actively holds (currently Cinderwing3D on Thangs) and is kept strictly separate from our 13,012 free open-licence catalogue. We sell physical 3D prints made in Stanthorpe on our Bambu Lab X2D — digital 3D model files are never sold, shared or offered for download. If a membership ever ends, its listings come off the same day.</p></details>`;
 
 var pmTY=[
   ["Crystal & gem dragons",/crystal|gem|diamond|treasure|amethyst|quartz|opal/i],
@@ -1279,7 +1284,7 @@ function G0(){
 function z(idx, posInRow){
   let e=c[idx];
   let bdg = (typeof posInRow==="number") ? (posInRow<2?"Top Pick":(e.badge==="Top Pick"?"Articulated":e.badge)) : e.badge;
-  return `<article class="it"><button type="button" class="im" data-v="${idx}" style="${cardImgStyle(e)}" aria-label="View ${m(e.name)}"></button><h3 title="${m(e.name)}">${m(e.name)}</h3><p class="sc"><b>${m(bdg)}</b></p><p class="m">${m(e.spec)}</p><a class="it-cr" href="${m(e.url)}" target="_blank" rel="noopener">Design by ${m(e.designer_name)} · Licensed</a><div class="row"><span class="pm-q">Priced to size</span><button type="button" data-o="${idx}">Quote</button></div></article>`;
+  return `<article class="it"><button type="button" class="im" data-v="${idx}" style="${cardImgStyle(e)}" aria-label="View ${m(e.name)}"></button><h3 title="${m(e.name)}">${m(e.name)}</h3><p class="sc"><b>${m(bdg)}</b></p><p class="m">${m(e.spec)}</p><a class="it-cr" href="${m(e.url)}" target="_blank" rel="noopener">Design by ${m(e.designer_name)} · Licensed</a><div class="row"><span class="pm-q">$15 + print</span><button type="button" data-o="${idx}">Quote</button></div></article>`;
 }
 
 function U(t,e,a){
@@ -1345,7 +1350,7 @@ function ae(){
   let r2=pick6(it=>it.section==="eggs-hatchlings"||it.section==="baby-dragons");
   let r3=pick6(it=>it.section==="woodland-creatures"||it.section==="ocean-creatures"||it.section==="seasonal-fidgets");
 
-  P.innerHTML=`<div class="lh"><div><h2>Browse licensed collections</h2><p>All ${c.length.toLocaleString("en-AU")} licensed Cinderwing3D designs sorted into six collections, with search and filters for creature, size, occasion and finish.</p></div></div><div class="big gb-big">${E.map(e=>`<div class="bt"><a class="ims" href="#${e.k}" aria-label="${m(e.n)}"><i class="pm-one" style="${T(e.cover[0])}"></i></a><div><h3><a href="#${e.k}">${m(e.n)}</a></h3><span class="gb-cnt">${e.c.toLocaleString("en-AU")} models →</span><span class="gb-subs">${e.subs.slice(0,4).map(a=>`<a href="#${e.k}/${gbSl(a[0])}">${m(a[0])}</a>`).join("")}</span></div></div>`).join("")}</div><button type="button" class="gb-sec-more" onclick="this.previousElementSibling.classList.add('show-all-9')">Show all ${E.length} sections &darr;</button><div class="pop-tabs-bar"><div><h2 style="font-size:clamp(20px,2.4vw,28px);margin:0">Popular licensed picks</h2></div><div class="pop-tabs" role="tablist" aria-label="Popular premium groups"><button type="button" role="tab" aria-selected="true" data-poptab="p1">Dragons</button><button type="button" role="tab" aria-selected="false" data-poptab="p2">Eggs &amp; minis</button><button type="button" role="tab" aria-selected="false" data-poptab="p3">Creatures</button></div></div><div class="pop-pane" data-poppane="p1">${popBlock("articulated-dragons",r1,"Articulated dragon favourites","Full-size crystal, winged and botanical dragons printed in multi-colour silk or matte plastic.","See all dragons")}</div><div class="pop-pane" data-poppane="p2" hidden>${popBlock("eggs-hatchlings",r2,"Eggs, hatchlings & pocket minis","Threaded crystal eggs, poseable hatchlings and pocket tadlings.","See eggs & hatchlings")}</div><div class="pop-pane" data-poppane="p3" hidden>${popBlock("woodland-creatures",r3,"Woodland, sea & seasonal favourites","Flexi reptiles, woodland critters, sea dragons and mechanical clicker fidgets.","See all creatures")}</div>${_}`;
+  P.innerHTML=`<div class="lh"><div><h2>Browse licensed collections</h2><p>All ${c.length.toLocaleString("en-AU")} licensed Cinderwing3D designs sorted into six collections — select any collection to browse sub-categories and filter by creature, size, occasion or finish.</p></div></div><div class="big gb-big">${E.map((e,si)=>`<div class="bt"><a class="ims" href="#${e.k}" aria-label="${m(e.n)}"><img class="pm-one-img" src="m/pm/cov_${si}.webp" alt="${m(e.n)}" loading="lazy"></a><div><h3><a href="#${e.k}">${m(e.n)}</a></h3><span class="gb-cnt">${e.c.toLocaleString("en-AU")} models →</span><span class="gb-subs">${e.subs.slice(0,4).map(a=>`<a href="#${e.k}/${gbSl(a[0])}">${m(a[0])}</a>`).join("")}</span></div></div>`).join("")}</div><button type="button" class="gb-sec-more" onclick="this.previousElementSibling.classList.add('show-all-9')">Show all ${E.length} sections &darr;</button><div class="pop-tabs-bar"><div><h2 style="font-size:clamp(20px,2.4vw,28px);margin:0">Popular licensed picks</h2></div><div class="pop-tabs" role="tablist" aria-label="Popular premium groups"><button type="button" role="tab" aria-selected="true" data-poptab="p1">Dragons</button><button type="button" role="tab" aria-selected="false" data-poptab="p2">Eggs &amp; minis</button><button type="button" role="tab" aria-selected="false" data-poptab="p3">Creatures</button></div></div><div class="pop-pane" data-poppane="p1">${popBlock("articulated-dragons",r1,"Articulated dragon favourites","Full-size crystal, winged and botanical dragons printed in multi-colour silk or matte plastic.","See all dragons")}</div><div class="pop-pane" data-poppane="p2" hidden>${popBlock("eggs-hatchlings",r2,"Eggs, hatchlings & pocket minis","Threaded crystal eggs, poseable hatchlings and pocket tadlings.","See eggs & hatchlings")}</div><div class="pop-pane" data-poppane="p3" hidden>${popBlock("woodland-creatures",r3,"Woodland, sea & seasonal favourites","Flexi reptiles, woodland critters, sea dragons and mechanical clicker fidgets.","See all creatures")}</div>${_}`;
 
   P.querySelectorAll(".gb-pop").forEach(G=>{
     let k=getComputedStyle(G).gridTemplateColumns.split(" ").length;
@@ -1520,7 +1525,7 @@ fetch("data/premium_models.json").then(r=>r.json()).then(data=>{
   window._pmSpotIds=spots;
   let spotEl=n("#pm-spot");
   if(spotEl){
-    spotEl.innerHTML=spots.map(idx=>`<a href="#${c[idx].section}" data-spot="${idx}" style="${cardImgStyle(c[idx])}" aria-label="Preview ${m(c[idx].name)}"><span><b>${m(c[idx].name)}</b></span></a>`).join("");
+    spotEl.innerHTML=spots.map((idx,si)=>`<a href="#${c[idx].section}" data-spot="${idx}" aria-label="Preview ${m(c[idx].name)}"><img src="m/pm/spot_${si}.webp" alt="${m(c[idx].name)}" loading="eager"><span><b>${m(c[idx].name)}</b></span></a>`).join("");
   }
 
   V.innerHTML='<a href="#all">All sections</a>'+E.map(s=>`<a href="#${s.k}">${m(s.n)}<small>${s.c.toLocaleString("en-AU")}</small></a>`).join("");
@@ -1689,5 +1694,94 @@ fetch("data/premium_models.json").then(r=>r.json()).then(data=>{
 </style><style id="gb-ft-phone-r3">
 @media (max-width:620px){
   .ft2 .fa p{display:block!important;font-size:12.5px!important;line-height:1.35!important;margin:4px 0 2px!important;color:#d5e1e6!important}
+}
+</style><style id="gb-pm-trueaspect-r4">
+.pm-spot a img, #view .gb-big .bt > .ims img.pm-one-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+  border-radius: inherit;
+}
+@media (max-width: 640px) {
+  #view .it .im { aspect-ratio: 1 / 1 !important; }
+  body.gb-land #view .gb-pop .it:nth-child(n+5) { display: none !important; }
+}
+</style><style id="gb-pm-all6-390">
+@media (max-width: 640px) {
+  body.gb-land #view .gb-big .bt,
+  body.gb-land #view .gb-big .bt:nth-child(n+5) { display: flex !important; }
+  body.gb-land #view .gb-big .bt > .ims,
+  body.gb-land #view .gb-big .bt > .ims img.pm-one-img { height: 54px !important; min-height: 54px !important; }
+  body.gb-land #view .gb-pop .it:nth-child(n+3) { display: none !important; }
+}
+</style><style id="gb-pm-r5">
+.pm-spot, .pm-spot a, .pm-tiers, .pm-tier { min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important; }
+.pm-spot a { position: relative !important; overflow: hidden !important; background-image: none !important; }
+.pm-spot a img { width: 100% !important; max-width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important; }
+.pm-spot a span { position: absolute !important; z-index: 2 !important; }
+body:has(#view>.flt) .pm-tiers { display: none !important; }
+.pm-tiers {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+.pm-tier {
+  background-color: rgba(13, 39, 46, .74);
+  border: 1px solid rgba(243, 199, 155, .28);
+  border-radius: 14px;
+  padding: 11px 14px;
+  color: #EAF2F4;
+}
+.pm-tier b {
+  display: block;
+  font: 800 13.5px/1.25 var(--fd);
+  color: #F3C79B;
+  margin-bottom: 3px;
+}
+.pm-tier span {
+  display: block;
+  font: 500 12.6px/1.38 var(--fb);
+  color: #DCE8EB;
+}
+@media (max-width: 980px) {
+  .pm-tiers { grid-template-columns: 1fr; gap: 7px; }
+  .pm-tier { padding: 9px 12px; }
+}
+@media (max-width: 640px) {
+  .pm-tiers { gap: 6px; margin-top: 2px; }
+  .pm-tier { padding: 8px 10px; border-radius: 11px; }
+  .pm-tier b { font-size: 12.8px; margin-bottom: 1px; }
+  .pm-tier span { font-size: 12.2px; line-height: 1.3; }
+  /* Show 2 crisp popular cards on phone landing so height stays ~2.95 screens with the new 3-step showcase guide */
+  body.gb-land #view .gb-pop .it:nth-child(n+3) { display: none !important; }
+}
+</style><style id="gb-pm-r6">
+@media (max-width: 640px) {
+  .pm-spot { grid-template-rows: 88px !important; min-height: 88px !important; }
+  .pm-spot a span {
+    display: block !important;
+    left: 4px !important;
+    bottom: 4px !important;
+    max-width: calc(100% - 8px) !important;
+    padding: 2px 6px !important;
+    border-radius: 6px !important;
+    background-color: rgba(14, 38, 45, .86) !important;
+  }
+  .pm-spot a span b {
+    font-size: 12px !important;
+    line-height: 1.15 !important;
+    display: block !important;
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+  body.gb-land #view .gb-big .bt > .ims,
+  body.gb-land #view .gb-big .bt > .ims img.pm-one-img {
+    height: 76px !important;
+    min-height: 76px !important;
+  }
 }
 </style></body></html>
