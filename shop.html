@@ -2173,4 +2173,671 @@ a.gb-open:hover { background: #1c5a68; }
   if (vw) new MutationObserver(addMoreBtn).observe(vw, { childList: true });
   addMoreBtn();
 })();
-</script><!-- V8_MOBILE_FIX_END --></body></html>
+</script><!-- V8_MOBILE_FIX_END --><!-- V9_CURATED_WALL_START --><style id="v9-curated-css">
+/* 1. Cut the 10 pointless filter dropdowns — keep ONLY the 6 useful filters (Results, Section, Guide price, Maker rating, Plastic, Build size) */
+#view > .flt > .pk:has(select[data-f="wf"]),
+#view > .flt > .pk:has(select[data-f="oc"]),
+#view > .flt > .pk:has(select[data-f="ft"]),
+#view > .flt > .pk:has(select[data-f="th"]),
+#view > .flt > .pk:has(select[data-f="rm"]),
+#view > .flt > .pk:has(select[data-f="gi"]),
+#view > .flt > .pk:has(select[data-f="co"]),
+#view > .flt > .pk:has(select[data-f="tm"]),
+#view > .flt > .pk:has(select[data-f="mk"]),
+#view > .flt > .pk:has(select[data-f="nw"]),
+#view > .flt > .v8-mflt {
+  display: none !important;
+}
+@media (min-width: 1000px) {
+  html body #view > .flt > .pk:nth-of-type(n+5) {
+    display: flex !important;
+  }
+  html body #view > .flt > .pk:has(select[data-f="wf"]),
+  html body #view > .flt > .pk:has(select[data-f="oc"]),
+  html body #view > .flt > .pk:has(select[data-f="ft"]),
+  html body #view > .flt > .pk:has(select[data-f="th"]),
+  html body #view > .flt > .pk:has(select[data-f="rm"]),
+  html body #view > .flt > .pk:has(select[data-f="gi"]),
+  html body #view > .flt > .pk:has(select[data-f="co"]),
+  html body #view > .flt > .pk:has(select[data-f="tm"]),
+  html body #view > .flt > .pk:has(select[data-f="mk"]),
+  html body #view > .flt > .pk:has(select[data-f="nw"]) {
+    display: none !important;
+  }
+  html body #view > .flt {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+}
+@media (min-width: 1000px) and (max-width: 1279px) {
+  html body #view > .flt {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* 2. Hide legacy 12-card showcase when V9 Curated Photo-Wall is active */
+.sc3-wrap { display: none !important; }
+
+/* 3. Option A: MakerWorld-Style Curated Photo-Wall Gallery (leads Catalogue landing) */
+.v9-wall {
+  margin: 0 0 22px;
+  background: #FAF5EC;
+  border: 1.5px solid rgba(20, 67, 78, .18);
+  border-radius: 22px;
+  padding: 20px 22px 22px;
+  box-shadow: 0 14px 36px -24px rgba(16, 40, 52, .28);
+}
+.v9-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  margin-bottom: 14px;
+}
+.v9-head h2 {
+  margin: 0;
+  font-family: var(--fd, "Space Grotesk", sans-serif);
+  font-size: clamp(24px, 2.5vw, 32px);
+  line-height: 1.1;
+  color: #16232A;
+}
+.v9-head p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #3F5356;
+}
+.v9-srch {
+  flex: 0 1 300px;
+  min-width: 210px;
+  display: flex;
+}
+.v9-srch input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(20, 67, 78, .28);
+  background: #fff;
+  color: #16232A;
+  font: 600 14px var(--fb, Manrope, sans-serif);
+}
+.v9-srch input:focus {
+  outline: 2px solid #8E3B2F;
+  outline-offset: 1px;
+}
+
+/* Category tabs — crisp 5x2 even grid on desktop/tablet (Rule 0b Even Rows) */
+.v9-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.v9-tab {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(20, 67, 78, .22);
+  background: #fff;
+  color: #16232A;
+  font: 700 13.5px/1 var(--fb, Manrope, sans-serif);
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.v9-tab:hover { background: #EDF5F9; border-color: #215870; }
+.v9-tab[aria-selected="true"] {
+  background: #1B4B5A;
+  border-color: #1B4B5A;
+  color: #fff;
+}
+.v9-tab small {
+  font-family: var(--mono, monospace);
+  font-size: 12px;
+  opacity: .82;
+  margin-left: 5px;
+}
+
+/* Licence segmented toggle + plain-English explanation */
+.v9-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(20, 67, 78, .12);
+}
+.v9-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.v9-pill {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(20, 67, 78, .22);
+  background: #fff;
+  color: #16232A;
+  font: 700 13px/1 var(--fb, Manrope, sans-serif);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.v9-pill[aria-pressed="true"] {
+  background: #8E3B2F;
+  border-color: #8E3B2F;
+  color: #fff;
+}
+.v9-note {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3F5356;
+}
+
+/* 4:3 Photo-Wall Grid */
+.v9-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.v9-card {
+  background: #fff;
+  border: 1px solid rgba(20, 67, 78, .14);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 22px -16px rgba(16, 40, 52, .35);
+  transition: transform .18s;
+}
+.v9-card:hover { transform: translateY(-2px); }
+.v9-pic {
+  aspect-ratio: 4 / 3;
+  background: #E8E1D5;
+  overflow: hidden;
+}
+.v9-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.v9-body {
+  padding: 12px 13px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.v9-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.v9-b-sell {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #DCEEE8;
+  border: 1px solid #1E6B58;
+  color: #124C3E;
+  font: 700 12px/1.15 var(--fb, Manrope, sans-serif);
+}
+.v9-b-pers {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #EFE5D4;
+  border: 1px solid #9E4229;
+  color: #84331D;
+  font: 700 12px/1.15 var(--fb, Manrope, sans-serif);
+}
+.v9-title {
+  margin: 0;
+  font: 700 15px/1.28 var(--fb, Manrope, sans-serif);
+  color: #16232A;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.56em;
+}
+.v9-maker {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: #4A5A62;
+}
+.v9-acts {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  gap: 7px;
+}
+.v9-sv {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 99px;
+  border: 1.5px solid #1B4B5A;
+  background: #fff;
+  color: #1B4B5A;
+  font: 700 13px/1 var(--fb, Manrope, sans-serif);
+  cursor: pointer;
+}
+.v9-sv.on {
+  background: #1B4B5A;
+  color: #fff;
+}
+.v9-cta {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font: 700 13px/1 var(--fb, Manrope, sans-serif);
+  background: #1B4B5A;
+  color: #fff;
+  white-space: nowrap;
+}
+.v9-cta.v9-ord { background: #8E3B2F; }
+.v9-cta:hover { filter: brightness(1.08); }
+
+.v9-more-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+.v9-more-btn {
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 99px;
+  border: 0;
+  background: #1B4B5A;
+  color: #fff;
+  font: 700 14px/1 var(--fb, Manrope, sans-serif);
+  cursor: pointer;
+}
+.v9-more-btn:hover { background: #143A46; }
+.v9-count-txt {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #3F5356;
+}
+.v9-empty {
+  grid-column: 1 / -1;
+  padding: 28px 16px;
+  text-align: center;
+  background: #fff;
+  border-radius: 14px;
+  color: #3F5356;
+  font-weight: 600;
+}
+
+/* 4. Collapsible Archive Wrapper (preserves all 24 existing sections & 30,048 designs cleanly below) */
+.v9-arch {
+  margin: 0 0 18px;
+  background: #FAF5EC;
+  border: 1.5px solid rgba(20, 67, 78, .2);
+  border-radius: 18px;
+  padding: 4px 18px;
+}
+.v9-arch > summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font: 800 16px/1.25 var(--fd, "Space Grotesk", sans-serif);
+  color: #16232A;
+}
+.v9-arch > summary::-webkit-details-marker { display: none; }
+.v9-arch > summary span.v9-ar-sub {
+  font: 600 13px/1 var(--fb, Manrope, sans-serif);
+  color: #8E3B2F;
+  margin-left: auto;
+}
+.v9-arch[open] { padding-bottom: 18px; }
+.v9-arch .v3-grid20 { margin-top: 12px; }
+
+@media (max-width: 1199px) {
+  body.gb-land .tmos { height: 100px !important; }
+  body.gb-land .sconsole { margin-top: -36px !important; padding: 16px 20px !important; }
+  .v9-wall { padding: 14px 16px 14px; margin-bottom: 12px; }
+  .v9-head { margin-bottom: 8px; }
+  .v9-tabs { margin-bottom: 8px; }
+  .v9-bar { margin-bottom: 10px; padding-bottom: 8px; }
+  .v9-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .v9-body { padding: 9px 10px 9px; gap: 4px; }
+  .v9-title { min-height: 0; }
+  .v9-more-wrap { margin-top: 10px; }
+}
+@media (max-width: 720px) {
+  body.gb-land .tmos { height: 64px !important; }
+  body.gb-land .sconsole { margin-top: -24px !important; padding: 14px 14px 14px !important; }
+  body.gb-land .sconsole .v3-jump { display: none !important; }
+  body.gb-land .sconsole .lead { display: none !important; }
+  .v9-wall { padding: 14px 12px 16px; border-radius: 16px; }
+  .v9-head { gap: 8px; margin-bottom: 10px; }
+  .v9-head h2 { font-size: 22px; }
+  .v9-srch { flex: 1 1 100%; min-width: 0; }
+  .v9-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .v9-tab { flex: none; padding: 0 13px; font-size: 13px; }
+  .v9-bar { gap: 8px; margin-bottom: 12px; padding-bottom: 10px; }
+  .v9-pill { padding: 0 11px; font-size: 12.5px; }
+  .v9-note { font-size: 12px; }
+  .v9-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .v9-body { padding: 9px 9px 10px; gap: 5px; }
+  .v9-title { font-size: 13.5px; }
+  .v9-acts { gap: 5px; padding-top: 6px; }
+  .v9-sv { padding: 0 9px; font-size: 12px; }
+  .v9-cta { padding: 0 8px; font-size: 12px; }
+  .v9-arch { padding: 4px 12px; }
+  .v9-arch > summary { font-size: 14.5px; }
+}
+</style>
+<script id="v9-curated-js">
+(function(){
+  var DATA = null;
+  var loading = false;
+  function initLimit() {
+    return window.innerWidth < 721 ? 4 : (window.innerWidth < 1200 ? 6 : 8);
+  }
+  var state = { cat: 'all', lic: 'all', g: 'all', q: '', limit: initLimit() };
+  var CATS = [
+    { id: 'all', label: 'Trending' },
+    { id: 'christmas', label: 'Christmas' },
+    { id: 'wow', label: 'WOW Builds' },
+    { id: 'huge', label: 'Huge Builds' },
+    { id: 'sculptures', label: 'Sculptures' },
+    { id: 'lamps', label: 'Lamps & Home' },
+    { id: 'knives', label: 'Utility Knives' },
+    { id: 'flexi', label: 'Dragons & Flexi' },
+    { id: 'tools', label: 'Tools & Tech' },
+    { id: 'saved', label: 'Saved Prints' }
+  ];
+
+  function getSavedMap() {
+    try { return JSON.parse(localStorage.getItem('gb_saved_v1') || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+  function toggleSaved(it) {
+    var m = getSavedMap();
+    var k = 'cur_' + it.id;
+    if (m[k]) delete m[k];
+    else m[k] = { id: k, t: it.t, u: it.u, m: it.m, s: it.s };
+    try { localStorage.setItem('gb_saved_v1', JSON.stringify(m)); } catch (e) {}
+    renderCards();
+  }
+  function isSaved(id) {
+    var m = getSavedMap();
+    return !!m['cur_' + id];
+  }
+  function savedCuratedCount() {
+    if (!DATA) return 0;
+    var m = getSavedMap();
+    var n = 0;
+    for (var i = 0; i < DATA.length; i++) if (m['cur_' + DATA[i].id]) n++;
+    return n;
+  }
+  function esc(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function filtered(ignoreLic) {
+    if (!DATA) return [];
+    var q = state.q.trim().toLowerCase();
+    var m = state.cat === 'saved' ? getSavedMap() : null;
+    return DATA.filter(function(it) {
+      if (state.cat === 'saved') {
+        if (!m['cur_' + it.id]) return false;
+      } else if (state.cat === 'tools') {
+        if (it.cat !== 'tools' && it.cat !== 'gadgets') return false;
+      } else if (state.cat !== 'all' && it.cat !== state.cat) {
+        return false;
+      }
+      if (state.g === 'guys' && it.g !== 'guys' && it.g !== 'both') return false;
+      if (state.g === 'girls' && it.g !== 'girls' && it.g !== 'both') return false;
+      if (!ignoreLic) {
+        if (state.lic === 'sell' && !it.s) return false;
+        if (state.lic === 'pers' && it.s) return false;
+      }
+      if (q) {
+        var hay = (it.t + ' ' + it.m + ' ' + it.cat).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderCards() {
+    var wall = document.getElementById('v9-wall');
+    if (!wall || !DATA) return;
+
+    // Update category tab counts & active state
+    var savN = savedCuratedCount();
+    wall.querySelectorAll('.v9-tab').forEach(function(b) {
+      var cid = b.getAttribute('data-v9c');
+      b.setAttribute('aria-selected', cid === state.cat ? 'true' : 'false');
+      var sm = b.querySelector('small');
+      if (sm && cid === 'saved') sm.textContent = savN;
+    });
+
+    // Compute live licence counts for current category + search
+    var base = filtered(true);
+    var sellN = 0, persN = 0;
+    for (var i = 0; i < base.length; i++) {
+      if (base[i].s) sellN++; else persN++;
+    }
+    var pAll = wall.querySelector('[data-v9l="all"]');
+    var pSell = wall.querySelector('[data-v9l="sell"]');
+    var pPers = wall.querySelector('[data-v9l="pers"]');
+    if (pAll) { pAll.textContent = 'All (' + base.length + ')'; pAll.setAttribute('aria-pressed', state.lic === 'all' ? 'true' : 'false'); }
+    if (pSell) { pSell.textContent = 'Ready to order (' + sellN + ')'; pSell.setAttribute('aria-pressed', state.lic === 'sell' ? 'true' : 'false'); }
+    if (pPers) { pPers.textContent = 'Personal only (' + persN + ')'; pPers.setAttribute('aria-pressed', state.lic === 'pers' ? 'true' : 'false'); }
+    wall.querySelectorAll('[data-v9g]').forEach(function(b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-v9g') === state.g ? 'true' : 'false');
+    });
+
+    var list = filtered(false);
+    var grid = wall.querySelector('.v9-grid');
+    if (!grid) return;
+
+    if (!list.length) {
+      grid.innerHTML = '<div class="v9-empty">' + (state.cat === 'saved' ? 'No saved picks yet — tap Save on any print you like.' : 'No picks match that filter. Try clearing the search box.') + '</div>';
+    } else {
+      var show = list.slice(0, state.limit);
+      grid.innerHTML = show.map(function(it) {
+        var sv = isSaved(it.id);
+        var badge = it.s
+          ? '<span class="v9-b-sell">Ready to order</span>'
+          : '<span class="v9-b-pers">Personal only</span>';
+        var cta = it.s
+          ? '<a class="v9-cta v9-ord" href="' + esc(it.u.indexOf('http') === 0 ? ('quote.html?item=' + encodeURIComponent(it.t)) : it.u) + '">' + (it.p && it.p !== 'Quote' ? ('Order ' + esc(it.p)) : 'Get quote') + '</a>'
+          : '<a class="v9-cta" href="' + esc(it.u) + '" target="_blank" rel="noopener">3D view →</a>';
+        return '<article class="v9-card">'
+          + '<div class="v9-pic"><img src="' + esc(it.i) + '" alt="' + esc(it.t) + '" loading="lazy" width="400" height="300"></div>'
+          + '<div class="v9-body">'
+          + '<div class="v9-badge-row">' + badge + '</div>'
+          + '<h3 class="v9-title">' + esc(it.t) + '</h3>'
+          + '<p class="v9-maker">By ' + esc(it.m) + '</p>'
+          + '<div class="v9-acts">'
+          + '<button type="button" class="v9-sv' + (sv ? ' on' : '') + '" data-v9sv="' + esc(it.id) + '" aria-pressed="' + (sv ? 'true' : 'false') + '">' + (sv ? 'Saved ✓' : 'Save') + '</button>'
+          + cta
+          + '</div></div></article>';
+      }).join('');
+    }
+
+    var mw = wall.querySelector('.v9-more-wrap');
+    if (mw) {
+      var shown = Math.min(list.length, state.limit);
+      var rem = list.length - shown;
+      mw.innerHTML = (rem > 0
+        ? '<button type="button" class="v9-more-btn" data-v9more="1">Show more picks (+' + Math.min(48, rem) + ')</button>'
+        : '')
+        + '<span class="v9-count-txt">Showing ' + shown + ' of ' + list.length + ' curated picks</span>';
+    }
+  }
+
+  function mountWall() {
+    var vw = document.getElementById('view');
+    if (!vw) return;
+    var g20 = vw.querySelector('.v3-grid20');
+    if (!g20) return; // Not on landing view (section/search open)
+
+    // Wrap the 24 archive sections into a clean collapsible block once
+    if (!vw.querySelector('.v9-arch') && g20.parentNode === vw) {
+      var det = document.createElement('details');
+      det.className = 'v9-arch';
+      det.innerHTML = '<summary><span>Browse all 24 archive sections (30,048 designs)</span><span class="v9-ar-sub">Open full archive ▾</span></summary>';
+      var moreBtn = g20.nextElementSibling && g20.nextElementSibling.classList.contains('gb-sec-more') ? g20.nextElementSibling : null;
+      vw.insertBefore(det, g20);
+      det.appendChild(g20);
+      if (moreBtn) det.appendChild(moreBtn);
+      // Also tuck the landing heading inside if present directly before det
+      var prev = det.previousElementSibling;
+      if (prev && (prev.classList.contains('lh') || prev.tagName === 'H2')) {
+        prev.style.display = 'none';
+      }
+    }
+
+    if (document.getElementById('v9-wall')) return;
+
+    var wall = document.createElement('section');
+    wall.id = 'v9-wall';
+    wall.className = 'v9-wall';
+    wall.setAttribute('aria-label', 'Curated top 3D prints');
+
+    var counts = { all: DATA ? DATA.length : 0 };
+    if (DATA) {
+      DATA.forEach(function(it) { counts[it.cat] = (counts[it.cat] || 0) + 1; });
+    }
+    var tabsHtml = CATS.map(function(c) {
+      var n = c.id === 'saved' ? savedCuratedCount() : (counts[c.id] || 0);
+      return '<button type="button" class="v9-tab" role="tab" data-v9c="' + c.id + '" aria-selected="' + (c.id === state.cat ? 'true' : 'false') + '">' + c.label + '<small>' + n + '</small></button>';
+    }).join('');
+
+    wall.innerHTML = '<div class="v9-head">'
+      + '<div><h2>Curated top prints</h2><p>Christmas, WOW limit-pushing &amp; huge statement builds up front — all 24 archive sections (30,048 designs) live right below.</p></div>'
+      + '<div class="v9-srch"><input type="search" id="v9-q" placeholder="Search curated picks…" aria-label="Search curated picks" value="' + esc(state.q) + '"></div>'
+      + '</div>'
+      + '<div class="v9-tabs" role="tablist">' + tabsHtml + '</div>'
+      + '<div class="v9-bar">'
+      + '<div class="v9-seg">'
+      + '<button type="button" class="v9-pill" data-v9l="all" aria-pressed="true">All</button>'
+      + '<button type="button" class="v9-pill" data-v9l="sell" aria-pressed="false">Ready to order</button>'
+      + '<button type="button" class="v9-pill" data-v9l="pers" aria-pressed="false">Personal only</button>'
+      + '</div>'
+      + '<div class="v9-seg">'
+      + '<button type="button" class="v9-pill" data-v9g="all" aria-pressed="true">Everyone</button>'
+      + '<button type="button" class="v9-pill" data-v9g="guys" aria-pressed="false">Guys</button>'
+      + '<button type="button" class="v9-pill" data-v9g="girls" aria-pressed="false">Girls</button>'
+      + '</div>'
+      + '</div>'
+      + '<div class="v9-grid"></div>'
+      + '<div class="v9-more-wrap"></div>';
+
+    vw.insertBefore(wall, vw.firstChild);
+
+    var inp = wall.querySelector('#v9-q');
+    if (inp) {
+      inp.addEventListener('input', function() {
+        state.q = inp.value;
+        state.limit = initLimit();
+        renderCards();
+      });
+    }
+
+    if (DATA) {
+      renderCards();
+    } else if (!loading) {
+      loading = true;
+      fetch('data/curated_top.json')
+        .then(function(r) { return r.json(); })
+        .then(function(arr) {
+          DATA = arr || [];
+          // Update tab counts now that DATA arrived
+          var c2 = { all: DATA.length };
+          DATA.forEach(function(it) {
+            var ck = it.cat === 'gadgets' ? 'tools' : it.cat;
+            c2[ck] = (c2[ck] || 0) + 1;
+          });
+          wall.querySelectorAll('.v9-tab').forEach(function(b) {
+            var cid = b.getAttribute('data-v9c');
+            var sm = b.querySelector('small');
+            if (sm && cid !== 'saved') sm.textContent = c2[cid] || 0;
+          });
+          renderCards();
+        })
+        .catch(function() { loading = false; });
+    }
+  }
+
+  document.addEventListener('click', function(ev) {
+    var t = ev.target.closest('[data-v9c]');
+    if (t) {
+      state.cat = t.getAttribute('data-v9c');
+      state.limit = initLimit();
+      renderCards();
+      return;
+    }
+    var l = ev.target.closest('[data-v9l]');
+    if (l) {
+      state.lic = l.getAttribute('data-v9l');
+      state.limit = initLimit();
+      renderCards();
+      return;
+    }
+    var g = ev.target.closest('[data-v9g]');
+    if (g) {
+      state.g = g.getAttribute('data-v9g');
+      state.limit = initLimit();
+      renderCards();
+      return;
+    }
+    var sv = ev.target.closest('[data-v9sv]');
+    if (sv && DATA) {
+      var id = sv.getAttribute('data-v9sv');
+      for (var i = 0; i < DATA.length; i++) {
+        if (DATA[i].id === id) { toggleSaved(DATA[i]); break; }
+      }
+      return;
+    }
+    var mr = ev.target.closest('[data-v9more]');
+    if (mr) {
+      state.limit += 48;
+      renderCards();
+      return;
+    }
+  });
+
+  var vw = document.getElementById('view');
+  if (vw) {
+    new MutationObserver(mountWall).observe(vw, { childList: true });
+    mountWall();
+  }
+})();
+</script><!-- V9_CURATED_WALL_END --></body></html>
