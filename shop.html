@@ -2741,7 +2741,7 @@ a.gb-open:hover { background: #1c5a68; }
   var DATA = null;
   var loading = false;
   function initLimit() {
-    return innerWidth<641?8:12; // short first page, Show more adds 48 at a time
+    return innerWidth<641?24:48; // Ryan asked for about 48 a page; phone opens with 24, Show more adds the rest
   }
   function getUrlCat() {
     try {
