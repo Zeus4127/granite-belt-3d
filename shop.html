@@ -3026,8 +3026,8 @@ a.gb-open:hover { background: #1c5a68; }
       + '<div class="v9-srch"><input type="search" id="v9-q" placeholder="Search curated picks…" aria-label="Search curated picks" value="' + esc(state.q) + '"></div>'
       + '</div>'
       + '<div class="v9-tabs" role="tablist">' + tabsHtml + '</div>'
-      + '<div class="v9-subs" aria-label="Sub-categories"></div>'
-      + '<div class="v9-bar">'
+      + '<div class="v9-qr"><div class="v9-subs" aria-label="Sub-categories"></div><button type="button" class="v9-fb" aria-expanded="false" aria-controls="v9-bar">Filters</button></div>'
+      + '<div class="v9-bar" id="v9-bar">'
       + '<div class="v9-seg">'
       + '<button type="button" class="v9-pill" data-v9l="all" aria-pressed="true">All</button>'
       + '<button type="button" class="v9-pill" data-v9l="sell" aria-pressed="false">Ready to order</button>'
@@ -3050,6 +3050,8 @@ a.gb-open:hover { background: #1c5a68; }
       + '<div class="v9-p3d"><div><strong>Turn any photo into a 3D print</strong><span>Send a phone photo for a glowing lithophane photo lamp, 3D colour wall painting, custom pet figurine, or personalised sign.</span></div><a href="quote.html?item=Custom%20Photo%20to%203D%20Print">Send a photo →</a></div>';
 
     vw.insertBefore(wall, vw.firstChild);
+    var fb = wall.querySelector('.v9-fb');
+    fb.addEventListener('click', function() { fb.setAttribute('aria-expanded', fb.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); });
 
     var inp = wall.querySelector('#v9-q');
     if (inp) {
@@ -3252,4 +3254,36 @@ body.gb-land .shop-ph .sconsole{margin-top:0!important}
 @media (min-width:641px) and (max-width:1199px){
  .v9-wall .v9-subs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;min-height:44px;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
 }
+.v9-body .v9-maker{font-size:14px!important}
+#menu .navi,#menu .navi *{font-size:14.5px!important}
+@media (min-width:960px) and (max-width:1199px){#menu .navi a[href^=mailto]{font-size:13.5px!important;letter-spacing:-.02em}}
+/* One tidy row: shortcuts on the left, Filters button on the right; the filters open under it */
+.v9-wall .v9-qr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin:0 0 12px}
+.v9-wall .v9-qr .v9-subs{margin:0!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;min-height:44px;padding-right:28px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+.v9-wall .v9-sub{font-size:14px!important}
+.v9-fb{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid #14434E;background:#fff;color:#14434E;font:750 14.5px/1 var(--fb);cursor:pointer;white-space:nowrap}
+.v9-fb::after{content:"";display:inline-block;width:7px;height:7px;margin-left:9px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-3px) rotate(45deg)}
+.v9-fb[aria-expanded="true"]::after{transform:translateY(1px) rotate(225deg)}
+.v9-fb:hover,.v9-fb[aria-expanded="true"],.v9-wall:has(.v9-pill[aria-pressed="true"]:not([data-v9l="all"],[data-v9g="all"],[data-v9sp="all"])) .v9-fb{background:#14434E;color:#fff}
+.v9-wall .v9-qr:has(.v9-fb[aria-expanded="false"])+.v9-bar{display:none!important}
+.v9-wall .v9-bar{border:0!important}
+@media (max-width:640px){
+ .v9-wall .v9-bar{flex-wrap:wrap!important;overflow:visible!important;margin-bottom:12px!important}
+ .v9-wall .v9-qr{margin-bottom:8px;gap:8px}
+ .v9-wall .v9-qr .v9-subs-lbl{display:none}
+ .sc-jg{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+ .sc-jumps{padding-right:0!important}
+}
+@media (min-width:1200px){
+ body.gb-land .shop-ph .lead{max-width:none!important;font-size:16px!important;line-height:1.5!important}
+ body.gb-land .shop-ph .lead .v3-pm-inline{margin-top:4px!important}
+ body.gb-land .sconsole.sc-two{grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr)!important}
+ body.gb-land .shop-ph .crumb{margin-bottom:0!important}
+}
+@media (min-width:641px) and (max-width:1199px){
+ body.gb-land .sconsole.sc-two{padding-top:16px!important;padding-bottom:16px!important}
+ .v9-wall .v9-head{flex-wrap:nowrap!important}
+ .v9-wall .v9-srch{flex:0 0 250px!important}
+}
+@media (max-width:640px){.v9-wall .v9-bar{gap:8px!important}.v9-wall .v9-seg{max-width:100%}.v9-wall .v9-pill{padding:0 9px!important;font-size:13px!important;min-height:44px}}
 </style></body></html>
