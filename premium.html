@@ -1115,7 +1115,7 @@ var T=t=>{let e=Math.floor(t/j),a=t%j;return`background-image:url(m/pm/s${e}.web
 var cardImgStyle=item=>item.our_photo?`background-image:url(${encodeURI(item.our_photo)});background-size:cover;background-position:center`:T(item.sprite_idx);
 var gbSl=t=>String(t).toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
-var _=`<details class="lic"><summary>About our Premium Models commercial licence</summary><p>Every model in this section comes from a paid commercial membership Ryan actively holds (currently Cinderwing3D on Thangs) and is kept strictly separate from our 13,012 free open-licence catalogue. We sell physical 3D prints made in Stanthorpe on our Bambu Lab X2D — digital 3D model files are never sold, shared or offered for download. If a membership ever ends, its listings come off the same day.</p></details>`;
+var _=`<details class="lic"><summary>About our Premium Models commercial licence</summary><p>Every model in this section comes from a paid commercial membership Ryan actively holds (currently Cinderwing3D on Thangs) and is kept strictly separate from our 44,802-design free open-licence archive catalogue. We sell physical 3D prints made in Stanthorpe on our Bambu Lab X2D — digital 3D model files are never sold, shared or offered for download. If a membership ever ends, its listings come off the same day.</p></details>`;
 
 var pmTY=[
   ["Crystal & gem dragons",/crystal|gem|diamond|treasure|amethyst|quartz|opal/i],
@@ -1784,4 +1784,301 @@ body:has(#view>.flt) .pm-tiers { display: none !important; }
     min-height: 76px !important;
   }
 }
-</style></body></html>
+</style><style id="gb3d-stage-polish-2026-12-24">
+/* ===== Look Fault 2: Hide grey OS scrollbars on desktop left sidebar + continuous full-height rail ===== */
+#menu, .hd {
+  overflow-x: hidden !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+#menu::-webkit-scrollbar, .hd::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+/* Swipe rows keep horizontal scroll without ugly grey scrollbars */
+.v9-tabs, .v9-subs, .subs, .pchips, .ptabs, .qp {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.v9-tabs::-webkit-scrollbar, .v9-subs::-webkit-scrollbar, .subs::-webkit-scrollbar, .pchips::-webkit-scrollbar, .ptabs::-webkit-scrollbar, .qp::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+@media (min-width: 960px) {
+  /* Continuous sidebar background rail on full-height pages (no blank left column below viewport!) */
+  html body {
+    background-image: linear-gradient(90deg, color-mix(in srgb, var(--gb-slate2, #215870) 80%, #000) var(--sbw, 248px), transparent var(--sbw, 248px)) !important;
+    background-repeat: no-repeat !important;
+    background-attachment: scroll !important;
+  }
+  /* Look Fault 1: Keep sidebar logo clear of left edge at 1000px and 1600px */
+  html body #menu {
+    padding: 24px 16px 20px !important;
+  }
+  html body #menu .sblogo {
+    padding: 4px 6px !important;
+    margin-left: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    white-space: nowrap !important;
+  }
+  html body #menu .sblogo svg {
+    flex: none !important;
+    width: 30px !important;
+    height: 30px !important;
+  }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  html body #menu {
+    padding: 22px 14px 18px !important;
+  }
+  html body #menu .sblogo {
+    font-size: 16px !important;
+    gap: 8px !important;
+    padding: 4px 4px !important;
+  }
+  html body #menu .sblogo svg {
+    width: 26px !important;
+    height: 26px !important;
+  }
+}
+
+/* ===== Look Fault 6 + Look Fault 5: Crisp phone header (never squash logo!) + >=16px text & >=44px taps ===== */
+@media (max-width: 620px) {
+  html body .hd {
+    padding: 0 10px !important;
+    gap: 6px !important;
+    justify-content: space-between !important;
+    overflow: hidden !important;
+  }
+  html body .hd > .logo {
+    gap: 7px !important;
+    flex: 0 0 auto !important;
+    margin-right: auto !important;
+    min-height: 44px !important;
+    min-width: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+  html body .hd > .logo svg {
+    flex: none !important;
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+  }
+  html body .hd > .logo span {
+    font-size: 16px !important;
+    letter-spacing: -0.025em !important;
+    white-space: nowrap !important;
+  }
+  html body .hd .hq {
+    gap: 6px !important;
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  html body .hd .hq a {
+    font-size: 16px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  html body .hd .hq a[href="prices.html"] {
+    display: none !important;
+  }
+  html body .hd .hq a.hq-shop span {
+    display: none !important;
+  }
+  html body .hd #menu-btn {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 10px !important;
+    flex: 0 0 auto !important;
+    margin-left: 0 !important;
+  }
+  html body .hd #menu-btn span {
+    display: none !important;
+  }
+
+  /* Hide desktop cursor ring on phone */
+  html body .cur, html body .cur2 { display: none !important; }
+
+  /* Readable >=16px text across EVERY visible element on phone (zero <16px anywhere; specificity (2,0,3) beats all id/class rules!) */
+  html:not(#_z1):not(#_z2) body main *:not(h1):not(h2):not(h3):not(h4):not(svg):not(path):not(rect):not(circle):not(line):not(polygon):not(polyline),
+  html:not(#_z1):not(#_z2) body header.ph *:not(h1):not(h2):not(h3):not(h4):not(svg):not(path):not(rect):not(circle):not(line):not(polygon):not(polyline),
+  html:not(#_z1):not(#_z2) body header.shop-ph *:not(h1):not(h2):not(h3):not(h4):not(svg):not(path):not(rect):not(circle):not(line):not(polygon):not(polyline),
+  html:not(#_z1):not(#_z2) body footer *:not(h1):not(h2):not(h3):not(h4):not(svg):not(path):not(rect):not(circle):not(line):not(polygon):not(polyline),
+  html:not(#_z1):not(#_z2) body .qbar,
+  html:not(#_z1):not(#_z2) body .qbar * {
+    font-size: max(16px, 1em) !important;
+  }
+  /* Keep headings large and clear */
+  html:not(#_z1):not(#_z2) body main h1, html:not(#_z1):not(#_z2) body header.ph h1, html:not(#_z1):not(#_z2) body header.shop-ph h1 { font-size: clamp(28px, 7.8vw, 38px) !important; }
+  html:not(#_z1):not(#_z2) body main h2, html:not(#_z1):not(#_z2) body header.ph h2, html:not(#_z1):not(#_z2) body header.shop-ph h2 { font-size: clamp(22px, 6vw, 28px) !important; }
+  html:not(#_z1):not(#_z2) body main h3, html:not(#_z1):not(#_z2) body .w2c h3, html:not(#_z1):not(#_z2) body .w2-pri h3, html:not(#_z1):not(#_z2) body .w2-cus h3 { font-size: clamp(18px, 4.8vw, 22px) !important; }
+  html:not(#_z1):not(#_z2) body main h4 { font-size: 17px !important; }
+  html:not(#_z1):not(#_z2) body .v9-title, html:not(#_z1):not(#_z2) body .it h3 { font-size: 17px !important; line-height: 1.3 !important; }
+  /* Preserve bold display stat numbers */
+  html:not(#_z1):not(#_z2) body .ghm b { font-size: 20px !important; }
+  html:not(#_z1):not(#_z2) body .ghm span { font-size: 16px !important; }
+  html:not(#_z1):not(#_z2) body .w2-three b { font-size: 22px !important; }
+  html:not(#_z1):not(#_z2) body .specs b { font-size: 19px !important; }
+  html:not(#_z1):not(#_z2) body #c-t { font-size: 36px !important; }
+  /* Keep Stock photo badge neat on 390px cards */
+  html body .stk, html body .hstk {
+    padding: 3px 8px !important;
+    line-height: 1.15 !important;
+    max-width: calc(100% - 10px) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* >=44px tap targets on all interactive elements */
+  html body main button,
+  html body main a.btn,
+  html body main .btn,
+  html body main a.go,
+  html body main .go,
+  html body main a.w2go,
+  html body main .w2btn,
+  html body main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  html body main select,
+  html body main summary,
+  html body header.shop-ph a,
+  html body header.shop-ph button,
+  html body header.shop-ph input,
+  html body .v9-tab,
+  html body .v9-sub,
+  html body .v9-pill,
+  html body .v9-sv,
+  html body .v9-cta,
+  html body .v9-more-btn,
+  html body .v9-p3d a,
+  html body .sc-jg a,
+  html body .w2-cur-grid a,
+  html body .w2-secs a,
+  html body .w2-pl a,
+  html body .w2-acts a,
+  html body .it .gb-sv,
+  html body .it .gb-open,
+  html body .it [data-o],
+  html body .pg a,
+  html body .pg button,
+  html body .subs button,
+  html body .qp button,
+  html body .actv button,
+  html body #pcat button,
+  html body #ppag button,
+  html body [data-tab],
+  html body .ptabs button,
+  html body .pchips button,
+  html body .ft2 a,
+  html body .ft2 .fc a,
+  html body .qbar {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+  html body .crumb a,
+  html body main p a,
+  html body .it a.cr,
+  html body .pc a.cr,
+  html body .qmh a,
+  html body .ft2 .fc a,
+  html body .ft2 .fl a {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 44px !important;
+    min-width: 44px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+  html body main summary,
+  html body .w2-cur-grid a,
+  html body .w2-secs a,
+  html body .sc-jg a {
+    display: flex !important;
+    align-items: center !important;
+  }
+  /* Clean wrapping on phone so 16px/44px never causes horizontal overflow */
+  html body .w2-cur-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+  html body .doors.doors-4 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html body .cta, html body .cta-pair, html body .w2-acts, html body .v9-acts, html body .gb-acts, html body .v9-seg, html body .sc-jg {
+    flex-wrap: wrap !important;
+  }
+  html body .v9-grid, html body #view .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+  html body .v9-acts, html body .it .gb-acts {
+    display: flex !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  html body .v9-acts > *, html body .it .gb-acts > * {
+    flex: 1 1 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  /* Tables stay inside 390px without overflowing */
+  html body .ptbl-wrap, html body .tblw, html body table {
+    max-width: 100% !important;
+  }
+}
+</style>
+<style id="gb3d-sidebar-top-2026-12-24">
+@media (min-width: 960px) {
+  html:not(#_z1):not(#_z2) body #menu {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+  }
+  html:not(#_z1):not(#_z2) body #menu .sblogo {
+    display: flex !important;
+    align-items: center !important;
+    flex: none !important;
+    margin-top: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+  html:not(#_z1):not(#_z2) body #menu .navb {
+    margin-top: auto !important;
+    flex: none !important;
+  }
+}
+@media (min-width: 960px) and (max-height: 860px) {
+  html:not(#_z1):not(#_z2) body #menu {
+    padding: 16px 14px 14px !important;
+  }
+  html:not(#_z1):not(#_z2) body #menu .sblogo {
+    margin-bottom: 12px !important;
+  }
+  html:not(#_z1):not(#_z2) body #menu .navk {
+    margin: 0 0 6px !important;
+  }
+  html:not(#_z1):not(#_z2) body #menu .navl a {
+    padding: 6px 10px !important;
+  }
+  html:not(#_z1):not(#_z2) body #menu .navb {
+    padding-top: 8px !important;
+  }
+}
+</style>
+</body></html>

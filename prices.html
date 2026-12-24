@@ -464,7 +464,7 @@ body{background:var(--gb-bg)}
 <p class="opt-l">Saved looks</p><div class="opt-g" data-saved></div>
 <div class="opt-a"><button type="button" data-save>Save this look</button><button type="button" data-reset>Back to standard</button></div>
 </div>
-<script type="module">var g=[["PLA",31,"Gifts, figurines, signs, models","Indoors"],["PLA Silk or Marble",46,"Showy gifts and decor","Indoors"],["PETG",31,"Garden, kitchen and shed parts","Indoors or shade"],["ASA",46,"Signs and fittings in full sun","Outdoors"],["ABS",31,"Parts that get warm","Vehicles, machinery"],["TPU (rubbery)",65,"Grips, bumpers, seals, feet","Anywhere"],["Carbon PETG",54,"Stiff brackets and holders","Workshop"],["Carbon nylon",66,"Hard-working machine parts","Machinery"],["Polycarbonate",62,"Tough, heat-safe parts","Machinery"]];var o=(t,e=document)=>e.querySelector(t),p=(t,e=document)=>[...e.querySelectorAll(t)];var S=t=>Math.round(3*t[1]/10),M={PLA:[3,55,"Months outside","Matte or gloss, every colour","Stiff"],"PLA Silk or Marble":[2,55,"Indoors only","Shiny silk or stone look","Stiff"],PETG:[4,75,"1 to 2 years","Light gloss, food-safe grades","Slight give"],ASA:[4,95,"5+ years in full sun","Matte, UV-stable colours","Slight give"],ABS:[4,95,"Shade only","Matte, can be smoothed","Slight give"],"TPU (rubbery)":[3,80,"Years","Soft-touch, like rubber","Bends and squashes"],"Carbon PETG":[5,80,"2+ years","Satin black or grey","Very stiff"],"Carbon nylon":[5,120,"Years","Satin black, very tough","Very stiff"],Polycarbonate:[5,115,"Years","Clear or solid, glassy","Tough, slight give"]},$=(t,e,a,i=1)=>{let h=g[t];return{setup:15,plastic:3*e*h[1]/1e3*i,time:4*a*i,get total(){return Math.round(this.setup+this.plastic+this.time)}}};function W(){let t=document.body.dataset.page;p("[data-nav]").forEach(d=>{d.dataset.nav===t&&d.setAttribute("aria-current","page")});let e=o("#menu"),a=o("#menu-btn"),i=o("[data-navs]"),h=d=>{e?.classList.toggle("open",d),a?.setAttribute("aria-expanded",d),i&&(i.hidden=!d),document.body.classList.toggle("navopen",d),d&&o(".navl a",e)?.focus({preventScroll:!0})};a?.addEventListener("click",()=>h(!e.classList.contains("open"))),i?.addEventListener("click",()=>h(!1)),o("[data-navx]")?.addEventListener("click",()=>{h(!1),a?.focus({preventScroll:!0})}),addEventListener("keydown",d=>{d.key==="Escape"&&e?.classList.contains("open")&&(h(!1),a?.focus({preventScroll:!0}))}),e?.addEventListener("click",d=>{d.target.closest("a,[data-optopen]")&&h(!1)})}function O(){let t=matchMedia("(prefers-reduced-motion: reduce)").matches,e=matchMedia("(hover: hover) and (pointer: fine)").matches;if(p("video[data-hover]").forEach(l=>{if(l.autoplay=!1,l.pause(),!e){t||(l.muted=!0,l.play().catch(()=>{}));return}let f=l.closest("a,.bt")||l;f.addEventListener("mouseenter",()=>{l.play().catch(()=>{})}),f.addEventListener("mouseleave",()=>l.pause())}),t||!e)return;let a=document.createElement("div"),i=document.createElement("div");a.className="cur",i.className="cur2",document.body.append(a,i);let h=-99,d=-99,n=h,c=d,s=!1;addEventListener("pointermove",l=>{h=l.clientX,d=l.clientY,s||(s=!0,n=h,c=d,document.body.classList.add("cur-on"));let f=l.target.closest?.("a,button,select,input,textarea,label,canvas");document.body.classList.toggle("cur-hov",!!f)},{passive:!0}),document.addEventListener("pointerleave",()=>{s=!1,document.body.classList.remove("cur-on")});let r=()=>{n+=(h-n)*.18,c+=(d-c)*.18,a.style.transform=`translate(${h}px,${d}px)`,i.style.transform=`translate(${n}px,${c}px)`,requestAnimationFrame(r)};r(),p("[data-tilt]").forEach(l=>{l.addEventListener("pointermove",f=>{let v=l.getBoundingClientRect(),j=(f.clientX-v.left)/v.width-.5,B=(f.clientY-v.top)/v.height-.5;l.classList.add("tilting"),l.style.setProperty("--ry",(j*5).toFixed(2)+"deg"),l.style.setProperty("--rx",(-B*5).toFixed(2)+"deg")}),l.addEventListener("pointerleave",()=>{l.classList.remove("tilting"),l.style.setProperty("--ry","0deg"),l.style.setProperty("--rx","0deg")})})}function D(t){if(t){try{let e=sessionStorage.getItem("gb3d-order");e&&(t.part.value=e,t.how.value="Print one from the catalogue",sessionStorage.removeItem("gb3d-order"))}catch{}t.addEventListener("submit",e=>{e.preventDefault();let a=o("[data-sent]",t);a.hidden=!1,a.textContent="Your email app should now open with this request ready to send to granitebelt3d@gmail.com. Add any photos there. If it does not open, email granitebelt3d@gmail.com or call 0418 151 495.",window.gbMail&&gbMail(a.closest("form"))})}}var b=[{name:"Slate and iron red",sw:["#2C6B86", "#B9CCD6", "#8E3B2F", "#F2C3A4"],v:{}},{name:"Slate, deep panel",sw:["#2C6B86", "#0F465B", "#8E3B2F", "#F2C3A4"],v:{"--gb-slate":"#2C6B86","--gb-slate2":"#215870","--gb-acc":"#8E3B2F","--gb-acc2":"#A9493A","--gb-tint":"#F2C3A4","--gb-bg":"#DCE4E7","--gb-stone":"#E5DDCF","--gb-ink":"#16232A","--pn":"#0F465B","--pn-grid":"var(--grid-d)","--pn-ink":"#FFFFFF","--pn-sub":"#E0EAEE","--pn-k":"#F2C3A4","--chip":"#EDF5F9","--chip-ink":"#16232A","--chip-sub":"#354248","--btn":"#F2C3A4","--btn-ink":"#361713","--tile":"#EDF5F9","--tile2":"#DCE8EF","--tile-ink":"#16232A","--tile-sub":"#354248","--tile-sub2":"#48555C","--tile-acc":"#6B1F16","--tile-line":"rgba(22,35,42,.24)","--dash":"#708B98"}},{name:"Teal and clay",sw:["#1F5C63", "#E3CAB5", "#A5482A", "#F5C79F"],v:{"--gb-slate":"#1F5C63","--gb-slate2":"#054A51","--gb-acc":"#A5482A","--gb-acc2":"#B45537","--gb-tint":"#F5C79F","--gb-bg":"#E9E2D8","--gb-stone":"#E4DBCE","--gb-ink":"#272017","--pn":"#E3CAB5","--pn-grid":"var(--grid-l)","--pn-ink":"#272017","--pn-sub":"#3C342A","--pn-k":"#004047","--chip":"#1F5C63","--chip-ink":"#FFFFFF","--chip-sub":"#E0F3F5","--btn":"#054A51","--btn-ink":"#FFFFFF","--tile":"#F9F2EA","--tile2":"#EFE5D7","--tile-ink":"#272017","--tile-sub":"#463E34","--tile-sub2":"#595146","--tile-acc":"#6A2107","--tile-line":"rgba(22,35,42,.24)","--dash":"#978266","--dk":"color-mix(in srgb,var(--gb-slate2) 68%,#0b1418)"}},{name:"Eucalypt and rust",sw:["#2F6B57", "#BECEC0", "#9C4424", "#F5C79E"],v:{"--gb-slate":"#2F6B57","--gb-slate2":"#1A5845","--gb-acc":"#9C4424","--gb-acc2":"#AB5132","--gb-tint":"#F5C79E","--gb-bg":"#DEE5DF","--gb-stone":"#D6DFD7","--gb-ink":"#182520","--pn":"#BECEC0","--pn-grid":"var(--grid-l)","--pn-ink":"#182520","--pn-sub":"#2E3830","--pn-k":"#6A2203","--chip":"#9C4424","--chip-ink":"#FFFFFF","--chip-sub":"#FBEAE5","--btn":"#6A2203","--btn-ink":"#FFFFFF","--tile":"#EFF5F0","--tile2":"#DFE9E1","--tile-ink":"#182520","--tile-sub":"#38433A","--tile-sub2":"#4B564D","--tile-acc":"#6A2203","--tile-line":"rgba(22,35,42,.24)","--dash":"#778D7B","--dk":"color-mix(in srgb,var(--gb-slate2) 68%,#0b1418)"}}],A=[{name:"Printer film (4K)",v:""},{name:"Studio light",v:"studio"},{name:"Blueprint grid",v:"grid"},{name:"Plain colour",v:"plain"}],k=[{name:"Standard",v:""},{name:"Wide and bold",v:"wide"},{name:"Compact grid",v:"compact"},{name:"Big pictures",v:"big"},{name:"Centred",v:"center"},{name:"Magazine",v:"mag"}],T=[{name:"Ocean and forest",v:""},{name:"Teal and clay",v:"rich"},{name:"Sunset clay",v:"sand"},{name:"Forest and wattle",v:"forest"}],w=[{name:"Archivo wide",d:'"Archivo Variable"',b:'"Manrope Variable"'},{name:"Outfit",d:'"Outfit Variable"',b:'"DM Sans Variable"'},{name:"Big Shoulders",d:'"Big Shoulders Display"',b:'"Manrope Variable"'},{name:"DM Sans",d:'"DM Sans Variable"',b:'"DM Sans Variable"'}],G="gb3d-look",P="gb3d-saved",L=(t,e)=>{try{return JSON.parse(localStorage.getItem(t))??e}catch{return e}},x=(t,e)=>{try{localStorage.setItem(t,JSON.stringify(e))}catch{}},u={p:0,f:0,bg:0,d3:1,l:0,s:0,...L(G,{})};function I(t=()=>{}){let e=o("#opt"),a=o("#opt-btn");if(!e)return;let i=document.documentElement,h=()=>{let n=getComputedStyle(i);b.forEach(r=>Object.keys(r.v).forEach(l=>i.style.removeProperty(l)));let c=b[u.p%b.length];for(let r in c.v)i.style.setProperty(r,c.v[r]);let s=w[u.f%w.length];i.style.setProperty("--fd",s.d),i.style.setProperty("--fb",s.b),document.body.dataset.bg=A[u.bg%A.length].v,document.body.dataset.lay=k[u.l%k.length].v,document.body.dataset.sec=T[u.s%T.length].v,document.body.dataset.d3=u.d3?"on":"off",p("[data-p]",e).forEach(r=>r.classList.toggle("on",+r.dataset.p===u.p)),p("[data-f]",e).forEach(r=>r.classList.toggle("on",+r.dataset.f===u.f)),p("[data-b]",e).forEach(r=>r.classList.toggle("on",+r.dataset.b===u.bg)),p("[data-l]",e).forEach(r=>r.classList.toggle("on",+r.dataset.l===u.l)),p("[data-s2]",e).forEach(r=>r.classList.toggle("on",+r.dataset.s2===u.s)),p("[data-d]",e).forEach(r=>r.classList.toggle("on",+r.dataset.d===u.d3)),x(G,u),t(u)},d=()=>{let n=L(P,[]);o("[data-saved]",e).innerHTML=n.length?n.map((c,s)=>`<button type="button" data-ld="${s}">Look ${s+1}: ${b[c.p%b.length].name}</button>`).join(""):'<p class="opt-n" style="grid-column:1/-1;margin:0">None yet. Up to 6 looks can be saved.</p>'};o("[data-pals]",e).innerHTML=b.map((n,c)=>`<button type="button" data-p="${c}"><span>${n.sw.map(s=>`<i style="background:${s}"></i>`).join("")}</span>${n.name}</button>`).join(""),o("[data-bgs]",e).innerHTML=A.map((n,c)=>`<button type="button" data-b="${c}">${n.name}</button>`).join(""),o("[data-lays]",e).innerHTML=k.map((n,c)=>`<button type="button" data-l="${c}">${n.name}</button>`).join(""),o("[data-secs]",e).innerHTML=T.map((n,c)=>`<button type="button" data-s2="${c}">${n.name}</button>`).join(""),o("[data-3d]",e).innerHTML=["Off (photo)","On (live 3D)"].map((n,c)=>`<button type="button" data-d="${c}">${n}</button>`).join(""),o("[data-fonts]",e).innerHTML=w.map((n,c)=>`<button type="button" data-f="${c}" style="font-family:${n.d}">${n.name}</button>`).join(""),e.addEventListener("click",n=>{let c=n.target.closest("button");if(!c)return;let s=c.dataset;if(s.p&&(u.p=+s.p),s.f&&(u.f=+s.f),s.b&&(u.bg=+s.b),s.d&&(u.d3=+s.d),s.l&&(u.l=+s.l),s.s2&&(u.s=+s.s2),s.save!==void 0){let r=L(P,[]);r.push({...u}),x(P,r.slice(-6)),d()}s.ld&&Object.assign(u,L(P,[])[+s.ld]),s.reset!==void 0&&Object.assign(u,{p:0,f:0,bg:0,d3:1,l:0,s:0}),h()}),a.addEventListener("click",()=>{e.hidden=!e.hidden}),p("[data-optopen]").forEach(n=>n.addEventListener("click",()=>{e.hidden=!1})),addEventListener("keydown",n=>{n.key==="Escape"&&(e.hidden=!0)}),d(),h()}function Y(){let t=Math.max(screen.width,innerWidth)*Math.min(devicePixelRatio||1,2),e=t>=2400;p("video[data-v]").forEach(a=>{let i=+(a.dataset.max||3840);a.src=`m/v_${a.dataset.v}_${e&&i>=3840?3840:1920}.mp4`,a.muted=!0,a.hasAttribute("data-hover")||a.play?.().catch(()=>{})})}function C(t){Y(),W(),O();let e=()=>document.body.classList.toggle("scrolled",scrollY>420);addEventListener("scroll",e,{passive:!0}),e(),I(t),D(o("#qf"));try{"serviceWorker"in navigator&&location.protocol==="https:"&&navigator.serviceWorker.register("sw.js").catch(()=>{})}catch{}}C();var _={PLA:["#c45f36","#2a7772","#f2efe6","#2b2b2b","#e0a43a"],"PLA Silk or Marble":["#d4af37","#b87333","#c0c0c0","#e6e1d6"],PETG:["#1b6f8a","#f4f4f0","#2b2b2b","#5a8f3c"],ASA:["#f2efe6","#2b2b2b","#8a8c8b","#a83a2a"],ABS:["#2b2b2b","#f2efe6","#3b5ba5"],"TPU (rubbery)":["#2b2b2b","#c45f36","#3a7d44"],"Carbon PETG":["#2f3133","#5a5d60"],"Carbon nylon":["#26282a","#46494c"],Polycarbonate:["#dfe9ec","#2b2b2b"]},m=2,H=o("#mats");H.innerHTML=g.map((t,e)=>{let a=M[t[0]];return`<tr class="prow" data-i="${e}"><th scope="row"><i class="sw" style="background:linear-gradient(135deg,${(_[t[0]]||["#888"]).slice(0,3).join(",")})"></i>${t[0]}</th><td>${t[2]}</td><td>${t[3]}</td><td><span class="bar"><u><i style="width:${a[0]*20}%"></i></u><em>${a[0]}/5</em></span></td><td class="mono">${a[1]}\xB0C</td><td>${a[4]}</td><td class="pp">$${S(t)}</td><td><button type="button" aria-pressed="false">Price it</button></td></tr>`}).join("");var E=o("#c-m");E.innerHTML=g.map((t,e)=>`<option value="${e}">${t[0]} \xB7 $${S(t)}/100 g</option>`).join("");var F=[["Gate latch","PETG, about 25 g, 1.5 h",2,25,1.5],["Phone stand","PLA, about 40 g, 2 h",0,40,2],["Shed shelf bracket","Carbon PETG, about 80 g, 4 h",6,80,4],["Ute canopy clip, set of 4","ASA, about 15 g each, 1 h each",3,15,1,4]];o("#ex").innerHTML=F.map((t,e)=>`<li><button type="button" data-ex="${e}"><span><b>${t[0]}</b><small>${t[1]}</small></span><em>$${$(t[2],t[3],t[4],t[5]||1).total}</em></button></li>`).join("");o("#ex").addEventListener("click",t=>{let e=t.target.closest("[data-ex]");if(!e)return;let a=F[+e.dataset.ex];m=a[2],o("#c-g").value=a[3],o("#c-h").value=a[4],o("#c-n").value=a[5]||1,y()});var y=()=>{E.value=m;let t=+o("#c-g").value,e=+o("#c-h").value,a=+o("#c-n").value,i=$(m,t,e,a);o("#c-go").textContent=t+" g",o("#c-ho").textContent=e+" h",o("#c-no").textContent=a,o("#c-t").textContent="$"+i.total,o("#c-ts").textContent=a>1?`for ${a} parts ($${(i.total/a).toFixed(2)} each)`:"for one part",o("#c-bd").innerHTML=`<dt>Set-up fee</dt><dd>$${i.setup.toFixed(2)}</dd><dt>Plastic (${t} g \xD7 ${a})</dt><dd>$${i.plastic.toFixed(2)}</dd><dt>Printer time (${e} h \xD7 ${a})</dt><dd>$${i.time.toFixed(2)}</dd>`,p(".prow").forEach(h=>{let d=+h.dataset.i===m;h.classList.toggle("on",d),h.querySelector("button").setAttribute("aria-pressed",d)})};H.addEventListener("click",t=>{let e=t.target.closest(".prow");e&&(m=+e.dataset.i,y(),o("#check").scrollIntoView({behavior:"smooth"}))});E.addEventListener("input",()=>{m=+E.value,y()});p("#calc input").forEach(t=>t.addEventListener("input",y));y();
+<script type="module">var g=[["PLA",31,"Gifts, figurines, signs, models","Indoors"],["PLA Silk or Marble",46,"Showy gifts and decor","Indoors"],["PETG",31,"Garden, kitchen and shed parts","Indoors or shade"],["ASA",46,"Signs and fittings in full sun","Outdoors"],["ABS",31,"Parts that get warm","Vehicles, machinery"],["TPU (rubbery)",65,"Grips, bumpers, seals, feet","Anywhere"],["Carbon PETG",54,"Stiff brackets and holders","Workshop"],["Carbon nylon",66,"Hard-working machine parts","Machinery"],["Polycarbonate",62,"Tough, heat-safe parts","Machinery"]];var o=(t,e=document)=>e.querySelector(t),p=(t,e=document)=>[...e.querySelectorAll(t)];var S=t=>Math.round(3*t[1]/10),M={PLA:[3,55,"Months outside","Matte or gloss, every colour","Stiff"],"PLA Silk or Marble":[2,55,"Indoors only","Shiny silk or stone look","Stiff"],PETG:[4,75,"1 to 2 years","Light gloss, food-safe grades","Slight give"],ASA:[4,95,"5+ years in full sun","Matte, UV-stable colours","Slight give"],ABS:[4,95,"Shade only","Matte, can be smoothed","Slight give"],"TPU (rubbery)":[3,80,"Years","Soft-touch, like rubber","Bends and squashes"],"Carbon PETG":[5,80,"2+ years","Satin black or grey","Very stiff"],"Carbon nylon":[5,120,"Years","Satin black, very tough","Very stiff"],Polycarbonate:[5,115,"Years","Clear or solid, glassy","Tough, slight give"]},$=(t,e,a,i=1)=>{let h=g[t];return{setup:15,plastic:S(h)*e/100*i,time:4*a*i,get total(){return Math.round(this.setup+this.plastic+this.time)}}};function W(){let t=document.body.dataset.page;p("[data-nav]").forEach(d=>{d.dataset.nav===t&&d.setAttribute("aria-current","page")});let e=o("#menu"),a=o("#menu-btn"),i=o("[data-navs]"),h=d=>{e?.classList.toggle("open",d),a?.setAttribute("aria-expanded",d),i&&(i.hidden=!d),document.body.classList.toggle("navopen",d),d&&o(".navl a",e)?.focus({preventScroll:!0})};a?.addEventListener("click",()=>h(!e.classList.contains("open"))),i?.addEventListener("click",()=>h(!1)),o("[data-navx]")?.addEventListener("click",()=>{h(!1),a?.focus({preventScroll:!0})}),addEventListener("keydown",d=>{d.key==="Escape"&&e?.classList.contains("open")&&(h(!1),a?.focus({preventScroll:!0}))}),e?.addEventListener("click",d=>{d.target.closest("a,[data-optopen]")&&h(!1)})}function O(){let t=matchMedia("(prefers-reduced-motion: reduce)").matches,e=matchMedia("(hover: hover) and (pointer: fine)").matches;if(p("video[data-hover]").forEach(l=>{if(l.autoplay=!1,l.pause(),!e){t||(l.muted=!0,l.play().catch(()=>{}));return}let f=l.closest("a,.bt")||l;f.addEventListener("mouseenter",()=>{l.play().catch(()=>{})}),f.addEventListener("mouseleave",()=>l.pause())}),t||!e)return;let a=document.createElement("div"),i=document.createElement("div");a.className="cur",i.className="cur2",document.body.append(a,i);let h=-99,d=-99,n=h,c=d,s=!1;addEventListener("pointermove",l=>{h=l.clientX,d=l.clientY,s||(s=!0,n=h,c=d,document.body.classList.add("cur-on"));let f=l.target.closest?.("a,button,select,input,textarea,label,canvas");document.body.classList.toggle("cur-hov",!!f)},{passive:!0}),document.addEventListener("pointerleave",()=>{s=!1,document.body.classList.remove("cur-on")});let r=()=>{n+=(h-n)*.18,c+=(d-c)*.18,a.style.transform=`translate(${h}px,${d}px)`,i.style.transform=`translate(${n}px,${c}px)`,requestAnimationFrame(r)};r(),p("[data-tilt]").forEach(l=>{l.addEventListener("pointermove",f=>{let v=l.getBoundingClientRect(),j=(f.clientX-v.left)/v.width-.5,B=(f.clientY-v.top)/v.height-.5;l.classList.add("tilting"),l.style.setProperty("--ry",(j*5).toFixed(2)+"deg"),l.style.setProperty("--rx",(-B*5).toFixed(2)+"deg")}),l.addEventListener("pointerleave",()=>{l.classList.remove("tilting"),l.style.setProperty("--ry","0deg"),l.style.setProperty("--rx","0deg")})})}function D(t){if(t){try{let e=sessionStorage.getItem("gb3d-order");e&&(t.part.value=e,t.how.value="Print one from the catalogue",sessionStorage.removeItem("gb3d-order"))}catch{}t.addEventListener("submit",e=>{e.preventDefault();let a=o("[data-sent]",t);a.hidden=!1,a.textContent="Your email app should now open with this request ready to send to granitebelt3d@gmail.com. Add any photos there. If it does not open, email granitebelt3d@gmail.com or call 0418 151 495.",window.gbMail&&gbMail(a.closest("form"))})}}var b=[{name:"Slate and iron red",sw:["#2C6B86", "#B9CCD6", "#8E3B2F", "#F2C3A4"],v:{}},{name:"Slate, deep panel",sw:["#2C6B86", "#0F465B", "#8E3B2F", "#F2C3A4"],v:{"--gb-slate":"#2C6B86","--gb-slate2":"#215870","--gb-acc":"#8E3B2F","--gb-acc2":"#A9493A","--gb-tint":"#F2C3A4","--gb-bg":"#DCE4E7","--gb-stone":"#E5DDCF","--gb-ink":"#16232A","--pn":"#0F465B","--pn-grid":"var(--grid-d)","--pn-ink":"#FFFFFF","--pn-sub":"#E0EAEE","--pn-k":"#F2C3A4","--chip":"#EDF5F9","--chip-ink":"#16232A","--chip-sub":"#354248","--btn":"#F2C3A4","--btn-ink":"#361713","--tile":"#EDF5F9","--tile2":"#DCE8EF","--tile-ink":"#16232A","--tile-sub":"#354248","--tile-sub2":"#48555C","--tile-acc":"#6B1F16","--tile-line":"rgba(22,35,42,.24)","--dash":"#708B98"}},{name:"Teal and clay",sw:["#1F5C63", "#E3CAB5", "#A5482A", "#F5C79F"],v:{"--gb-slate":"#1F5C63","--gb-slate2":"#054A51","--gb-acc":"#A5482A","--gb-acc2":"#B45537","--gb-tint":"#F5C79F","--gb-bg":"#E9E2D8","--gb-stone":"#E4DBCE","--gb-ink":"#272017","--pn":"#E3CAB5","--pn-grid":"var(--grid-l)","--pn-ink":"#272017","--pn-sub":"#3C342A","--pn-k":"#004047","--chip":"#1F5C63","--chip-ink":"#FFFFFF","--chip-sub":"#E0F3F5","--btn":"#054A51","--btn-ink":"#FFFFFF","--tile":"#F9F2EA","--tile2":"#EFE5D7","--tile-ink":"#272017","--tile-sub":"#463E34","--tile-sub2":"#595146","--tile-acc":"#6A2107","--tile-line":"rgba(22,35,42,.24)","--dash":"#978266","--dk":"color-mix(in srgb,var(--gb-slate2) 68%,#0b1418)"}},{name:"Eucalypt and rust",sw:["#2F6B57", "#BECEC0", "#9C4424", "#F5C79E"],v:{"--gb-slate":"#2F6B57","--gb-slate2":"#1A5845","--gb-acc":"#9C4424","--gb-acc2":"#AB5132","--gb-tint":"#F5C79E","--gb-bg":"#DEE5DF","--gb-stone":"#D6DFD7","--gb-ink":"#182520","--pn":"#BECEC0","--pn-grid":"var(--grid-l)","--pn-ink":"#182520","--pn-sub":"#2E3830","--pn-k":"#6A2203","--chip":"#9C4424","--chip-ink":"#FFFFFF","--chip-sub":"#FBEAE5","--btn":"#6A2203","--btn-ink":"#FFFFFF","--tile":"#EFF5F0","--tile2":"#DFE9E1","--tile-ink":"#182520","--tile-sub":"#38433A","--tile-sub2":"#4B564D","--tile-acc":"#6A2203","--tile-line":"rgba(22,35,42,.24)","--dash":"#778D7B","--dk":"color-mix(in srgb,var(--gb-slate2) 68%,#0b1418)"}}],A=[{name:"Printer film (4K)",v:""},{name:"Studio light",v:"studio"},{name:"Blueprint grid",v:"grid"},{name:"Plain colour",v:"plain"}],k=[{name:"Standard",v:""},{name:"Wide and bold",v:"wide"},{name:"Compact grid",v:"compact"},{name:"Big pictures",v:"big"},{name:"Centred",v:"center"},{name:"Magazine",v:"mag"}],T=[{name:"Ocean and forest",v:""},{name:"Teal and clay",v:"rich"},{name:"Sunset clay",v:"sand"},{name:"Forest and wattle",v:"forest"}],w=[{name:"Archivo wide",d:'"Archivo Variable"',b:'"Manrope Variable"'},{name:"Outfit",d:'"Outfit Variable"',b:'"DM Sans Variable"'},{name:"Big Shoulders",d:'"Big Shoulders Display"',b:'"Manrope Variable"'},{name:"DM Sans",d:'"DM Sans Variable"',b:'"DM Sans Variable"'}],G="gb3d-look",P="gb3d-saved",L=(t,e)=>{try{return JSON.parse(localStorage.getItem(t))??e}catch{return e}},x=(t,e)=>{try{localStorage.setItem(t,JSON.stringify(e))}catch{}},u={p:0,f:0,bg:0,d3:1,l:0,s:0,...L(G,{})};function I(t=()=>{}){let e=o("#opt"),a=o("#opt-btn");if(!e)return;let i=document.documentElement,h=()=>{let n=getComputedStyle(i);b.forEach(r=>Object.keys(r.v).forEach(l=>i.style.removeProperty(l)));let c=b[u.p%b.length];for(let r in c.v)i.style.setProperty(r,c.v[r]);let s=w[u.f%w.length];i.style.setProperty("--fd",s.d),i.style.setProperty("--fb",s.b),document.body.dataset.bg=A[u.bg%A.length].v,document.body.dataset.lay=k[u.l%k.length].v,document.body.dataset.sec=T[u.s%T.length].v,document.body.dataset.d3=u.d3?"on":"off",p("[data-p]",e).forEach(r=>r.classList.toggle("on",+r.dataset.p===u.p)),p("[data-f]",e).forEach(r=>r.classList.toggle("on",+r.dataset.f===u.f)),p("[data-b]",e).forEach(r=>r.classList.toggle("on",+r.dataset.b===u.bg)),p("[data-l]",e).forEach(r=>r.classList.toggle("on",+r.dataset.l===u.l)),p("[data-s2]",e).forEach(r=>r.classList.toggle("on",+r.dataset.s2===u.s)),p("[data-d]",e).forEach(r=>r.classList.toggle("on",+r.dataset.d===u.d3)),x(G,u),t(u)},d=()=>{let n=L(P,[]);o("[data-saved]",e).innerHTML=n.length?n.map((c,s)=>`<button type="button" data-ld="${s}">Look ${s+1}: ${b[c.p%b.length].name}</button>`).join(""):'<p class="opt-n" style="grid-column:1/-1;margin:0">None yet. Up to 6 looks can be saved.</p>'};o("[data-pals]",e).innerHTML=b.map((n,c)=>`<button type="button" data-p="${c}"><span>${n.sw.map(s=>`<i style="background:${s}"></i>`).join("")}</span>${n.name}</button>`).join(""),o("[data-bgs]",e).innerHTML=A.map((n,c)=>`<button type="button" data-b="${c}">${n.name}</button>`).join(""),o("[data-lays]",e).innerHTML=k.map((n,c)=>`<button type="button" data-l="${c}">${n.name}</button>`).join(""),o("[data-secs]",e).innerHTML=T.map((n,c)=>`<button type="button" data-s2="${c}">${n.name}</button>`).join(""),o("[data-3d]",e).innerHTML=["Off (photo)","On (live 3D)"].map((n,c)=>`<button type="button" data-d="${c}">${n}</button>`).join(""),o("[data-fonts]",e).innerHTML=w.map((n,c)=>`<button type="button" data-f="${c}" style="font-family:${n.d}">${n.name}</button>`).join(""),e.addEventListener("click",n=>{let c=n.target.closest("button");if(!c)return;let s=c.dataset;if(s.p&&(u.p=+s.p),s.f&&(u.f=+s.f),s.b&&(u.bg=+s.b),s.d&&(u.d3=+s.d),s.l&&(u.l=+s.l),s.s2&&(u.s=+s.s2),s.save!==void 0){let r=L(P,[]);r.push({...u}),x(P,r.slice(-6)),d()}s.ld&&Object.assign(u,L(P,[])[+s.ld]),s.reset!==void 0&&Object.assign(u,{p:0,f:0,bg:0,d3:1,l:0,s:0}),h()}),a.addEventListener("click",()=>{e.hidden=!e.hidden}),p("[data-optopen]").forEach(n=>n.addEventListener("click",()=>{e.hidden=!1})),addEventListener("keydown",n=>{n.key==="Escape"&&(e.hidden=!0)}),d(),h()}function Y(){let t=Math.max(screen.width,innerWidth)*Math.min(devicePixelRatio||1,2),e=t>=2400;p("video[data-v]").forEach(a=>{let i=+(a.dataset.max||3840);a.src=`m/v_${a.dataset.v}_${e&&i>=3840?3840:1920}.mp4`,a.muted=!0,a.hasAttribute("data-hover")||a.play?.().catch(()=>{})})}function C(t){Y(),W(),O();let e=()=>document.body.classList.toggle("scrolled",scrollY>420);addEventListener("scroll",e,{passive:!0}),e(),I(t),D(o("#qf"));try{"serviceWorker"in navigator&&location.protocol==="https:"&&navigator.serviceWorker.register("sw.js").catch(()=>{})}catch{}}C();var _={PLA:["#c45f36","#2a7772","#f2efe6","#2b2b2b","#e0a43a"],"PLA Silk or Marble":["#d4af37","#b87333","#c0c0c0","#e6e1d6"],PETG:["#1b6f8a","#f4f4f0","#2b2b2b","#5a8f3c"],ASA:["#f2efe6","#2b2b2b","#8a8c8b","#a83a2a"],ABS:["#2b2b2b","#f2efe6","#3b5ba5"],"TPU (rubbery)":["#2b2b2b","#c45f36","#3a7d44"],"Carbon PETG":["#2f3133","#5a5d60"],"Carbon nylon":["#26282a","#46494c"],Polycarbonate:["#dfe9ec","#2b2b2b"]},m=2,H=o("#mats");H.innerHTML=g.map((t,e)=>{let a=M[t[0]];return`<tr class="prow" data-i="${e}"><th scope="row"><i class="sw" style="background:linear-gradient(135deg,${(_[t[0]]||["#888"]).slice(0,3).join(",")})"></i>${t[0]}</th><td>${t[2]}</td><td>${t[3]}</td><td><span class="bar"><u><i style="width:${a[0]*20}%"></i></u><em>${a[0]}/5</em></span></td><td class="mono">${a[1]}\xB0C</td><td>${a[4]}</td><td class="pp">$${S(t)}</td><td><button type="button" aria-pressed="false">Price it</button></td></tr>`}).join("");var E=o("#c-m");E.innerHTML=g.map((t,e)=>`<option value="${e}">${t[0]} \xB7 $${S(t)}/100 g</option>`).join("");var F=[["Gate latch","PETG, about 25 g, 1.5 h",2,25,1.5],["Phone stand","PLA, about 40 g, 2 h",0,40,2],["Shed shelf bracket","Carbon PETG, about 80 g, 4 h",6,80,4],["Ute canopy clip, set of 4","ASA, about 15 g each, 1 h each",3,15,1,4]];o("#ex").innerHTML=F.map((t,e)=>`<li><button type="button" data-ex="${e}"><span><b>${t[0]}</b><small>${t[1]}</small></span><em>$${$(t[2],t[3],t[4],t[5]||1).total}</em></button></li>`).join("");o("#ex").addEventListener("click",t=>{let e=t.target.closest("[data-ex]");if(!e)return;let a=F[+e.dataset.ex];m=a[2],o("#c-g").value=a[3],o("#c-h").value=a[4],o("#c-n").value=a[5]||1,y()});var y=()=>{E.value=m;let t=+o("#c-g").value,e=+o("#c-h").value,a=+o("#c-n").value,i=$(m,t,e,a);o("#c-go").textContent=t+" g",o("#c-ho").textContent=e+" h",o("#c-no").textContent=a,o("#c-t").textContent="$"+i.total,o("#c-ts").textContent=a>1?`for ${a} parts ($${(i.total/a).toFixed(2)} each)`:"for one part",o("#c-bd").innerHTML=`<dt>Set-up fee</dt><dd>$${i.setup.toFixed(2)}</dd><dt>Plastic (${t} g \xD7 ${a})</dt><dd>$${i.plastic.toFixed(2)}</dd><dt>Printer time (${e} h \xD7 ${a})</dt><dd>$${i.time.toFixed(2)}</dd>`,p(".prow").forEach(h=>{let d=+h.dataset.i===m;h.classList.toggle("on",d),h.querySelector("button").setAttribute("aria-pressed",d)})};H.addEventListener("click",t=>{let e=t.target.closest(".prow");e&&(m=+e.dataset.i,y(),o("#check").scrollIntoView({behavior:"smooth"}))});E.addEventListener("input",()=>{m=+E.value,y()});p("#calc input").forEach(t=>t.addEventListener("input",y));y();
 </script><script>document.addEventListener("click",function(e){var o=document.getElementById("opt");if(!o||o.hidden)return;if(e.target.closest("[data-optx]")||!e.target.closest("#opt,[data-optopen],#opt-btn"))o.hidden=true})</script><script>addEventListener("load",function(){var m=/[?&]p=(\d+)/.exec(location.search),s=document.getElementById("c-m");if(!m||!s||!s.options[+m[1]])return;s.value=m[1];s.dispatchEvent(new Event("input",{bubbles:true}))})</script><script id="gbmail">window.gbMail=function(f){if(!f)return;var v=function(n){var e=f.elements[n];return e&&e.value?String(e.value).trim():""},L=[];[["name","Name"],["contact","Phone or email"],["how","How to start"],["mat","Material"],["part","What I need"],["description","Details"]].forEach(function(x){var t=v(x[0]);if(t)L.push(x[1]+": "+t)});var s=v("part").indexOf("Pre-order")===0?"Pre-order":"Quote request";location.href="mailto:granitebelt3d@gmail.com?subject="+encodeURIComponent(s+" from the website")+"&body="+encodeURIComponent(L.join("\n\n"))}</script><style id="gb-r2-shared">
 @media (max-height:920px){#menu .navl a{padding:8px 12px}#menu .sblogo{margin-bottom:14px}.navb{padding-top:10px}}
 /* Even 5x2 footer links on laptop (>=1200px) and even 2x5 footer links on <=1199px (Rule 0b — zero orphan Get the app!) */
@@ -487,4 +487,301 @@ body{background:var(--gb-bg)}
 @media (max-width:620px){
   .ft2 .fa p{display:block!important;font-size:12.5px!important;line-height:1.35!important;margin:4px 0 2px!important;color:#d5e1e6!important}
 }
-</style></body></html>
+</style><style id="gb3d-stage-polish-2026-12-24">
+/* ===== Look Fault 2: Hide grey OS scrollbars on desktop left sidebar + continuous full-height rail ===== */
+#menu, .hd {
+  overflow-x: hidden !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+#menu::-webkit-scrollbar, .hd::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+/* Swipe rows keep horizontal scroll without ugly grey scrollbars */
+.v9-tabs, .v9-subs, .subs, .pchips, .ptabs, .qp {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.v9-tabs::-webkit-scrollbar, .v9-subs::-webkit-scrollbar, .subs::-webkit-scrollbar, .pchips::-webkit-scrollbar, .ptabs::-webkit-scrollbar, .qp::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+@media (min-width: 960px) {
+  /* Continuous sidebar background rail on full-height pages (no blank left column below viewport!) */
+  html body {
+    background-image: linear-gradient(90deg, color-mix(in srgb, var(--gb-slate2, #215870) 80%, #000) var(--sbw, 248px), transparent var(--sbw, 248px)) !important;
+    background-repeat: no-repeat !important;
+    background-attachment: scroll !important;
+  }
+  /* Look Fault 1: Keep sidebar logo clear of left edge at 1000px and 1600px */
+  html body #menu {
+    padding: 24px 16px 20px !important;
+  }
+  html body #menu .sblogo {
+    padding: 4px 6px !important;
+    margin-left: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    white-space: nowrap !important;
+  }
+  html body #menu .sblogo svg {
+    flex: none !important;
+    width: 30px !important;
+    height: 30px !important;
+  }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  html body #menu {
+    padding: 22px 14px 18px !important;
+  }
+  html body #menu .sblogo {
+    font-size: 16px !important;
+    gap: 8px !important;
+    padding: 4px 4px !important;
+  }
+  html body #menu .sblogo svg {
+    width: 26px !important;
+    height: 26px !important;
+  }
+}
+
+/* ===== Look Fault 6 + Look Fault 5: Crisp phone header (never squash logo!) + >=16px text & >=44px taps ===== */
+@media (max-width: 620px) {
+  html body .hd {
+    padding: 0 10px !important;
+    gap: 6px !important;
+    justify-content: space-between !important;
+    overflow: hidden !important;
+  }
+  html body .hd > .logo {
+    gap: 7px !important;
+    flex: 0 0 auto !important;
+    margin-right: auto !important;
+    min-height: 44px !important;
+    min-width: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+  html body .hd > .logo svg {
+    flex: none !important;
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+  }
+  html body .hd > .logo span {
+    font-size: 16px !important;
+    letter-spacing: -0.025em !important;
+    white-space: nowrap !important;
+  }
+  html body .hd .hq {
+    gap: 6px !important;
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  html body .hd .hq a {
+    font-size: 16px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  html body .hd .hq a[href="prices.html"] {
+    display: none !important;
+  }
+  html body .hd .hq a.hq-shop span {
+    display: none !important;
+  }
+  html body .hd #menu-btn {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 10px !important;
+    flex: 0 0 auto !important;
+    margin-left: 0 !important;
+  }
+  html body .hd #menu-btn span {
+    display: none !important;
+  }
+
+  /* Hide desktop cursor ring on phone */
+  html body .cur, html body .cur2 { display: none !important; }
+
+  /* Readable >=16px text across EVERY visible element on phone (zero <16px anywhere; specificity (2,0,3) beats all id/class rules!) */
+  html:not(#_z1):not(#_z2) body main *:not(h1):not(h2):not(h3):not(h4):not(svg):not(path):not(rect):not(circle):not(line):not(polygon):not(polyline),
+  html:not(#_z1):not(#_z2) body header.ph *:not(h1):not(h2):not(h3):not(h4):not(svg):not(path):not(rect):not(circle):not(line):not(polygon):not(polyline),
+  html:not(#_z1):not(#_z2) body header.shop-ph *:not(h1):not(h2):not(h3):not(h4):not(svg):not(path):not(rect):not(circle):not(line):not(polygon):not(polyline),
+  html:not(#_z1):not(#_z2) body footer *:not(h1):not(h2):not(h3):not(h4):not(svg):not(path):not(rect):not(circle):not(line):not(polygon):not(polyline),
+  html:not(#_z1):not(#_z2) body .qbar,
+  html:not(#_z1):not(#_z2) body .qbar * {
+    font-size: max(16px, 1em) !important;
+  }
+  /* Keep headings large and clear */
+  html:not(#_z1):not(#_z2) body main h1, html:not(#_z1):not(#_z2) body header.ph h1, html:not(#_z1):not(#_z2) body header.shop-ph h1 { font-size: clamp(28px, 7.8vw, 38px) !important; }
+  html:not(#_z1):not(#_z2) body main h2, html:not(#_z1):not(#_z2) body header.ph h2, html:not(#_z1):not(#_z2) body header.shop-ph h2 { font-size: clamp(22px, 6vw, 28px) !important; }
+  html:not(#_z1):not(#_z2) body main h3, html:not(#_z1):not(#_z2) body .w2c h3, html:not(#_z1):not(#_z2) body .w2-pri h3, html:not(#_z1):not(#_z2) body .w2-cus h3 { font-size: clamp(18px, 4.8vw, 22px) !important; }
+  html:not(#_z1):not(#_z2) body main h4 { font-size: 17px !important; }
+  html:not(#_z1):not(#_z2) body .v9-title, html:not(#_z1):not(#_z2) body .it h3 { font-size: 17px !important; line-height: 1.3 !important; }
+  /* Preserve bold display stat numbers */
+  html:not(#_z1):not(#_z2) body .ghm b { font-size: 20px !important; }
+  html:not(#_z1):not(#_z2) body .ghm span { font-size: 16px !important; }
+  html:not(#_z1):not(#_z2) body .w2-three b { font-size: 22px !important; }
+  html:not(#_z1):not(#_z2) body .specs b { font-size: 19px !important; }
+  html:not(#_z1):not(#_z2) body #c-t { font-size: 36px !important; }
+  /* Keep Stock photo badge neat on 390px cards */
+  html body .stk, html body .hstk {
+    padding: 3px 8px !important;
+    line-height: 1.15 !important;
+    max-width: calc(100% - 10px) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* >=44px tap targets on all interactive elements */
+  html body main button,
+  html body main a.btn,
+  html body main .btn,
+  html body main a.go,
+  html body main .go,
+  html body main a.w2go,
+  html body main .w2btn,
+  html body main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  html body main select,
+  html body main summary,
+  html body header.shop-ph a,
+  html body header.shop-ph button,
+  html body header.shop-ph input,
+  html body .v9-tab,
+  html body .v9-sub,
+  html body .v9-pill,
+  html body .v9-sv,
+  html body .v9-cta,
+  html body .v9-more-btn,
+  html body .v9-p3d a,
+  html body .sc-jg a,
+  html body .w2-cur-grid a,
+  html body .w2-secs a,
+  html body .w2-pl a,
+  html body .w2-acts a,
+  html body .it .gb-sv,
+  html body .it .gb-open,
+  html body .it [data-o],
+  html body .pg a,
+  html body .pg button,
+  html body .subs button,
+  html body .qp button,
+  html body .actv button,
+  html body #pcat button,
+  html body #ppag button,
+  html body [data-tab],
+  html body .ptabs button,
+  html body .pchips button,
+  html body .ft2 a,
+  html body .ft2 .fc a,
+  html body .qbar {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+  html body .crumb a,
+  html body main p a,
+  html body .it a.cr,
+  html body .pc a.cr,
+  html body .qmh a,
+  html body .ft2 .fc a,
+  html body .ft2 .fl a {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 44px !important;
+    min-width: 44px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
+  html body main summary,
+  html body .w2-cur-grid a,
+  html body .w2-secs a,
+  html body .sc-jg a {
+    display: flex !important;
+    align-items: center !important;
+  }
+  /* Clean wrapping on phone so 16px/44px never causes horizontal overflow */
+  html body .w2-cur-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+  html body .doors.doors-4 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html body .cta, html body .cta-pair, html body .w2-acts, html body .v9-acts, html body .gb-acts, html body .v9-seg, html body .sc-jg {
+    flex-wrap: wrap !important;
+  }
+  html body .v9-grid, html body #view .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+  }
+  html body .v9-acts, html body .it .gb-acts {
+    display: flex !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  html body .v9-acts > *, html body .it .gb-acts > * {
+    flex: 1 1 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  /* Tables stay inside 390px without overflowing */
+  html body .ptbl-wrap, html body .tblw, html body table {
+    max-width: 100% !important;
+  }
+}
+</style>
+<style id="gb3d-sidebar-top-2026-12-24">
+@media (min-width: 960px) {
+  html:not(#_z1):not(#_z2) body #menu {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+  }
+  html:not(#_z1):not(#_z2) body #menu .sblogo {
+    display: flex !important;
+    align-items: center !important;
+    flex: none !important;
+    margin-top: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+  html:not(#_z1):not(#_z2) body #menu .navb {
+    margin-top: auto !important;
+    flex: none !important;
+  }
+}
+@media (min-width: 960px) and (max-height: 860px) {
+  html:not(#_z1):not(#_z2) body #menu {
+    padding: 16px 14px 14px !important;
+  }
+  html:not(#_z1):not(#_z2) body #menu .sblogo {
+    margin-bottom: 12px !important;
+  }
+  html:not(#_z1):not(#_z2) body #menu .navk {
+    margin: 0 0 6px !important;
+  }
+  html:not(#_z1):not(#_z2) body #menu .navl a {
+    padding: 6px 10px !important;
+  }
+  html:not(#_z1):not(#_z2) body #menu .navb {
+    padding-top: 8px !important;
+  }
+}
+</style>
+</body></html>
