@@ -1121,4 +1121,46 @@ section.gh{position:relative;padding:0;display:flex;flex-direction:column;overfl
  .w2-cus .w2-ways a{padding:9px!important}
  .w2-cus .w2-ways small{overflow-wrap:anywhere}
 }}
+/* Menu logo lines up with the menu; card notes and contact lines big enough to read */
+@media (min-width:960px){#menu .sblogo{padding-right:6px!important;align-self:flex-start;margin-left:0!important}}
+.dr-t b{text-wrap:balance}
+@media (min-width:641px){main .doors.doors .dr-t.dr-t small{font-size:15px!important;line-height:1.4!important}}
+@media (min-width:1440px){.dr-t b{font-size:17.5px!important;letter-spacing:-.025em;white-space:nowrap}}
+#menu .navi,#menu .navi *{font-size:14.5px!important}
+@media (min-width:960px) and (max-width:1199px){#menu .navi a[href^=mailto]{font-size:13.5px!important;letter-spacing:-.02em}}
+/* Fewer boxes: lists read as lists, one sheet for prices, more air between blocks */
+.w2-cat .w2-cur-grid{gap:0 28px!important}
+.w2-cat .w2-cur-grid a{background:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.2)!important;border-radius:0!important;padding:8px 2px!important;min-height:48px!important}
+.w2-cat .w2-cur-grid a:hover{border-bottom-color:var(--gb-tint)!important}
+.w2-cat .w2-cur-grid a:hover span{color:var(--gb-tint)}
+.w2-cus .w2-ways a{background:none!important;box-shadow:none!important;border:0!important}
+@media (min-width:641px){
+ .w2-cat .w2-cur-grid span{font-size:16px!important;line-height:1.2}
+ .w2-cat .w2-cur-grid b{font-size:14px!important}
+ .w2-pri .w2-pl{gap:0!important;background:var(--tile);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 rgba(43,32,24,.12)}
+ .w2-pri .w2-pl li{border-right:1px solid rgba(43,32,24,.12);border-bottom:1px solid rgba(43,32,24,.12);margin:0 -1px -1px 0}
+ .w2-pri .w2-pl a{background:none!important;box-shadow:none!important;border-radius:0!important;border:0!important;padding:16px 18px!important}
+ .w2-pri .w2-pl a:hover{transform:none!important;background:var(--tile2)!important}
+}
+@container w2 (min-width:960px){
+ .w2g{gap:28px!important}
+ .w2-cat .w2b{padding:28px 32px!important}
+ .w2c h3{font-size:30px!important}
+ .w2-cus{padding:28px 28px 18px!important}
+ .w2-cus .w2-ways{gap:0!important}
+ .w2-cus .w2-ways li+li{border-top:1px solid rgba(255,255,255,.18)}
+ .w2-cus .w2-ways li a{padding:10px 0!important}
+ .w2-cus .w2-ways b{font-size:18px!important}
+ .w2-pri .w2-sum{padding:30px 12px 26px 30px!important}
+ .w2-pri .w2-mats{padding:28px 28px 24px 12px!important}
+ .w2-pri .w2-three{display:block!important;max-height:none!important;flex:none!important;margin:18px 0!important}
+ .w2-pri .w2-three li{background:none!important;border-radius:0!important;padding:12px 0!important;border-top:1px solid rgba(43,32,24,.18)}
+ .w2-pri .w2-three li b{color:var(--gb-acc)!important;font-size:34px!important}
+ .w2-pri .w2-three li :is(span,i){color:var(--pn-ink)!important;font-size:16px!important}
+ .w2-pri .w2-three li+li::before{left:auto;right:0;top:-13px;width:26px;height:26px;font-size:18px;line-height:26px}
+ .w2-quo h3,.w2-app h3{font-size:23px!important}
+}
+@container w2 (min-width:960px) and (max-width:1100px){.w2-cat .w2b{padding:22px!important}.w2-cat .w2-cur-grid{gap:0 18px!important}.w2-cat .w2-cur-grid span{font-size:15px!important}.w2-pri .w2-pl a{padding:14px!important}.w2-pri .w2-three li b{font-size:28px!important}.w2-quo h3,.w2-app h3{font-size:20px!important}.w2g{gap:22px!important}}
+@media (min-width:1200px){.pick{padding:48px 0 56px!important}.doors.doors-4{gap:22px!important;margin-bottom:28px!important}}
+@container w2 (min-width:960px){.w2-cat{grid-template-columns:minmax(0,27%) minmax(0,1fr)!important}.w2-cat .w2-mos{--mc:1;--mr:3;grid-template-columns:1fr!important}.w2-cat .w2-mos i:nth-child(n+4){display:none}.w2-cat .w2-cur-grid span{font-size:15.5px!important;letter-spacing:-.015em}.w2-cat .w2-cur-grid{gap:0 24px!important}}
 </style></body></html>
