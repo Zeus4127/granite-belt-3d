@@ -2951,7 +2951,7 @@ a.gb-open:hover { background: #1c5a68; }
       grid.innerHTML = '<div class="v9-empty">' + (state.cat === 'saved' ? 'No saved picks yet — tap Save on any print you like.' : 'No picks match that filter. Try clearing the search box.') + '</div>';
     } else {
       var show = list.slice(0, state.limit);
-      grid.innerHTML = show.map(function(it) {
+      grid.innerHTML = show.map(function(it, n) {
         var sv = isSaved(it.id);
         var badge = it.s
           ? '<span class="v9-b-sell">Ready to order</span>'
@@ -2960,7 +2960,7 @@ a.gb-open:hover { background: #1c5a68; }
           ? '<a class="v9-cta v9-ord" href="' + esc(it.u.indexOf('http') === 0 ? ('quote.html?item=' + encodeURIComponent(it.t)) : it.u) + '">' + (it.p && it.p !== 'Quote' ? ('Order ' + esc(it.p)) : 'Get quote') + '</a>'
           : '<a class="v9-cta" href="' + esc(it.u) + '" target="_blank" rel="noopener">3D view →</a>';
         return '<article class="v9-card">'
-          + '<div class="v9-pic"><img src="' + esc(it.i) + '" alt="' + esc(it.t) + '" loading="lazy" width="400" height="300"></div>'
+          + '<div class="v9-pic"><img src="' + esc(it.i) + '" alt="' + esc(it.t) + '" loading="' + (n < 12 ? 'eager' : 'lazy') + '" width="400" height="300"></div>'
           + '<div class="v9-body">'
           + '<div class="v9-badge-row">' + badge + '</div>'
           + '<h3 class="v9-title">' + esc(it.t) + '</h3>'
@@ -3231,4 +3231,25 @@ body.gb-land .shop-ph .sconsole{margin-top:0!important}
  .v9-wall .v9-pill{flex:none!important;width:auto!important;padding:0 13px!important;min-height:40px;font-size:13.5px!important}
 }
 @media (min-width:641px) and (max-width:1199px){.v9-wall .v9-tab{padding:0 6px!important;font-size:13px!important;letter-spacing:-.01em}.v9-wall .v9-bar{gap:8px!important}.v9-wall .v9-pill{padding:0 9px!important;font-size:13px!important}}
+/* Prints sooner: shorter heading panel, tabs and shortcuts on one line each */
+@media (min-width:1200px){
+ body.gb-land .shop-ph #tmos{--h:96px;margin-bottom:12px!important}
+ body.gb-land .sconsole.sc-two{padding-top:18px!important;padding-bottom:18px!important}
+ body.gb-land .shop-ph h1{font-size:32px!important;max-width:none!important;margin:4px 0 8px!important}
+}
+@media (min-width:641px){.v9-wall .v9-subs{margin-bottom:6px!important}.v9-wall .v9-bar{margin-bottom:12px!important;padding-bottom:10px!important}}
+@media (max-width:640px){
+ .sc-jumps{padding:10px 0 10px 12px!important}
+ .sc-jg{display:flex!important;overflow-x:auto;scrollbar-width:none;gap:8px!important;padding-right:12px}
+ .sc-jg::-webkit-scrollbar{display:none}
+ .sc-jg a{flex:none;padding:0 14px!important;white-space:nowrap}
+}
+@media (min-width:1560px){
+ .v9-wall .v9-tabs{display:flex!important;gap:4px!important}
+ .v9-wall .v9-tab{flex:1 1 auto;min-width:0;padding:0 3px!important;font-size:13px!important;letter-spacing:-.025em}
+ .v9-wall .v9-tab small{margin-left:3px;font-size:12.5px!important;letter-spacing:-.06em}
+}
+@media (min-width:641px) and (max-width:1199px){
+ .v9-wall .v9-subs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;min-height:44px;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+}
 </style></body></html>
