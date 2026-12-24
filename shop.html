@@ -2740,7 +2740,7 @@ a.gb-open:hover { background: #1c5a68; }
   var DATA = null;
   var loading = false;
   function initLimit() {
-    return 48;
+    return innerWidth<641?24:48; // phone opens with 24, Show more adds the rest
   }
   function getUrlCat() {
     try {
@@ -3184,4 +3184,51 @@ a.gb-open:hover { background: #1c5a68; }
     mountWall();
   }
 })();
-</script><!-- V9_CURATED_WALL_END --></body></html>
+</script><!-- V9_CURATED_WALL_END --><style id="gb-shop-head">
+/* Side menu: still scrolls, no grey bars */
+#menu{overflow-x:hidden;scrollbar-width:none}
+#menu::-webkit-scrollbar{display:none}
+/* Phone: the results heading gets its own line above the sort box */
+@media (max-width:640px){
+ #view>.lh{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important}
+ #view>.lh h2{font-size:24px!important;line-height:1.15!important}
+ #view>.lh>.tools{display:flex!important;flex-wrap:wrap!important;gap:8px!important;width:100%!important}
+}
+/* Photo strip: whole photos in their true shape, clear of the search panel */
+body.gb-land .shop-ph #tmos{--h:120px;height:var(--h)!important;margin:0 auto 14px!important;align-items:center;align-content:center;overflow:hidden!important}
+body.gb-land .shop-ph #tmos i{height:auto!important;aspect-ratio:1;border-radius:0!important;clip-path:inset(calc(50% - var(--h)/2) 0 round 10px)}
+body.gb-land .shop-ph .sconsole{margin-top:0!important}
+@media (max-width:1199px){body.gb-land .shop-ph #tmos{--h:82px}}
+@media (max-width:640px){body.gb-land .shop-ph #tmos{--h:62px;margin-bottom:10px!important}}
+/* Readable card and button text */
+.v9-body .v9-maker,.v9-badge-row span,.v9-sub,.v9-tab small,.v9-sub small{font-size:13px!important}
+@media (max-width:640px){
+ .v9-body .v9-title{font-size:15px!important;line-height:1.25!important}
+ .v9-acts .v9-sv,.v9-acts .v9-cta,.v9-seg .v9-pill,.v9-tab,.sc-jg a{font-size:13.5px!important}
+ .v9-acts .v9-sv{padding-left:8px!important;padding-right:8px!important}
+}
+/* The menu colour runs the full height of the page */
+@media (min-width:960px){
+ body{position:relative}
+ body::before{content:"";position:absolute;z-index:0;top:0;bottom:0;left:0;width:var(--sbw);background:color-mix(in srgb,var(--gb-slate2) 80%,#000)}
+}
+@media (max-width:640px){.v9-seg .v9-pill{font-size:12.5px!important;letter-spacing:-.01em;padding-left:4px!important;padding-right:4px!important}.v9-body .v9-title{font-size:14px!important}}
+/* Filters: one main row of tabs, one quiet row of shortcuts, one row of filters, then the prints */
+.v9-wall .v9-subs{display:flex!important;flex-wrap:wrap!important;background:none!important;border:0!important;padding:2px 0!important;gap:0 18px!important}
+.v9-wall .v9-subs::-webkit-scrollbar,.v9-wall .v9-bar::-webkit-scrollbar,.v9-wall .v9-tabs::-webkit-scrollbar{display:none}
+.v9-wall .v9-sub{flex:none;background:none!important;border-color:transparent!important;box-shadow:none!important;padding:0 2px!important;color:#215870;text-decoration:underline;text-decoration-color:rgba(33,88,112,.35);text-underline-offset:4px;min-height:34px}
+.v9-wall .v9-sub[aria-pressed="true"]{color:#8E3B2E!important;text-decoration-color:currentColor}
+.v9-wall .v9-seg{background:rgba(20,67,78,.08);border-radius:99px;padding:3px!important;gap:2px!important}
+.v9-wall .v9-pill{border-color:transparent!important;background:transparent;box-shadow:none!important}
+.v9-wall .v9-pill[aria-pressed="true"]{background:#14434E!important;color:#fff!important}
+@media (max-width:640px){
+ .v9-wall .v9-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}
+ .v9-wall .v9-subs{flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}
+ .v9-wall .v9-sub{min-height:44px}
+ .v9-wall .v9-tab{flex:none!important;padding:0 14px!important;min-height:44px}
+ .v9-wall .v9-bar{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:10px!important}
+ .v9-wall .v9-seg{display:flex!important;flex:none!important;width:auto!important}
+ .v9-wall .v9-pill{flex:none!important;width:auto!important;padding:0 13px!important;min-height:40px;font-size:13.5px!important}
+}
+@media (min-width:641px) and (max-width:1199px){.v9-wall .v9-tab{padding:0 6px!important;font-size:13px!important;letter-spacing:-.01em}.v9-wall .v9-bar{gap:8px!important}.v9-wall .v9-pill{padding:0 9px!important;font-size:13px!important}}
+</style></body></html>
