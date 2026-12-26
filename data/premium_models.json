@@ -2,7 +2,7 @@
   "section": "Premium models",
   "updated": "2026-12-17",
   "max_capacity": 100000,
-  "total_models": 466,
+  "total_models": 465,
   "sprite_per_sheet": 48,
   "mosaic_indices": [
     1,
@@ -141,7 +141,7 @@
       "k": "woodland-creatures",
       "n": "Woodland and Land Creatures",
       "b": "Articulated wolves, foxes, reptiles, owls, frogs, turtles and forest critters.",
-      "c": 114,
+      "c": 113,
       "cover": [
         270,
         259,
@@ -151,7 +151,7 @@
       "subs": [
         [
           "Forest animals and pets",
-          64
+          63
         ],
         [
           "Birds, owls and bats",
@@ -7942,26 +7942,6 @@
           "category": "Baby Dragons and Tadlings",
           "subcategory": "Tiny dragon pairs",
           "sprite_idx": 384,
-          "pure_photo": true,
-          "in_membership": true,
-          "print_hours": null,
-          "grams": null,
-          "colours": null,
-          "our_photo": null,
-          "price_aud": null,
-          "hero_featured": true
-        },
-        {
-          "id": "1060651",
-          "designer": "cinderwing3d",
-          "designer_name": "Cinderwing3D",
-          "name": "Grenurtle",
-          "raw_name": "Grenurtle",
-          "url": "https://thangs.com/designer/Cinderwing3D/3d-model/Grenurtle-1060651",
-          "section": "woodland-creatures",
-          "category": "Woodland and Land Creatures",
-          "subcategory": "Forest animals and pets",
-          "sprite_idx": 385,
           "pure_photo": true,
           "in_membership": true,
           "print_hours": null,
