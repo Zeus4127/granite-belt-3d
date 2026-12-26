@@ -16,10 +16,10 @@
 
   /* ---- what may be sold ---- */
   var norm=function(i){return String(i).replace(/^ar_/,"").replace(/[^a-z0-9]/gi,"")};
-  var okRow=function(r){return!!r&&r[0]!=="gone"&&r[17]!==1&&+r[8]>0},okPick=function(x){return!!x&&!!x.s&&+String(x.p||"").replace(/[^0-9.]/g,"")>0};
+  var okRow=function(r){return!!r&&r[0]!=="gone"&&r[17]!==1&&+r[8]>0},okPick=function(x){return!!x&&!!x.s};
   function prune(rows,picks){
-    var ok={};(rows||[]).forEach(function(r){ok[norm(r[0])]=okRow(r)});
-    (picks||[]).forEach(function(x){var k=norm(x.id);if(!(k in ok))ok[k]=okPick(x)});
+    var ok={},no={};(rows||[]).forEach(function(r){var k=norm(r[0]);ok[k]=okRow(r);if(r[17]===1)no[k]=1});
+    (picks||[]).forEach(function(x){var k=norm(x.id);if(!no[k]&&!ok[k])ok[k]=okPick(x)});
     var b=bag(),k=b.filter(function(x){return x.src==="show"||ok[norm(x.id)]===true});
     if(k.length!==b.length){put(KEY,k);pill()}
     return b.length-k.length}
@@ -91,8 +91,8 @@
       var i=t.id==="d-order"?window.gbCur:+t.dataset.o,r=C[i];if(!okRow(r))return null;
       return{id:String(r[0]),src:"cat",name:r[1],maker:r[2],base:+r[8],big:!!r[9],style:"background-size:800% 600%;background-image:url(m/cat/s"+Math.floor(i/48)+".webp);background-position:"+(i%48%8/7*100)+"% "+(Math.floor(i%48/8)/5*100)+"%"}}
     var c=t.closest(".v9-card");
-    if(c){var id=$("[data-v9sv]",c).dataset.v9sv,x=(window.gbPicks||[]).find(function(p){return p.id===id});if(!okPick(x))return null;
-      return{id:x.id,src:"pick",name:x.t,maker:x.m,base:+String(x.p).replace(/[^0-9.]/g,""),big:x.cat==="huge",style:"background-image:url("+encodeURI(x.i)+")"}}
+    if(c){var id=$("[data-v9sv]",c).dataset.v9sv,x=(window.gbPicks||[]).find(function(p){return p.id===id});if(!okPick(x)||(window.gbC||[]).some(function(r){return r[17]===1&&norm(r[0])===norm(x.id)}))return null;
+      return{id:x.id,src:"pick",name:x.t,maker:x.m,base:+String(x.p||"").replace(/[^0-9.]/g,""),big:x.cat==="huge",style:"background-image:url("+encodeURI(x.i)+")"}}
     return null}
   if(page==="shop"){
     document.addEventListener("click",function(e){
