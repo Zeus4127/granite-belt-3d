@@ -1,0 +1,43 @@
+# Granite Belt 3D
+
+> Granite Belt 3D is a local 3D printing studio in Stanthorpe, QLD 4380 with 46,255 catalogued designs (27,877 ready-to-order sellable items) printed on a Bambu Lab X2D up to 25.5 cm (256 mm build plate) with quality filament, free Stanthorpe pickup, and Australia-wide shipping under a strict legal-only studio policy.
+
+- **Status:** Live
+- **Canonical URL:** https://zeus4127.github.io/granite-belt-3d/ (Live GitHub Pages site; planned custom domain granitebelt3d.com.au not live yet)
+- **Location / Region:** Stanthorpe, QLD 4380 (Granite Belt, Queensland, Australia)
+- **Audience:** Granite Belt locals, Stanthorpe and winery visitors, trades, home-decor buyers, campers, and Australia-wide online buyers.
+- **Facts Verified:** 2026-12-29
+
+## Verified Key Facts
+
+- Catalog of 46,255 3D designs, including 27,877 Ready to Order sellable items.
+- Printed on a Bambu Lab X2D with quality filament only (never cheap filament).
+- Maximum single-piece build height is 25.5 cm (256 mm Bambu Lab X2D build plate).
+- Free local pickup in Stanthorpe (QLD 4380) plus Australia-wide shipping.
+- Online shop includes a multi-item Quote Bag, instant Size & Colour Picker (resized prices clearly labelled Estimate), Ready to Order switch, and a Photo-to-3D mobile intake form.
+- Strict legal-only studio policy: no weapons, skulls, demons, or unlicensed IP sold; unlicensed character or brand models are strictly Gift only (not for sale).
+
+## Storefront & Tools
+
+- [Granite Belt 3D Catalog](https://zeus4127.github.io/granite-belt-3d/): Browse 46,255 designs with Ready to Order filter, Quote Bag, and Size & Colour Picker.
+- [Custom & Photo-to-3D Requests](https://zeus4127.github.io/granite-belt-3d/custom.html): Submit custom print dimensions or photo-to-3D quote requests.
+
+## Common Questions (Plain-English Summary)
+
+- **What printer and build size does Granite Belt 3D use?** Granite Belt 3D prints on a Bambu Lab X2D using quality filament only, with a maximum single-piece build height of 25.5 cm (256 mm build plate).
+- **Where is Granite Belt 3D located and do you ship across Australia?** Granite Belt 3D is based in Stanthorpe, QLD 4380 on Queensland's Granite Belt. Free local Stanthorpe pickup is available alongside Australia-wide shipping.
+- **How many designs are in the Granite Belt 3D catalog?** The live catalog holds 46,255 designs, with 27,877 Ready to Order sellable items filterable via the Ready to Order switch.
+- **What items does Granite Belt 3D refuse to print or sell?** Strict legal-only studio policy: no weapons, skulls, demons, or unlicensed IP sold (including guns, swords, knives, axes, prop weapons, adult/offensive prints, and unlicensed character or brand models).
+
+## Boundaries & Honest Disclosures
+
+- Strict legal-only studio policy: does NOT print or sell guns, gun parts, swords, katanas, knives, utility knives, axes, prop weapons, or weapon stands.
+- Strict legal-only studio policy: no skulls, demons, occult items, smoking/drug gear, or adult/offensive items sold.
+- Does NOT sell unlicensed character, brand, sports team, or band IP (such models are strictly marked Gift only with no price, no Order button, and refused by the Quote Bag).
+- Does NOT print single solid pieces taller than 25.5 cm (256 mm Bambu Lab X2D build plate).
+
+## Optional
+
+- [Full Plain-English AI Reference (llms-full.txt)](./llms-full.txt): Complete verified Q&A, boundaries, and structured facts for Granite Belt 3D.
+- Structured Schema.org JSON-LD is embedded inline inside the site's HTML pages (zero fabricated ratings).
+- Crawler policy (`robots.txt`) applies at a custom domain root once moved off the `github.io` subfolder.
