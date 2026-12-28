@@ -2,7 +2,7 @@
   "section": "Premium models",
   "updated": "2026-12-17",
   "max_capacity": 100000,
-  "total_models": 465,
+  "total_models": 464,
   "sprite_per_sheet": 48,
   "mosaic_indices": [
     1,
@@ -201,7 +201,7 @@
       "k": "seasonal-fidgets",
       "n": "Seasonal, Fidgets and Stands",
       "b": "Christmas, Halloween, clicker fidgets, keychains, hearts and display stands.",
-      "c": 74,
+      "c": 73,
       "cover": [
         292,
         251,
@@ -215,7 +215,7 @@
         ],
         [
           "Halloween and gothic",
-          16
+          15
         ],
         [
           "Clickers, fidgets and keychains",
@@ -5390,26 +5390,6 @@
           "our_photo": null,
           "price_aud": null,
           "hero_featured": true
-        },
-        {
-          "id": "1142991",
-          "designer": "cinderwing3d",
-          "designer_name": "Cinderwing3D",
-          "name": "Tiny Skull Snail",
-          "raw_name": "Tiny Skull Snail",
-          "url": "https://thangs.com/designer/Cinderwing3D/3d-model/Tiny%20Skull%20Snail-1142991",
-          "section": "seasonal-fidgets",
-          "category": "Seasonal, Fidgets and Stands",
-          "subcategory": "Halloween and gothic",
-          "sprite_idx": 257,
-          "pure_photo": true,
-          "in_membership": true,
-          "print_hours": null,
-          "grams": null,
-          "colours": null,
-          "our_photo": null,
-          "price_aud": null,
-          "hero_featured": false
         },
         {
           "id": "1142989",
