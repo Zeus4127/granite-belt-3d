@@ -43,7 +43,7 @@ dialog.gq::backdrop{background:rgba(10,30,32,.62)}
 .gq-scale-txt b{display:block;color:#16232A;font-size:14px;margin-bottom:3px}
 
 /* Plain-English AU Climate Material Picker */
-.gq-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gq-m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .gq-m button{min-height:84px;padding:10px 11px;border:1.5px solid #B9C2BF;border-radius:14px;background:#fff;color:#16232A;font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,background .15s}
 .gq-m button:hover{border-color:#1D5A67}
 .gq-m-top{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
@@ -181,3 +181,36 @@ body[data-page=shop] #gq-pill{display:none!important}
   #gq-photo{grid-template-columns:1fr;padding:18px}
 }
 #d-order[hidden],#d-price[hidden],#d-gift[hidden],#d-gift-note[hidden]{display:none!important}
+
+/* R7 additions: licence credit, split bag notice, honest file notice, skip link, 320px fixes */
+.skip{position:absolute;left:-9999px;top:8px;z-index:9999;background:#14434E;color:#fff;padding:12px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{left:10px;outline:3px solid #E0A43A}
+.gq-lic{font-size:12.5px;line-height:1.45;color:#2c4046;background:#f4efe6;border:1px solid rgba(20,67,78,.14);border-radius:10px;padding:10px 12px;margin:10px 0}
+.gq-lic a{color:#14434E;font-weight:700}
+.gq-lic-note{display:block;margin-top:4px;color:#4a5e63}
+.gq-mode-note{font-size:12.5px;color:#354a50;align-self:center;padding:0 6px}
+.gq-gone{background:#fff3cd;color:#4a2f00;border:1.5px solid #c98a1c;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:0 0 12px}
+.gq-split{background:#fff8e6;border:1.5px solid #c98a1c;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:13.5px;color:#352500}
+.gq-split-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gq-file-honest{background:#eef5f4;border:1.5px solid #1D5A67;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.45;color:#16282d;margin:0 0 8px}
+.gq-next-link,#gq-photo .gq-next-link{display:block!important;width:fit-content;max-width:100%;margin:10px 0 8px!important;background:#14434E!important;color:#fff!important;padding:10px 15px!important;border-radius:10px;font-weight:700;text-decoration:none;line-height:1.4!important;white-space:normal!important;box-sizing:border-box}
+.gq-next-link:hover{background:#0e313a!important}
+.gq-c button[hidden]{display:none!important}
+.gq-s button[aria-pressed="true"],.gq-m button[aria-pressed="true"]{background:#14434E!important;border-color:#14434E!important;color:#fff!important}
+.gq-s button[aria-pressed="true"] b,.gq-s button[aria-pressed="true"] span,.gq-m button[aria-pressed="true"] b,.gq-m button[aria-pressed="true"] span{color:#fff!important}
+.gq-s button[aria-pressed="false"],.gq-m button[aria-pressed="false"]{background:#fff!important;color:#16232A!important}
+.gq-s button[aria-pressed="false"] b,.gq-m button[aria-pressed="false"] b{color:#16232A!important}
+.gq-s button[aria-pressed="false"] span,.gq-m button[aria-pressed="false"] span{color:#465a61!important}
+.q-next-wrap{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px;max-width:100%}
+.q-next-wrap .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;text-decoration:none;max-width:100%;white-space:normal;text-align:center;box-sizing:border-box}
+.q-next-wrap .btn-sec{background:#eef3f2;color:#14434E;border:1.5px solid #14434E;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;min-height:46px;max-width:100%}
+#s-active button{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:380px){
+  .top,.tb,.bar{gap:6px!important;padding-left:10px!important;padding-right:10px!important;max-width:100vw;box-sizing:border-box}
+  .top .logo,.tb .logo{font-size:14px!important;min-width:0;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .top .qbar,.tb .qbar{padding:8px 9px!important;font-size:12px!important;white-space:nowrap}
+  .top .qbar span,.tb .qbar span{display:none!important}
+  #menu-btn{flex:0 0 auto;min-width:40px!important;width:40px!important;padding:0!important}
+}
+
+.gq-mode-badge{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:#14434E;color:#fff;font:750 14.5px/1 var(--fb,sans-serif);white-space:nowrap}
