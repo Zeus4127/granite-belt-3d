@@ -282,4 +282,137 @@ window.GB_SHOP_MODE = 'proven';
   } else {
     bindGlobalMenuInert();
   }
+
+  /* ------------------------------------------------------------------------
+     DEFERRED OFFLINE SERVICE WORKER REGISTRATION (runs on EVERY page!)
+     Waits until after window load + 650 ms so cold phone first load suffers
+     zero extra bandwidth or main-thread contention, then registers sw.js and
+     asks it to cache the current page's already-loaded images from HTTP cache.
+     ------------------------------------------------------------------------ */
+  function registerOfflineSw() {
+    if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+    function sendPageImages(worker) {
+      if (!worker || typeof worker.postMessage !== "function") return;
+      try {
+        var seen = {}, urls = [];
+        var imgs = document.querySelectorAll("img");
+        for (var i = 0; i < imgs.length; i++) {
+          var src = imgs[i].currentSrc || imgs[i].getAttribute("src") || "";
+          if (!src || src.indexOf("data:") === 0 || src.indexOf("blob:") === 0) continue;
+          var abs = new URL(src, location.href).href;
+          if (!seen[abs]) { seen[abs] = 1; urls.push(abs); }
+        }
+        var vids = document.querySelectorAll("video[poster]");
+        for (var j = 0; j < vids.length; j++) {
+          var psrc = vids[j].getAttribute("poster") || "";
+          if (!psrc || psrc.indexOf("data:") === 0 || psrc.indexOf("blob:") === 0) continue;
+          var pabs = new URL(psrc, location.href).href;
+          if (!seen[pabs]) { seen[pabs] = 1; urls.push(pabs); }
+        }
+        if (urls.length) worker.postMessage({ type: "GB3D_CACHE_PAGE", urls: urls });
+      } catch (e) {}
+    }
+    function start() {
+      setTimeout(function () {
+        try {
+          navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {});
+          navigator.serviceWorker.ready.then(function (reg) {
+            sendPageImages(navigator.serviceWorker.controller || (reg && reg.active));
+          }).catch(function () {});
+        } catch (e) {}
+      }, 650);
+    }
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+  }
+  registerOfflineSw();
+})();
+/* Large-text switch: adds "gb-lt" to <html> only when the visitor's text is at least 1.3x normal
+   (browser text-size setting or phone text zoom). Layout relaxations hang off this class, so the
+   normal-size shop is never changed by them. */
+(function () {
+  var root = document.documentElement, probe = null;
+  function apply() {
+    var px = parseFloat(getComputedStyle(root).fontSize) || 16;
+    if (probe) px = Math.max(px, probe.offsetHeight || 0);
+    root.classList.toggle("gb-lt", px / 16 >= 1.3);
+    root.classList.toggle("gb-mt", px / 16 >= 1.15);
+  }
+  function watch() {
+    if (probe || !document.body) return;
+    probe = document.createElement("div");
+    probe.setAttribute("aria-hidden", "true");
+    probe.style.cssText = "position:absolute;left:0;top:0;width:1px;height:1em;font-size:1rem;visibility:hidden;pointer-events:none";
+    document.body.appendChild(probe);
+    if ("ResizeObserver" in window) new ResizeObserver(apply).observe(probe);
+    apply();
+  }
+  apply();
+  if (document.body) watch(); else document.addEventListener("DOMContentLoaded", watch);
+  window.addEventListener("resize", apply);
+})();
+
+/* Round 4: large-text layout. Rules start with html.gb-lt (text 1.3x or more) or html.gb-mt (1.15x or
+   more). The one html:not(.gb-mt) rule keeps words whole at normal size, as they were before the large-text work.
+   Narrow side-by-side boxes drop to fewer columns so long words stay whole. */
+(function () {
+  var st = document.createElement("style");
+  st.id = "gb-lt-r4";
+  st.textContent = [
+    "html.gb-lt :is(.gb-depts-grid,.ap-depts-grid,.doors,.lz-grid4,.pgrid,.why,.specs,.steps,.w2-pl){grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))!important}",
+    "html.gb-lt :is(.ap-how,.ap-go,.wy3){grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr))!important}",
+    "html.gb-lt .ap-how li{overflow-wrap:break-word}",
+    "html.gb-lt .stl-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5rem),1fr))!important}",
+    "html.gb-lt .w2-three{grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))!important}",
+    "html.gb-mt .w2-three li{flex-wrap:wrap}",
+    "html.gb-mt .w2-three b{flex:none;min-width:min-content!important}",
+    "html.gb-lt .w2-three span{flex:1 1 7.5rem;overflow-wrap:break-word}",
+    "html.gb-mt .w2-chip{flex-wrap:wrap;overflow-wrap:break-word}",
+    "html.gb-lt .cat6-card .cr{overflow-wrap:break-word}",
+    "html.gb-lt .w2-pl a{align-content:flex-start}",
+    "html.gb-lt .w2-pl b{flex:1 1 7.5rem}",
+    "html.gb-lt :is(.w2-wh,.w2-ht){flex:0 1 auto;white-space:normal}",
+    "html.gb-mt .w2-plf>summary{flex-wrap:wrap}",
+    "html.gb-mt .w2-plf>summary>span{flex:0 1 auto;min-width:min-content;overflow-wrap:normal}",
+    "html.gb-mt [data-total]{white-space:nowrap!important;overflow-wrap:normal!important;flex:none}",
+    "html.gb-lt .w2-ways a{grid-template-columns:auto minmax(0,1fr)!important;gap:8px;padding-right:6px}",
+    "html.gb-lt .w2-ways a>:last-child:not(span){grid-column:2}",
+    "html.gb-lt .w2-ways small{letter-spacing:-.015em}",
+    "html.gb-lt .w2-quo h3{font-size:1.06rem!important}",
+    "html.gb-lt #pick .sh{grid-template-columns:minmax(0,1fr)!important}",
+    "html.gb-lt .pm-spot a span{max-width:calc(100% - 8px)!important;padding:4px 6px!important}",
+    "html.gb-lt .pm-spot a span b{font-size:min(1em,calc((100vw - 60px)/21))!important;line-height:1.2;overflow-wrap:normal!important}",
+    "@media (max-width:1200px){",
+    "html.gb-lt .ptab tr.prow{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px;padding:14px}",
+    "html.gb-lt .ptab tr.prow>*{display:block!important;width:auto;max-width:100%;padding:0!important;border:0}",
+    "html.gb-lt .ptab tr.prow>:is(td:nth-child(4),td:nth-child(5),td:nth-child(6)){display:none!important}",
+    "html.gb-lt .ptab tr.prow .pp{white-space:normal}",
+    "}",
+    "@media (max-width:1100px){",
+    "html.gb-lt .qh2{grid-template-columns:minmax(0,1fr)!important}",
+    "html.gb-lt .cat6-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))!important}",
+    "}",
+    "@media (min-width:900px) and (max-width:1200px){",
+    "html.gb-lt .pz h1{font-size:60px!important}",
+    "}",
+    "@media (max-width:420px){",
+    "html.gb-lt .ght h1{font-size:14.6vw!important}",
+    "html.gb-lt .w3t{padding:14px 10px!important}",
+    "}",
+    "html.gb-lt .ghm b:not([data-total]){white-space:normal!important;overflow-wrap:normal}",
+    "html.gb-lt .w2-ways a>em:last-child{display:none!important}",
+    "html.gb-lt .w2-cus .w2go{position:static!important;order:9;align-self:flex-start}",
+    "html.gb-lt .ap-c li::before{width:1.3125rem;height:1.3125rem}",
+    "html.gb-lt .ap-c li{padding-left:1.8rem}",
+    "html.gb-lt .w2-ways a::before{width:1.75rem;height:1.75rem}",
+    "html.gb-lt :is(#qf,#gq-photo){grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))!important}",
+    "html.gb-lt .qph .tip ul{column-count:1!important}",
+    "html.gb-mt .ap-how{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))!important}",
+    "html:not(.gb-mt) :is(.ap-c h2,.ptab th,.ptab td,.w2-plf>summary>span){overflow-wrap:normal!important}",
+    "html.gb-mt:not(.gb-lt) .ptab tbody th{font-size:16px!important}",
+    "html.gb-mt .stl-swatches{grid-template-columns:repeat(auto-fill,minmax(min(100%,6.6rem),1fr))}"
+  ].join("\n");
+  function put() { (document.head || document.documentElement).appendChild(st); }
+  put();
+  document.addEventListener("DOMContentLoaded", put);
 })();

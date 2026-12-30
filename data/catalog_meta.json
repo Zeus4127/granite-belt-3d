@@ -1,1 +1,647 @@
-{"mode":"proven","total_designs":25513,"catalogue_count":25068,"curated_count":6090,"premium_count":439,"showcase_count":6,"sections":[{"k":"shed-tools","n":"Hardware, shed and trade","b":"Construction jigs, clamps, tool mounts, commercial storage, brackets and 4WD/ute hardware.","c":7711,"cover":[1347,1348,1349,1350],"subs":[["Organisers",1620],["Tool holders and tools",1491],["More maker ideas",982],["Mechanical parts",753],["More practical parts",746],["Electronics cases",465],["3D printer upgrades",369],["Big builds & workshop",313],["Automotive",231],["Viral workshop & tool gadgets",216],["RC and robotics",181],["Music",124],["Hand tools",54],["Electronics boxes",47],["DIY and repairs",35],["Garage",34],["Tool holders",29],["Jigs, clamps and dust",21]]},{"k":"home-kitchen","n":"Homeware, kitchen and cabin","b":"Household hardware, kitchen & knife-care helpers, hooks, bathroom mounts and cabin gear.","c":5819,"cover":[0,1,2,3],"subs":[["Around the house",1549],["Home decor",1307],["Kitchen",1087],["Bathroom",482],["More for the house",334],["Phones, computers and gadgets",239],["Kitchen, bathroom and laundry",202],["Living room",170],["Pets",144],["Bedroom",110],["Garden",60],["Furniture and fittings",50],["Desk and office",41],["Decor, lamps and vases",29],["Hooks, mounts and brackets",9],["Game accessories",4],["Garage",2]]},{"k":"garden-outdoors","n":"4WD, fishing, camp and garden","b":"Fishing & marine gear, camping, outdoor fittings and garden hardware.","c":1527,"cover":[3877,3878,3879,3880],"subs":[["Garden",812],["Sport and camping",286],["Sport and fitness",95],["Cars, bikes and camping",87],["Outdoor toys",56],["Boats and fishing",55],["Garden, hoses and animals",47],["Pets and animals",23],["More practical parts",17],["3D printer upgrades",10],["Hand tools",8],["Winter Sports",7],["Pots and planters",5],["Tool holders",5],["More for the house",3],["Phones, computers and gadgets",2],["Jigs, clamps and dust",2],["DIY and repairs",2],["Viral 4WD, fishing & outdoor gadgets",1],["Games and puzzles",1],["Furniture and fittings",1],["Kitchen, bathroom and laundry",1],["Gifts and fun",1]]},{"k":"desk-gadgets","n":"Gadgets, pocket gear and desk","b":"Everyday pocket tools, wallets, phone/camera mounts and desk organisers.","c":3043,"cover":[4360,4361,4362,4363],"subs":[["Viral & clever gadgets",637],["Computer desk",605],["Office",598],["Phone and tablet",487],["More gadgets",292],["Audio",192],["Camera gear",126],["Gaming",103],["VR accessories",3]]},{"k":"toys-games","n":"Poker, table games and hobbies","b":"Poker chip racks, card shufflers, cribbage, chess, dice, board-game trays and hobby prints.","c":3204,"cover":[5313,5314,5315,5316],"subs":[["More toys",1372],["Board games",510],["Vehicles",276],["Game accessories",252],["Puzzles",207],["Figures and statues",133],["Tabletop minis",108],["Building toys",93],["Outdoor toys",68],["Keyrings",68],["Scenery",67],["Gifts and fun",41],["Games and puzzles",8],["Cookie cutters and moulds",1]]},{"k":"art-decor","n":"Statues, cabin and decor","b":"Sculptures, cabin signs, lamps, wall mounts and display pieces.","c":1395,"cover":[6442,6443,6444,6445],"subs":[["More art",425],["Sculptures",295],["Wall art",289],["Animals",134],["Buildings",127],["Plaques and logos",104],["History models",14],["People",5],["Art & Design",2]]},{"k":"seasonal-gifts","n":"Seasonal and gifts","b":"Event gifts, table decorations and practical stocking fillers.","c":600,"cover":[7474,7475,7476,7477],"subs":[["Christmas",288],["Seasonal & gifts",151],["Halloween",95],["Easter",48],["Summer fun",18]]},{"k":"costume-fashion","n":"Wearables and workshop gear","b":"Cases, belt clips, glasses holders, props and wearable accessories.","c":1044,"cover":[7792,7793,7794,7795],"subs":[["Accessories",545],["Jewellery",385],["Costumes",44],["Props",29],["Costume bits",16],["Masks",14],["Helmets, masks & wearables",11]]},{"k":"learning","n":"Engineering and science","b":"Mechanical cutaways, workshop gauges, space and engineering models.","c":725,"cover":[8201,8202,8203,8204],"subs":[["Engineering models",234],["Working mechanisms & gears",221],["Learning models",148],["Space and physics",65],["Biology and chemistry",24],["Maths models",18],["Health aids",13],["Haptic Models",2]]}],"mosaic":[1347,1348,1349,1350,1351,0,1,2,3,4,3877,3878,3879,3880,3881,4360,4361,4362,4363,4364,5313,5314,5315,5316,5317,6442,6443,6444,6445,6446,7474,7475,7476,7477,7478,7792,7793,7794,7795,7796],"curated_cats":{"tools":2351,"sculptures":479,"flexi":81,"huge":69,"lamps":2054,"games":788,"christmas":217,"wow":51},"curated_depts":{"all":6090,"sculptures-vases":589,"home-kitchen":1609,"country-wineries":538,"camping-outdoors":740,"toys-games":869,"workshop-trade":2210,"gifts-custom":495},"curated_gender":{"guys":5599,"girls":4471},"licences":{"CC-BY-SA":7379,"CC0":2479,"CC-BY":14833,"CC-BY-ND":171,"Cults CU":120,"BSD":6,"MIT":64,"GPL":19,"Public Domain":2,"GNU - LGPL":1,"Paid Commercial License (Thangs)":439}}
+{
+  "mode": "proven",
+  "total_designs": 24616,
+  "catalogue_count": 24174,
+  "curated_count": 5916,
+  "premium_count": 436,
+  "showcase_count": 6,
+  "sections": [
+    {
+      "k": "shed-tools",
+      "n": "Hardware, shed and trade",
+      "b": "Construction jigs, clamps, tool mounts, commercial storage, brackets and 4WD/ute hardware.",
+      "c": 7457,
+      "cover": [
+        1347,
+        1348,
+        1349,
+        1350
+      ],
+      "subs": [
+        [
+          "Organisers",
+          1601
+        ],
+        [
+          "Tool holders and tools",
+          1479
+        ],
+        [
+          "More maker ideas",
+          940
+        ],
+        [
+          "Mechanical parts",
+          737
+        ],
+        [
+          "More practical parts",
+          677
+        ],
+        [
+          "Electronics cases",
+          463
+        ],
+        [
+          "3D printer upgrades",
+          316
+        ],
+        [
+          "Big builds & workshop",
+          304
+        ],
+        [
+          "Automotive",
+          222
+        ],
+        [
+          "Viral workshop & tool gadgets",
+          199
+        ],
+        [
+          "RC and robotics",
+          179
+        ],
+        [
+          "Music",
+          122
+        ],
+        [
+          "Hand tools",
+          54
+        ],
+        [
+          "Electronics boxes",
+          46
+        ],
+        [
+          "DIY and repairs",
+          34
+        ],
+        [
+          "Garage",
+          34
+        ],
+        [
+          "Tool holders",
+          29
+        ],
+        [
+          "Jigs, clamps and dust",
+          21
+        ]
+      ]
+    },
+    {
+      "k": "home-kitchen",
+      "n": "Homeware, kitchen and cabin",
+      "b": "Household hardware, kitchen & knife-care helpers, hooks, bathroom mounts and cabin gear.",
+      "c": 5613,
+      "cover": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "subs": [
+        [
+          "Around the house",
+          1512
+        ],
+        [
+          "Home decor",
+          1283
+        ],
+        [
+          "Kitchen",
+          1038
+        ],
+        [
+          "Bathroom",
+          453
+        ],
+        [
+          "More for the house",
+          322
+        ],
+        [
+          "Phones, computers and gadgets",
+          233
+        ],
+        [
+          "Kitchen, bathroom and laundry",
+          193
+        ],
+        [
+          "Living room",
+          165
+        ],
+        [
+          "Pets",
+          113
+        ],
+        [
+          "Bedroom",
+          110
+        ],
+        [
+          "Garden",
+          58
+        ],
+        [
+          "Furniture and fittings",
+          50
+        ],
+        [
+          "Desk and office",
+          41
+        ],
+        [
+          "Decor, lamps and vases",
+          28
+        ],
+        [
+          "Hooks, mounts and brackets",
+          8
+        ],
+        [
+          "Game accessories",
+          4
+        ],
+        [
+          "Garage",
+          2
+        ]
+      ]
+    },
+    {
+      "k": "garden-outdoors",
+      "n": "4WD, fishing, camp and garden",
+      "b": "Fishing & marine gear, camping, outdoor fittings and garden hardware.",
+      "c": 1426,
+      "cover": [
+        3877,
+        3878,
+        3879,
+        3880
+      ],
+      "subs": [
+        [
+          "Garden",
+          749
+        ],
+        [
+          "Sport and camping",
+          276
+        ],
+        [
+          "Sport and fitness",
+          90
+        ],
+        [
+          "Cars, bikes and camping",
+          86
+        ],
+        [
+          "Outdoor toys",
+          52
+        ],
+        [
+          "Boats and fishing",
+          54
+        ],
+        [
+          "Garden, hoses and animals",
+          42
+        ],
+        [
+          "Pets and animals",
+          14
+        ],
+        [
+          "More practical parts",
+          16
+        ],
+        [
+          "3D printer upgrades",
+          10
+        ],
+        [
+          "Hand tools",
+          8
+        ],
+        [
+          "Winter Sports",
+          7
+        ],
+        [
+          "Pots and planters",
+          5
+        ],
+        [
+          "Tool holders",
+          5
+        ],
+        [
+          "More for the house",
+          2
+        ],
+        [
+          "Phones, computers and gadgets",
+          1
+        ],
+        [
+          "Jigs, clamps and dust",
+          2
+        ],
+        [
+          "DIY and repairs",
+          2
+        ],
+        [
+          "Viral 4WD, fishing & outdoor gadgets",
+          1
+        ],
+        [
+          "Games and puzzles",
+          1
+        ],
+        [
+          "Furniture and fittings",
+          1
+        ],
+        [
+          "Kitchen, bathroom and laundry",
+          1
+        ],
+        [
+          "Gifts and fun",
+          1
+        ]
+      ]
+    },
+    {
+      "k": "desk-gadgets",
+      "n": "Gadgets, pocket gear and desk",
+      "b": "Everyday pocket tools, wallets, phone/camera mounts and desk organisers.",
+      "c": 2947,
+      "cover": [
+        4360,
+        4361,
+        4362,
+        4363
+      ],
+      "subs": [
+        [
+          "Viral & clever gadgets",
+          618
+        ],
+        [
+          "Computer desk",
+          599
+        ],
+        [
+          "Office",
+          588
+        ],
+        [
+          "Phone and tablet",
+          470
+        ],
+        [
+          "More gadgets",
+          289
+        ],
+        [
+          "Audio",
+          192
+        ],
+        [
+          "Camera gear",
+          126
+        ],
+        [
+          "Gaming",
+          65
+        ]
+      ]
+    },
+    {
+      "k": "toys-games",
+      "n": "Poker, table games and hobbies",
+      "b": "Poker chip racks, card shufflers, cribbage, chess, dice, board-game trays and hobby prints.",
+      "c": 3080,
+      "cover": [
+        5313,
+        5314,
+        5315,
+        5316
+      ],
+      "subs": [
+        [
+          "More toys",
+          1313
+        ],
+        [
+          "Board games",
+          499
+        ],
+        [
+          "Vehicles",
+          255
+        ],
+        [
+          "Game accessories",
+          250
+        ],
+        [
+          "Puzzles",
+          198
+        ],
+        [
+          "Figures and statues",
+          133
+        ],
+        [
+          "Tabletop minis",
+          104
+        ],
+        [
+          "Building toys",
+          86
+        ],
+        [
+          "Outdoor toys",
+          62
+        ],
+        [
+          "Keyrings",
+          68
+        ],
+        [
+          "Scenery",
+          66
+        ],
+        [
+          "Gifts and fun",
+          38
+        ],
+        [
+          "Games and puzzles",
+          8
+        ]
+      ]
+    },
+    {
+      "k": "art-decor",
+      "n": "Statues, cabin and decor",
+      "b": "Sculptures, cabin signs, lamps, wall mounts and display pieces.",
+      "c": 1354,
+      "cover": [
+        6442,
+        6443,
+        6444,
+        6445
+      ],
+      "subs": [
+        [
+          "More art",
+          420
+        ],
+        [
+          "Sculptures",
+          290
+        ],
+        [
+          "Wall art",
+          272
+        ],
+        [
+          "Animals",
+          133
+        ],
+        [
+          "Buildings",
+          123
+        ],
+        [
+          "Plaques and logos",
+          95
+        ],
+        [
+          "History models",
+          14
+        ],
+        [
+          "People",
+          5
+        ],
+        [
+          "Art & Design",
+          2
+        ]
+      ]
+    },
+    {
+      "k": "seasonal-gifts",
+      "n": "Seasonal and gifts",
+      "b": "Event gifts, table decorations and practical stocking fillers.",
+      "c": 582,
+      "cover": [
+        7474,
+        7475,
+        7476,
+        7477
+      ],
+      "subs": [
+        [
+          "Christmas",
+          286
+        ],
+        [
+          "Seasonal & gifts",
+          147
+        ],
+        [
+          "Halloween",
+          86
+        ],
+        [
+          "Easter",
+          47
+        ],
+        [
+          "Summer fun",
+          16
+        ]
+      ]
+    },
+    {
+      "k": "costume-fashion",
+      "n": "Wearables and workshop gear",
+      "b": "Cases, belt clips, glasses holders, props and wearable accessories.",
+      "c": 1031,
+      "cover": [
+        7792,
+        7793,
+        7794,
+        7795
+      ],
+      "subs": [
+        [
+          "Accessories",
+          539
+        ],
+        [
+          "Jewellery",
+          381
+        ],
+        [
+          "Costumes",
+          43
+        ],
+        [
+          "Props",
+          29
+        ],
+        [
+          "Costume bits",
+          16
+        ],
+        [
+          "Masks",
+          13
+        ],
+        [
+          "Helmets, masks & wearables",
+          10
+        ]
+      ]
+    },
+    {
+      "k": "learning",
+      "n": "Engineering and science",
+      "b": "Mechanical cutaways, workshop gauges, space and engineering models.",
+      "c": 684,
+      "cover": [
+        8201,
+        8202,
+        8203,
+        8204
+      ],
+      "subs": [
+        [
+          "Engineering models",
+          226
+        ],
+        [
+          "Working mechanisms & gears",
+          217
+        ],
+        [
+          "Learning models",
+          130
+        ],
+        [
+          "Space and physics",
+          65
+        ],
+        [
+          "Biology and chemistry",
+          24
+        ],
+        [
+          "Maths models",
+          13
+        ],
+        [
+          "Health aids",
+          7
+        ],
+        [
+          "Haptic Models",
+          2
+        ]
+      ]
+    }
+  ],
+  "mosaic": [
+    1347,
+    1348,
+    1349,
+    1350,
+    1351,
+    0,
+    1,
+    2,
+    3,
+    4,
+    3877,
+    3878,
+    3879,
+    3880,
+    3881,
+    4360,
+    4361,
+    4362,
+    4363,
+    4364,
+    5313,
+    5314,
+    5315,
+    5316,
+    5317,
+    6442,
+    6443,
+    6444,
+    6445,
+    6446,
+    7474,
+    7475,
+    7476,
+    7477,
+    7478,
+    7792,
+    7793,
+    7794,
+    7795,
+    7796
+  ],
+  "curated_cats": {
+    "tools": 2311,
+    "sculptures": 475,
+    "flexi": 61,
+    "huge": 64,
+    "lamps": 1990,
+    "games": 753,
+    "christmas": 211,
+    "wow": 51
+  },
+  "curated_depts": {
+    "all": 5916,
+    "sculptures-vases": 583,
+    "home-kitchen": 1573,
+    "country-wineries": 501,
+    "camping-outdoors": 702,
+    "toys-games": 814,
+    "workshop-trade": 2173,
+    "gifts-custom": 464
+  },
+  "curated_gender": {
+    "guys": 5433,
+    "girls": 4310
+  },
+  "licences": {
+    "CC-BY-SA": 7137,
+    "CC0": 2408,
+    "CC-BY": 14260,
+    "CC-BY-ND": 166,
+    "Cults CU": 114,
+    "BSD": 5,
+    "MIT": 63,
+    "GPL": 19,
+    "Public Domain": 1,
+    "GNU - LGPL": 1,
+    "Paid Commercial License (Thangs)": 436
+  }
+}
