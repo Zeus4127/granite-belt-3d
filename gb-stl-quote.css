@@ -131,7 +131,7 @@
   gap: 6px;
   padding: 6px 11px;
   border-radius: 99px;
-  background: rgba(12, 34, 41, .84);
+  background-color: #0C2229;
   color: #F5FAF9;
   font: 700 12px/1.2 var(--mono, monospace);
   border: 1px solid rgba(255, 255, 255, .18);
@@ -167,7 +167,7 @@
 .stl-hint {
   font: 600 12px/1.3 var(--mono, monospace);
   color: #D7E7EA;
-  background: rgba(12, 34, 41, .76);
+  background-color: #0C2229;
   padding: 5px 10px;
   border-radius: 99px;
 }
@@ -179,12 +179,12 @@
 }
 
 .stl-cam-btns button {
-  min-width: 40px;
-  min-height: 40px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0 11px;
   border-radius: 99px;
   border: 1px solid rgba(255, 255, 255, .28);
-  background: rgba(12, 34, 41, .84);
+  background-color: #0C2229;
   color: #FFFFFF;
   font: 700 13px/1 var(--fb, sans-serif);
   cursor: pointer;
@@ -302,7 +302,7 @@
 }
 
 .stl-preset {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 12px;
   border-radius: 99px;
   border: 1.5px solid rgba(23, 36, 40, .2);
@@ -486,7 +486,7 @@
 .stl-scale-bar input[type="range"] {
   width: 100%;
   accent-color: #9E4229;
-  height: 28px;
+  height: 44px;
 }
 
 .stl-price-box {
@@ -673,7 +673,7 @@
   }
 }
 
-/* Wave 14C Polish: Explicit Estimate Badge, AU Climate Quick-Pick, Tactile Filament Swatch Texture & Quantity Stepper (1/2/4/6/10) */
+/* Estimate badge, AU climate quick-pick, filament swatch texture & batch quantity stepper */
 .stl-est-badge {
   display: inline-flex;
   align-items: center;
@@ -687,7 +687,7 @@
 }
 .stl-clim-bar {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   margin: 0 0 12px;
 }
@@ -778,3 +778,6 @@
 @media (max-width: 640px) {
   .stl-clim-bar { grid-template-columns: 1fr; }
 }
+
+/* CHECK_R6 polish: ensure batch-qty pills are >=44px wide on 390px phones */
+[data-stlqty]{min-width:44px!important;min-height:44px!important}

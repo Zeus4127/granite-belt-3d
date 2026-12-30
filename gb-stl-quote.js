@@ -1,46 +1,53 @@
 /* Granite Belt 3D — Self-Contained Client-Side .STL Instant Quote & 3D Preview Tool
    - Binary & ASCII STL parser (100% browser-side, zero external CDN dependencies)
    - Exact bounding box (mm), signed-tetrahedron mesh volume (cubic cm), surface area (sq cm)
-   - Bambu Lab X2D (256 x 256 mm plate, 25.5 cm max height) build-plate fit verification
+   - Bambu Lab X2D (up to 25.5 cm / 255 mm single-piece limit) build-plate fit verification
    - Authentic GB3D pricing formula ($15 set-up + plastic/100g + $4/hr printing)
    - Interactive Bambu Filament Swatch Picker updating live 3D preview finish & colour
    - Procedural real binary STL sample models ("Try sample model" in 1 click) */
 (function () {
   "use strict";
 
-  var BED_MM = 256;
-  var MAX_HEIGHT_MM = 255; // 25.5 cm max single-piece height
-  var SETUP_AUD = 15;
-  var RATE_PER_HR = 4;
+  var P = window.GB_PRICING || {};
+  var BED_MM = P.BED_MM || 255;
+  var MAX_HEIGHT_MM = P.BED_MM || 255; // 25.5 cm max single-piece size
+  var SETUP_AUD = P.SETUP_AUD || 15;
+  var RATE_PER_HR = P.RATE_PER_HR || 4;
 
-  // Authentic Granite Belt 3D plastics from prices.html
-  // rate100 matches Math.round(3 * raw / 10): PLA $9, Silk $14, PETG $9, ASA $14, Carbon PETG $16, TPU $20
+  function pRate(key) {
+    var m = P.getPlastic ? P.getPlastic(key) : null;
+    return (m && m.confirmed && m.rate100 != null) ? m.rate100 : null;
+  }
+
+  // Single source of truth from window.GB_PRICING (unconfirmed plastics -> Price on request, never $0)
   var MATERIALS = {
-    pla:    { name: "PLA",            short: "PLA · $9/100g",         rate100: 9,  density: 1.24, gPerHr: 19, where: "Indoors · gifts & models",      formVal: "PLA" },
-    silk:   { name: "PLA Silk",       short: "PLA Silk · $14/100g",   rate100: 14, density: 1.24, gPerHr: 16, where: "Indoors · metallic silk sheen", formVal: "PLA Silk or Marble" },
-    petg:   { name: "PETG",           short: "PETG · $9/100g",        rate100: 9,  density: 1.27, gPerHr: 17, where: "Shed, garden & shade parts",    formVal: "PETG" },
-    asa:    { name: "ASA (outdoors)", short: "ASA · $14/100g",        rate100: 14, density: 1.07, gPerHr: 15, where: "Full sun · 5+ yrs UV stable",   formVal: "ASA (outdoors)" },
-    cfpetg: { name: "Carbon PETG",    short: "Carbon PETG · $16/100g",rate100: 16, density: 1.29, gPerHr: 14, where: "Stiff workshop brackets",       formVal: "Carbon PETG" },
-    tpu:    { name: "TPU (rubbery)",  short: "TPU · $20/100g",        rate100: 20, density: 1.21, gPerHr: 11, where: "Flexible grips, seals & feet",  formVal: "TPU (rubbery)" }
+    pla:   { name: "PLA",                       short: "PLA · $" + (pRate("pla") || 9) + "/100 g",             rate100: pRate("pla") || 9,   askUs: false, density: 1.24, gPerHr: 19, where: "Indoors · gifts, signs & models (to 55°C)",          formVal: "PLA" },
+    silk:  { name: "PLA Silk",                  short: "PLA Silk · $" + (pRate("silk") || 14) + "/100 g",      rate100: pRate("silk") || 14, askUs: false, density: 1.24, gPerHr: 16, where: "Indoors · decorative silk sheen (to 55°C)",          formVal: "PLA Silk or Marble" },
+    petg:  { name: "PETG",                      short: "PETG · $" + (pRate("petg") || 9) + "/100 g",           rate100: pRate("petg") || 9,  askUs: false, density: 1.27, gPerHr: 17, where: "Shed, garden & shade parts (non-food, to 75°C)",     formVal: "PETG" },
+    asa:   { name: "ASA (outdoors)",            short: "ASA · $" + (pRate("asa") || 14) + "/100 g",            rate100: pRate("asa") || 14,  askUs: false, density: 1.07, gPerHr: 15, where: "Outdoors · QLD sun & UV-exposed fittings (to 95°C)", formVal: "ASA (outdoors)" },
+    other: { name: "Other / flexible (TPU, ABS, CF)", short: "Other / flexible · Price on request",            rate100: null,                askUs: true,  density: 1.21, gPerHr: 12, where: "TPU flexible or specialty plastics — Price on request", formVal: "TPU (rubbery)" }
   };
 
-  // Real Bambu Lab filament swatches (strictly zero purple/pink per site colour rules)
+  // Filament swatches strictly grouped by matching material (zero purple/pink; material & colour always agree)
   var SWATCHES = [
-    { id: "matte-charcoal",   label: "Matte Charcoal",  short: "Charcoal",   hex: "#2B3035", mat: "pla",    finish: "matte" },
-    { id: "matte-ivory",      label: "Matte Ivory",     short: "Ivory",      hex: "#EFECE3", mat: "pla",    finish: "matte" },
-    { id: "matte-terracotta", label: "Terracotta",      short: "Terracotta", hex: "#B65438", mat: "pla",    finish: "matte" },
-    { id: "matte-eucalypt",   label: "Eucalyptus",      short: "Eucalyptus", hex: "#3B6E58", mat: "pla",    finish: "matte" },
-    { id: "matte-marine",     label: "Marine Blue",     short: "Marine",     hex: "#25607B", mat: "pla",    finish: "matte" },
-    { id: "matte-sand",       label: "Desert Sand",     short: "Sand",       hex: "#C7AC82", mat: "pla",    finish: "matte" },
-    { id: "basic-scarlet",    label: "Scarlet Red",     short: "Scarlet",    hex: "#B52B23", mat: "pla",    finish: "satin" },
-    { id: "basic-ochre",      label: "Wattle Gold",     short: "Wattle",     hex: "#DCA72E", mat: "pla",    finish: "satin" },
-    { id: "silk-gold",        label: "Silk Gold",       short: "Silk Gold",  hex: "#CFA03E", mat: "silk",   finish: "silk"  },
-    { id: "silk-copper",      label: "Silk Copper",     short: "Silk Copper",hex: "#B86943", mat: "silk",   finish: "silk"  },
-    { id: "silk-silver",      label: "Silk Silver",     short: "Silk Silver",hex: "#B4BEC4", mat: "silk",   finish: "silk"  },
-    { id: "petg-slate",       label: "PETG Slate",      short: "PETG Slate", hex: "#5A6973", mat: "petg",   finish: "satin" },
-    { id: "petg-forest",      label: "PETG Forest",     short: "PETG Green", hex: "#2E6244", mat: "petg",   finish: "satin" },
-    { id: "asa-black",        label: "ASA UV Black",    short: "ASA Black",  hex: "#202529", mat: "asa",    finish: "matte" },
-    { id: "cf-petg",          label: "Carbon Satin",    short: "CF-PETG",    hex: "#383D42", mat: "cfpetg", finish: "matte" }
+    { id: "matte-charcoal",   label: "Matte Charcoal",  short: "Charcoal",   hex: "#2B3035", mat: "pla",   finish: "matte" },
+    { id: "matte-ivory",      label: "Matte Ivory",     short: "Ivory",      hex: "#EFECE3", mat: "pla",   finish: "matte" },
+    { id: "matte-terracotta", label: "Terracotta",      short: "Terracotta", hex: "#B65438", mat: "pla",   finish: "matte" },
+    { id: "matte-eucalypt",   label: "Eucalyptus",      short: "Eucalyptus", hex: "#3B6E58", mat: "pla",   finish: "matte" },
+    { id: "matte-marine",     label: "Marine Blue",     short: "Marine",     hex: "#25607B", mat: "pla",   finish: "matte" },
+    { id: "matte-sand",       label: "Desert Sand",     short: "Sand",       hex: "#C7AC82", mat: "pla",   finish: "matte" },
+    { id: "basic-scarlet",    label: "Scarlet Red",     short: "Scarlet",    hex: "#B52B23", mat: "pla",   finish: "satin" },
+    { id: "basic-ochre",      label: "Wattle Gold",     short: "Wattle",     hex: "#DCA72E", mat: "pla",   finish: "satin" },
+    { id: "silk-gold",        label: "Silk Gold",       short: "Silk Gold",  hex: "#CFA03E", mat: "silk",  finish: "silk"  },
+    { id: "silk-copper",      label: "Silk Copper",     short: "Silk Copper",hex: "#B86943", mat: "silk",  finish: "silk"  },
+    { id: "silk-silver",      label: "Silk Silver",     short: "Silk Silver",hex: "#B4BEC4", mat: "silk",  finish: "silk"  },
+    { id: "petg-slate",       label: "PETG Slate",      short: "PETG Slate", hex: "#5A6973", mat: "petg",  finish: "satin" },
+    { id: "petg-forest",      label: "PETG Forest",     short: "PETG Green", hex: "#2E6244", mat: "petg",  finish: "satin" },
+    { id: "petg-charcoal",    label: "PETG Charcoal",   short: "Charcoal",   hex: "#2B3035", mat: "petg",  finish: "satin" },
+    { id: "petg-ivory",       label: "Matte Ivory",     short: "Ivory",      hex: "#EFECE3", mat: "petg",  finish: "satin" },
+    { id: "asa-black",        label: "ASA UV Black",    short: "ASA Black",  hex: "#202529", mat: "asa",   finish: "matte" },
+    { id: "asa-grey",         label: "ASA Warm Grey",   short: "ASA Grey",   hex: "#6F767B", mat: "asa",   finish: "matte" },
+    { id: "other-ask",        label: "Confirmed in quote (ask us)", short: "Ask us", hex: "#4A5A62", mat: "other", finish: "matte" }
   ];
 
   var INFILLS = {
@@ -684,11 +691,10 @@
       : hours <= 10 ? "Day build (5–10 h)"
       : "Overnight (10 h+)";
 
-    // Exact Granite Belt 3D published formula from prices.html:
-    // $15 set-up + (rate_per_100g * grams / 100 * qty) + ($4 * hours * qty)
-    var plasticCost = (mat.rate100 * grams / 100) * qty;
+    // Customer guide formula: $15 set-up + (customer rate/100g * grams / 100 * qty) + ($4/hr * hours * qty)
+    var plasticCost = mat.askUs ? 0 : (mat.rate100 * grams / 100) * qty;
     var timeCost = (RATE_PER_HR * hours) * qty;
-    var total = Math.round(SETUP_AUD + plasticCost + timeCost);
+    var total = mat.askUs ? 0 : Math.round(SETUP_AUD + plasticCost + timeCost);
 
     var fitsPlate = x <= BED_MM + 0.5 && y <= BED_MM + 0.5;
     var fitsHeight = z <= MAX_HEIGHT_MM + 0.5;
@@ -707,6 +713,7 @@
       plasticCost: plasticCost,
       timeCost: timeCost,
       total: total,
+      askUs: !!mat.askUs,
       mat: mat
     };
   }
@@ -725,7 +732,7 @@
           '<div class="stl-canvas-wrap">' +
             '<canvas id="stl-canvas" aria-label="Interactive 3D STL model preview on Bambu Lab X2D build plate. Drag to rotate."></canvas>' +
             '<div class="stl-hud-top">' +
-              '<span class="stl-badge" id="stl-file-badge">Bambu X2D · 256 × 256 mm · 25.5 cm max H</span>' +
+              '<span class="stl-badge" id="stl-file-badge">Bambu X2D · up to 25.5 cm</span>' +
               '<span class="stl-badge ok" id="stl-fit-badge">Ready for .STL</span>' +
             '</div>' +
             '<div class="stl-hud-bot">' +
@@ -741,7 +748,7 @@
           '<div class="stl-drop" id="stl-drop">' +
             '<div class="stl-drop-copy">' +
               '<b>Drop any .STL file here</b>' +
-              '<span>Runs 100% locally in your browser — zero upload server, zero subscription cost.</span>' +
+              '<span>Your file stays on your device. Nothing is uploaded.</span>' +
             '</div>' +
             '<div class="stl-drop-actions">' +
               '<label class="stl-file-btn">Choose .STL<input type="file" id="stl-file" accept=".stl,.STL"></label>' +
@@ -764,7 +771,7 @@
             '<div class="stl-metric"><span>Est. filament</span><strong id="stl-m-wt">—</strong></div>' +
             '<div class="stl-metric"><span>Print-time tier</span><strong id="stl-m-time">—</strong></div>' +
           '</div>' +
-          '<p class="stl-plate-note" id="stl-plate-note">Bambu Lab X2D build-plate check: up to 256 × 256 mm footprint &amp; <b>25.5 cm max height</b>.</p>' +
+          '<p class="stl-plate-note" id="stl-plate-note">Bambu Lab X2D build-plate check: single pieces up to <b>25.5 cm (255 mm)</b>.</p>' +
         '</div>' +
 
         '<div class="stl-price-card" aria-live="polite">' +
@@ -778,22 +785,23 @@
             '<p class="stl-price-sub" id="stl-price-sub">Showing a sample bracket — drop your own .STL file to quote your part.</p>' +
             '<dl class="stl-breakdown" id="stl-breakdown"></dl>' +
             '<div class="stl-cta-row">' +
-              '<button type="button" class="stl-use-btn" id="stl-use-btn" disabled>Drop your own .STL to add to quote form</button>' +
+              '<button type="button" class="stl-use-btn" id="stl-use-btn" disabled>Drop your own .STL to add to quote summary</button>' +
             '</div>' +
           '</div>' +
           '<p class="stl-status-msg" id="stl-status-msg" hidden role="status"></p>' +
-          '<p class="stl-honest"><b>Honest guide estimate:</b> No instant checkout and nothing is charged now. We check your real file, supports and plastic fit, then confirm a fixed price within 1 working day. Legal items only; personal/character designs stay Gift only.</p>' +
+          '<p class="stl-honest"><b>This is a guide, not a bill.</b> Nothing is charged now. Our online form cannot attach .STL files directly — after you open and send the pre-filled form, we reply with how to send your .STL file so we can confirm an exact fixed price. By sending a file you confirm you have the right to print it. We do not print weapons, food-contact items, safety/load-bearing parts, toys for under 3s or rude items. Characters and brands are not sold.</p>' +
         '</div>' +
 
         '<div class="stl-panel-card">' +
-          '<p class="stl-sec-lbl"><span>AU climate plastic</span><small>Bambu Lab X2D quality filament</small></p>' +
+          '<p class="stl-sec-lbl"><span>Where will it live?</span><small>Confirmed plastics &amp; Ask us</small></p>' +
           '<div class="stl-clim-bar" id="stl-clim-bar" role="group" aria-label="AU climate material quick pick">' +
-            '<button type="button" data-stlclim="pla" aria-pressed="true">Indoor PLA+<small>Matte/Silk · to 55°C</small></button>' +
-            '<button type="button" data-stlclim="asa" aria-pressed="false">Outdoor QLD Sun<small>PETG-ASA · UV to 95°C</small></button>' +
-            '<button type="button" data-stlclim="tpu" aria-pressed="false">Tough Flex TPU<small>Rubbery · to 80°C</small></button>' +
+            '<button type="button" data-stlclim="pla" aria-pressed="true">Indoor PLA<small>$9/100 g · to 55°C</small></button>' +
+            '<button type="button" data-stlclim="petg" aria-pressed="false">Shade PETG<small>$9/100 g · to 75°C</small></button>' +
+            '<button type="button" data-stlclim="asa" aria-pressed="false">Outdoor QLD Sun<small>ASA · $14/100 g</small></button>' +
+            '<button type="button" data-stlclim="other" aria-pressed="false">Flexible / Other<small>Ask us</small></button>' +
           '</div>' +
-          '<p class="stl-sec-lbl"><span>Bambu filament swatch preview</span><small id="stl-sw-label">Terracotta · PLA ($9/100 g)</small></p>' +
-          '<div class="stl-swatches" id="stl-swatches" role="group" aria-label="Bambu filament colour swatches"></div>' +
+          '<p class="stl-sec-lbl"><span>Matching colour preview</span><small id="stl-sw-label">Terracotta · PLA ($9/100 g)</small></p>' +
+          '<div class="stl-swatches" id="stl-swatches" role="group" aria-label="Matching filament colour swatches"></div>' +
 
           '<div class="stl-controls">' +
             '<label class="stl-ctrl">Plastic type' +
@@ -862,13 +870,23 @@
     var statusMsg = document.getElementById("stl-status-msg");
     var useBtn = document.getElementById("stl-use-btn");
 
-    // Render Bambu Filament Swatches
-    swWrap.innerHTML = SWATCHES.map(function (s, idx) {
-      return '<button type="button" class="stl-sw" data-sw="' + idx + '" aria-pressed="' + (s.id === state.swatch.id ? "true" : "false") + '" title="' + s.label + ' (' + MATERIALS[s.mat].name + ')">' +
-        '<i class="' + (s.finish === "silk" ? "is-silk" : "") + '" style="background-color:' + s.hex + '"></i>' +
-        '<span>' + s.short + '</span>' +
-      '</button>';
-    }).join("");
+    function syncSwatchToMat() {
+      if (state.swatch && state.swatch.mat === state.matKey) return;
+      var match = SWATCHES.find(function (s) { return s.mat === state.matKey; });
+      state.swatch = match || SWATCHES[0];
+    }
+
+    function renderSwatches() {
+      syncSwatchToMat();
+      var matching = SWATCHES.filter(function (s) { return s.mat === state.matKey; });
+      swWrap.innerHTML = matching.map(function (s) {
+        var idx = SWATCHES.indexOf(s);
+        return '<button type="button" class="stl-sw" data-sw="' + idx + '" aria-pressed="' + (s.id === state.swatch.id ? "true" : "false") + '" title="' + s.label + ' (' + MATERIALS[s.mat].name + ')">' +
+          '<i class="' + (s.finish === "silk" ? "is-silk" : "") + '" style="background-color:' + s.hex + '"></i>' +
+          '<span>' + s.short + '</span>' +
+        '</button>';
+      }).join("");
+    }
 
     function showErr(msg) {
       errBox.hidden = !msg;
@@ -877,10 +895,14 @@
 
     function updateUI() {
       var mat = MATERIALS[state.matKey] || MATERIALS.pla;
+      syncSwatchToMat();
+      renderSwatches();
       matSel.value = state.matKey;
-      document.getElementById("stl-sw-label").textContent = state.swatch.label + " · " + mat.name + " ($" + mat.rate100 + "/100 g)";
+      document.getElementById("stl-sw-label").textContent = mat.askUs
+        ? (state.swatch.label + " · " + mat.name)
+        : (state.swatch.label + " · " + mat.name + " ($" + mat.rate100 + "/100 g)");
       document.getElementById("stl-mat-note").textContent = mat.where;
-      var cKey = (state.matKey === "asa" || state.matKey === "petg" || state.matKey === "cfpetg") ? "asa" : (state.matKey === "tpu" ? "tpu" : "pla");
+      var cKey = (state.matKey === "silk") ? "pla" : state.matKey;
       root.querySelectorAll("[data-stlclim]").forEach(function (btn) {
         btn.setAttribute("aria-pressed", btn.dataset.stlclim === cKey ? "true" : "false");
       });
@@ -888,11 +910,6 @@
         btn.setAttribute("aria-pressed", parseInt(btn.dataset.stlqty, 10) === state.qty ? "true" : "false");
       });
       scaleOut.textContent = Math.round(state.scale * 100) + "%";
-
-      swWrap.querySelectorAll(".stl-sw").forEach(function (btn) {
-        var idx = parseInt(btn.dataset.sw, 10);
-        btn.setAttribute("aria-pressed", SWATCHES[idx].id === state.swatch.id ? "true" : "false");
-      });
 
       root.querySelectorAll(".stl-preset").forEach(function (btn) {
         btn.setAttribute("aria-pressed", btn.dataset.sample === state.activeSample ? "true" : "false");
@@ -910,7 +927,7 @@
       state.lastQuote = q;
       var isSample = !!state.activeSample;
       useBtn.disabled = isSample;
-      useBtn.textContent = isSample ? "Drop your own .STL to add to quote form" : "Add estimate to quote form";
+      useBtn.textContent = isSample ? "Drop your own .STL to add to quote summary" : "Add estimate to quote summary";
 
       var topHint = document.getElementById("stl-top-hint");
       if (topHint) {
@@ -923,22 +940,22 @@
       }
 
       var priceK = document.getElementById("stl-price-k");
-      if (priceK) priceK.textContent = isSample ? "Sample price" : "Indicative AUD guide quote";
+      if (priceK) priceK.textContent = isSample ? "Sample price" : (q.askUs ? "Quoted on request" : "Indicative AUD guide quote");
 
       document.getElementById("stl-file-badge").textContent = (isSample ? "Sample · " : "") + state.mesh.filename + " · " + state.mesh.triCount.toLocaleString("en-AU") + " tris";
       var fitEl = document.getElementById("stl-fit-badge");
       var exceeded = [];
-      if (q.x > BED_MM + 0.5) exceeded.push("Width " + (q.x / 10).toFixed(1) + " cm exceeds our 25.6 cm build plate");
-      if (q.y > BED_MM + 0.5) exceeded.push("Depth " + (q.y / 10).toFixed(1) + " cm exceeds our 25.6 cm build plate");
+      if (q.x > BED_MM + 0.5) exceeded.push("Width " + (q.x / 10).toFixed(1) + " cm exceeds our 25.5 cm limit");
+      if (q.y > BED_MM + 0.5) exceeded.push("Depth " + (q.y / 10).toFixed(1) + " cm exceeds our 25.5 cm limit");
       if (q.z > MAX_HEIGHT_MM + 0.5) exceeded.push("Height " + (q.z / 10).toFixed(1) + " cm exceeds our 25.5 cm max height");
       if (q.fitsX2D) {
         fitEl.className = "stl-badge ok";
-        fitEl.textContent = "Fits Bambu X2D (<= 25.5 cm max height)";
+        fitEl.textContent = "Fits Bambu X2D (<= 25.5 cm)";
       } else {
         fitEl.className = "stl-badge warn";
         fitEl.textContent = (!q.fitsHeight && !q.fitsPlate)
-          ? "Over 25.6 cm plate & 25.5 cm height · needs split"
-          : (!q.fitsHeight ? "Over 25.5 cm max height · needs split" : "Over 25.6 cm build plate · needs split");
+          ? "Over 25.5 cm plate & height · needs split"
+          : (!q.fitsHeight ? "Over 25.5 cm max height · needs split" : "Over 25.5 cm build plate · needs split");
       }
 
       document.getElementById("stl-m-dims").textContent = q.x.toFixed(1) + " × " + q.y.toFixed(1) + " × " + q.z.toFixed(1) + " mm";
@@ -949,22 +966,33 @@
       if (pn) {
         var hCm = (q.z / 10).toFixed(1);
         pn.innerHTML = q.fitsX2D
-          ? "<b>Bambu Lab X2D build-plate check passed:</b> Height " + hCm + " cm fits inside our <b>25.5 cm max height</b> (256 × 256 mm plate)."
+          ? "<b>Bambu Lab X2D build-plate check passed:</b> Height " + hCm + " cm fits inside our <b>25.5 cm (255 mm)</b> single-piece limit."
           : "<b>Build-plate check:</b> " + exceeded.join("; ") + " — we can split &amp; join cleanly and confirm join lines first.";
       }
 
       document.getElementById("stl-tier-tag").textContent = "~" + q.hours + " h / part";
-      document.getElementById("stl-price-val").textContent = (isSample ? "Sample price: ~$" : "About $") + q.total.toLocaleString("en-AU") + " AUD";
-      document.getElementById("stl-price-sub").textContent = isSample
-        ? "Example estimate for this sample in " + state.swatch.label + " (" + mat.name + ") — never sent to your quote form."
-        : (state.qty > 1
-          ? "Indicative guide for " + state.qty + " parts (~$" + (q.total / state.qty).toFixed(2) + " each) in " + state.swatch.label + " (" + mat.name + ")"
-          : "Indicative guide for 1 part in " + state.swatch.label + " (" + mat.name + "), before postage");
+      if (q.askUs) {
+        document.getElementById("stl-price-val").textContent = "Price on request";
+        document.getElementById("stl-price-sub").textContent = isSample
+          ? "Flexible TPU and specialty plastics are Price on request — drop your own .STL to request a quote."
+          : "Flexible TPU and specialty plastics are Price on request — add your file sizes to the quote summary above.";
+        document.getElementById("stl-breakdown").innerHTML =
+          '<dt>Plastic &amp; rate</dt><dd>Price on request</dd>' +
+          '<dt>Est. weight</dt><dd>~' + q.grams + ' g × ' + state.qty + '</dd>' +
+          '<dt>Est. printer time</dt><dd>~' + q.hours + ' h × ' + state.qty + '</dd>';
+      } else {
+        document.getElementById("stl-price-val").textContent = (isSample ? "Sample price: ~$" : "About $") + q.total.toLocaleString("en-AU") + " AUD";
+        document.getElementById("stl-price-sub").textContent = isSample
+          ? "Example estimate for this sample in " + state.swatch.label + " (" + mat.name + ") — never sent to your quote summary."
+          : (state.qty > 1
+            ? "Indicative guide for " + state.qty + " parts (~$" + (q.total / state.qty).toFixed(2) + " each) in " + state.swatch.label + " (" + mat.name + ")"
+            : "Indicative guide for 1 part in " + state.swatch.label + " (" + mat.name + "), before postage");
 
-      document.getElementById("stl-breakdown").innerHTML =
-        '<dt>Set-up fee</dt><dd>$' + q.setup.toFixed(2) + '</dd>' +
-        '<dt>' + mat.name + ' (~' + q.grams + ' g × ' + state.qty + ')</dt><dd>$' + q.plasticCost.toFixed(2) + '</dd>' +
-        '<dt>Printer time (~' + q.hours + ' h × ' + state.qty + ')</dt><dd>$' + q.timeCost.toFixed(2) + '</dd>';
+        document.getElementById("stl-breakdown").innerHTML =
+          '<dt>Set-up fee</dt><dd>$' + q.setup.toFixed(2) + '</dd>' +
+          '<dt>' + mat.name + ' (~' + q.grams + ' g × ' + state.qty + ')</dt><dd>$' + q.plasticCost.toFixed(2) + '</dd>' +
+          '<dt>Printer time (~' + q.hours + ' h × ' + state.qty + ')</dt><dd>$' + q.timeCost.toFixed(2) + '</dd>';
+      }
     }
 
     function loadBuffer(buffer, filename, sampleKey) {
@@ -1089,71 +1117,51 @@
     useBtn.addEventListener("click", function () {
       if (!state.mesh || !state.lastQuote || state.activeSample) return;
       var q = state.lastQuote;
+      var scalePct = Math.round(state.scale * 100);
+      var priceLine = q.askUs
+        ? "Guide price: Price on request (confirmed after reviewing file)"
+        : ("Guide price: about $" + q.total.toLocaleString("en-AU") + " AUD (estimate before postage)");
       var summary =
-        "STL instant guide quote:\n" +
-        "- File: " + state.mesh.filename + " (" + Math.round(state.scale * 100) + "% scale)\n" +
-        "- Size: " + q.x.toFixed(1) + " x " + q.y.toFixed(1) + " x " + q.z.toFixed(1) + " mm (" + (q.fitsX2D ? "fits Bambu X2D" : "needs splitting > 25.5 cm height / 256 mm plate") + ")\n" +
-        "- Mesh volume: " + q.vol.toFixed(1) + " cubic cm | Est. filament: ~" + q.grams + " g | Tier: " + q.tier + "\n" +
-        "- Plastic & colour: " + q.mat.name + " — " + state.swatch.label + " (" + INFILLS[state.infillKey].label + ")\n" +
-        "- Quantity: " + state.qty + " | Indicative AUD guide: about $" + q.total.toLocaleString("en-AU") + " AUD (estimate before postage)\n" +
-        "(Free Stanthorpe pickup QLD 4380 or tracked Australia Post satchel; exact price confirmed in 1 working day.)";
+        "STL guide: " + state.mesh.filename + " (" + scalePct + "% scale) · " +
+        q.x.toFixed(1) + " x " + q.y.toFixed(1) + " x " + q.z.toFixed(1) + " mm (" +
+        (q.fitsX2D ? "fits Bambu X2D" : "needs splitting > 25.5 cm") + ") · " +
+        q.vol.toFixed(1) + " cubic cm, ~" + q.grams + " g, ~" + q.hours + " h (" + q.tier + ") · " +
+        q.mat.name + " / " + state.swatch.label + " (" + INFILLS[state.infillKey].label + ") · Qty " + state.qty + " · " + priceLine;
 
-      var qf = document.getElementById("qf");
-      if (qf) {
-        if (qf.how) {
-          qf.how.value = "I have a 3D file (.STL)";
-          qf.how.dispatchEvent(new Event("change", { bubbles: true }));
-        }
-        if (qf.mat) qf.mat.value = q.mat.formVal;
-        if (qf.part) {
-          var existing = String(qf.part.value || "").trim();
-          var marker = "STL instant guide quote:";
-          var mIdx = existing.indexOf(marker);
-          if (mIdx >= 0) {
-            var before = existing.slice(0, mIdx).trim();
-            qf.part.value = before ? (before + "\n\n" + summary) : summary;
-          } else if (existing) {
-            qf.part.value = existing + "\n\n" + summary;
-          } else {
-            qf.part.value = summary;
-          }
-          qf.part.rows = Math.min(18, Math.max(7, qf.part.value.split("\n").length + 1));
-        }
+      if (window.gbApplyStlEstimate) {
+        window.gbApplyStlEstimate({
+          filename: state.mesh.filename,
+          scalePct: scalePct,
+          x: q.x, y: q.y, z: q.z,
+          vol: q.vol, grams: q.grams, hours: q.hours, tier: q.tier,
+          fitsX2D: q.fitsX2D,
+          matKey: state.matKey, matName: q.mat.name, formVal: q.mat.formVal,
+          swatchLabel: state.swatch.label,
+          infillLabel: INFILLS[state.infillKey].label,
+          qty: state.qty, total: q.total, askUs: q.askUs,
+          summary: summary
+        });
         statusMsg.hidden = false;
-        statusMsg.textContent = "Added to your quote form above — enter your name & contact, then press Send my request to copy your full estimate summary.";
-        qf.scrollIntoView({ behavior: "smooth", block: "center" });
+        statusMsg.textContent = "Added to your quote summary above — check the details, then tap Open quote form with these details.";
       } else {
-        try { sessionStorage.setItem("gb3d-order", summary); } catch (_) {}
         location.href = "quote.html";
       }
     });
 
+    window.gbStlLoadFile = handleFile;
+    window.gbStlLoadSample = loadSample;
+
     updateUI();
 
-    // Auto-load sample bracket immediately on idle/init & when entering view (never empty, never auto-sent to quote form)
-    var autoLoaded = false;
-    function triggerAutoSample() {
-      if (autoLoaded || state.mesh) return;
-      autoLoaded = true;
-      loadSample("bracket");
-    }
-    if (typeof IntersectionObserver !== "undefined") {
-      var io = new IntersectionObserver(function (entries) {
-        for (var ei = 0; ei < entries.length; ei++) {
-          if (entries[ei].isIntersecting) {
-            triggerAutoSample();
-            io.disconnect();
-            break;
-          }
-        }
-      }, { rootMargin: "220px 0px" });
-      io.observe(root);
-    }
-    // Load lightweight procedural sample bracket (~1ms) on first frame so viewer is never empty when scrolled or captured
-    if (typeof requestAnimationFrame !== "undefined") {
-      requestAnimationFrame(triggerAutoSample);
+    // Handle pending file or sample passed from lazy loader on quote.html
+    var pending = window.__GB_STL_PENDING;
+    window.__GB_STL_PENDING = null;
+    if (pending && pending.file) {
+      handleFile(pending.file);
+    } else if (pending && pending.sample) {
+      loadSample(pending.sample);
     } else {
-      triggerAutoSample();
+      loadSample("bracket");
     }
   }
 

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /owner/
+Disallow: /granite-belt-3d/owner/
+Sitemap: https://zeus4127.github.io/granite-belt-3d/sitemap.xml
