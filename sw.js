@@ -1,5 +1,5 @@
-/* Granite Belt 3D: versioned offline Service Worker (gb3d-offline-v17).
- * COMPULSORY RULE: Bump CACHE (e.g. gb3d-offline-v17 -> v18) on EVERY release
+/* Granite Belt 3D: versioned offline Service Worker (gb3d-offline-v18).
+ * COMPULSORY RULE: Bump CACHE (e.g. gb3d-offline-v18 -> v19) on EVERY release
  * that modifies any sprite sheet, cover photo, or static image.
  * - Pre-caches the lightweight page shell + concrete.html and laser.html assets
  *   so every public page opens offline after one visit without slowing phone first load
@@ -13,7 +13,7 @@
  *   pictures update cleanly on existing visitors' devices even between version bumps. */
 "use strict";
 
-var CACHE = "gb3d-offline-v17";
+var CACHE = "gb3d-offline-v18";
 
 var CORE_SHELL = [
   "./",
@@ -29,6 +29,7 @@ var CORE_SHELL = [
   "premium.html",
   "printer.html",
   "preorder.html",
+  "gb-preorder.js",
   "gb-config.js",
   "gb-contact.js",
   "gb-order.js",
