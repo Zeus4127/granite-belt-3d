@@ -1,6 +1,6 @@
 # Granite Belt 3D — Full Verified AI Discovery Reference
 
-> Granite Belt 3D is a local 3D printing studio in Stanthorpe, QLD 4380 with 984 catalogued designs (984 ready-to-order sellable items) printed on a Bambu Lab X2D up to 25.5 cm (25.5 cm (255 mm) build plate) with quality filament, free Stanthorpe pickup, and Australia-wide shipping under a strict legal-only studio policy.
+> Granite Belt 3D is a local 3D printing studio in Stanthorpe, QLD 4380 with 983 catalogued designs (983 ready-to-order sellable items) printed on a Bambu Lab X2D up to 25.5 cm (25.5 cm (255 mm) build plate) with quality filament, free Stanthorpe pickup, and Australia-wide shipping under a strict legal-only studio policy.
 
 ## 1. Snapshot & Verification
 
@@ -11,12 +11,12 @@
 - **Domain Roadmap Note:** Production target is Cloudflare Pages on granitebelt3d.com.au ($0/month static hosting).
 - **Location / Service Area:** Stanthorpe, QLD 4380 (Granite Belt, Queensland, Australia)
 - **Primary Audience:** Granite Belt locals, Stanthorpe and winery visitors, trades, home-decor buyers, campers, and Australia-wide online buyers.
-- **Tagline:** Local Stanthorpe & Granite Belt 3D printing studio with 984 catalogued designs printed on a Bambu Lab X2D.
+- **Tagline:** Local Stanthorpe & Granite Belt 3D printing studio with 983 catalogued designs printed on a Bambu Lab X2D.
 - **Verified Date:** 2026-12-30
 
 ## 2. Verified Facts & Specifications
 
-- Catalog of 984 3D designs, including 984 Ready to Order sellable items.
+- Catalog of 983 3D designs, including 983 Ready to Order sellable items.
 - Printed on a Bambu Lab X2D with quality filament only (never cheap filament).
 - Maximum single-piece build height is 25.5 cm (255 mm Bambu Lab X2D build plate).
 - Free local pickup in Stanthorpe (QLD 4380) plus Australia-wide shipping.
@@ -35,7 +35,7 @@ Granite Belt 3D is based in Stanthorpe, QLD 4380 on Queensland's Granite Belt. F
 
 ### Q3: How many designs are in the Granite Belt 3D catalog?
 
-The live catalog holds 984 designs, with 984 Ready to Order sellable items filterable via the Ready to Order catalogue.
+The live catalog holds 983 designs, with 983 Ready to Order sellable items filterable via the Ready to Order catalogue.
 
 ### Q4: What items does Granite Belt 3D refuse to print or sell?
 
@@ -63,7 +63,7 @@ Yes. The shop includes an instant Size and Colour Picker (with custom-size prici
 
 ## 6. Official Links & Machine-Readable Endpoints
 
-- **Granite Belt 3D Catalog:** https://zeus4127.github.io/granite-belt-3d/ — Browse 984 designs with Ready to Order filter, Quote Bag, and Size & Colour Picker.
+- **Granite Belt 3D Catalog:** https://zeus4127.github.io/granite-belt-3d/ — Browse 983 designs with Ready to Order filter, Quote Bag, and Size & Colour Picker.
 - **Custom & Photo-to-3D Requests:** https://zeus4127.github.io/granite-belt-3d/custom.html — Submit custom print dimensions or photo-to-3D quote requests.
 - **Privacy:** https://zeus4127.github.io/granite-belt-3d/privacy.html — What the enquiry form asks for, where it goes, what stays on your device, and how to see, fix or delete your details.
 - **Concise AI Index:** `./llms.txt`
