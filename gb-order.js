@@ -398,7 +398,7 @@
     if(t.id==="d-order"||t.dataset.o!=null){
       var i=t.id==="d-order"?window.gbCur:+t.dataset.o,r=C[i];if(!okRow(r))return null;
       var srcUrl=r[14]||("https://www.printables.com/model/"+encodeURIComponent(r[0])+"-"+encodeURIComponent(r[11]||""));
-      return{id:String(r[0]),src:"cat",name:r[1],maker:r[2],lic:r[3],url:srcUrl,base:+r[8],g:+r[7]||0,own:r[6]||"PLA",nd:r[3]==="CC-BY-ND",big:!!r[9],style:"background-size:800% 600%;background-image:url(m/cat/s"+Math.floor(i/48)+".webp);background-position:"+(i%48%8/7*100)+"% "+(Math.floor(i%48/8)/5*100)+"%"}}
+      return{id:String(r[0]),src:"cat",name:r[1],maker:r[2],lic:r[3],url:srcUrl,base:+r[8],g:+r[7]||0,own:r[6]||"PLA",nd:r[3]==="CC-BY-ND",big:!!r[9],style:"background-size:800% 600%;background-image:url(m/cat/c"+Math.floor(i/48)+".webp);background-position:"+(i%48%8/7*100)+"% "+(Math.floor(i%48/8)/5*100)+"%"}}
     var c=t.closest(".v9-card");
     if(c){var svBtn=$("[data-v9sv]",c);if(!svBtn)return null;var id=svBtn.dataset.v9sv,x=(window.gbPicks||[]).find(function(p){return p.id===id});if(!okPick(x)||(window.gbC||[]).some(function(r){return r[17]===1&&norm(r[0])===norm(x.id)}))return null;
       var _cr=(!x.wt&&window.gbC)?window.gbC.find(function(r){return r&&r[0]!=="gone"&&norm(r[0])===norm(x.id)}):null;var _wt=+x.wt||(_cr?+_cr[7]||0:0);var _ow=x.own||(_cr&&_cr[6])||"PLA";return{id:x.id,src:"pick",name:x.t,maker:x.m,lic:x.lic||"",url:x.u||"",base:+String(x.p||"").replace(/[^0-9.]/g,""),g:_wt,own:_ow,nd:!!x.nd,big:x.cat==="huge",style:"background-image:url("+encodeURI(x.i)+");background-size:cover;background-position:center"}}
