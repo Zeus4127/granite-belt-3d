@@ -351,6 +351,14 @@
   function quoteBag(overrideBag,failClosed){
     var f=$("#qf"),b=overrideBag||bag(),x=$("#gq-qb");if(!f)return;
     var goneEl=$("#q-gone");
+    /* Opened for a pre-order, premium, concrete or laser request: the bag stays out of that message, dropdown and form link. */
+    if(f.dataset.direct){
+      var n=b.reduce(function(a,y){return a+(+y.qty||1)},0);
+      if(!n){if(x)x.remove();return}
+      if(!x){x=document.createElement("div");x.id="gq-qb";x.className="wide";f.insertBefore(x,f.firstChild)}
+      x.innerHTML='<p class="gq-n" style="margin:0"><b>Your Quote Bag is still saved</b> ('+n+(n===1?" print":" prints")+'). It is not part of this request. <a href="quote.html?bag=1">Open my Quote Bag</a></p>';
+      return;
+    }
     if(failClosed){
       if(x)x.remove();
       if(goneEl){goneEl.hidden=false;goneEl.textContent="You appear to be offline, so we cannot verify your saved prints right now. Reconnect to open the pre-filled quote form, or describe your custom print below."}
@@ -381,7 +389,7 @@
       f.part.dataset.gq=1;
       f.part.rows=Math.min(18,Math.max(4,f.part.value.split("\n").length+1));
     }
-    if(f.how)f.how.value="Print one from the catalogue";
+    if(f.how&&!f.how.dataset.chosen)f.how.value="Print one from the catalogue";
     if(f.mat&&b[0]&&b[0].mat){var optVal=matRow(b[0].mat)[4];if(optVal){f.mat.value=optVal;try{f.mat.dispatchEvent(new Event("change",{bubbles:true}))}catch(e){}f.querySelectorAll("[data-qclim]").forEach(function(btn){btn.setAttribute("aria-pressed",btn.getAttribute("data-qclim")===optVal?"true":"false")})}}
     if(window.gbSyncQuoteForm)window.gbSyncQuoteForm(b,false);
   }
@@ -438,6 +446,9 @@
     window.gbC&&window.gbC.length&&gbReady()}
 
   if(page==="quote"){
+    window.gbRedrawBag=function(){if(bag().length)recheck().then(function(res){quoteBag(res.bag,res.failClosed)})};
+    var howEl=$("#qf select[name=how]");
+    if(howEl)howEl.addEventListener("change",function(e){if(e.isTrusted)howEl.dataset.chosen="1"});
     if(bag().length){recheck().then(function(res){quoteBag(res.bag,res.failClosed)})}
   }
 
