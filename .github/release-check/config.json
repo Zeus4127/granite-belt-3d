@@ -1,0 +1,180 @@
+{
+  "basePath": "/granite-belt-3d/",
+  "widths": [
+    390,
+    800,
+    1366
+  ],
+  "requiredPages": [
+    "index.html",
+    "shop.html",
+    "premium.html",
+    "prices.html",
+    "quote.html",
+    "custom.html",
+    "printer.html",
+    "preorder.html",
+    "concrete.html",
+    "laser.html",
+    "app.html"
+  ],
+  "minimum": {
+    "files": 6000,
+    "textFiles": 25,
+    "links": 600,
+    "pages": 11
+  },
+  "publicPhoneNumbers": {},
+  "scriptFolders": {},
+  "unusedScripts": {},
+  "knownMissing": {},
+  "offlineList": {
+    "minimum": 0
+  },
+  "hashRoutes": {
+    "shop.html": {
+      "also": [
+        "all"
+      ],
+      "from": "data/catalog_meta.json",
+      "find": "\"k\":\\s*\"([a-z-]+)\""
+    },
+    "premium.html": {
+      "also": [
+        "all"
+      ],
+      "from": "data/premium_models.json",
+      "find": "\"k\":\\s*\"([a-z0-9-]+)\""
+    }
+  },
+  "failureTexts": [
+    "could not load. Please refresh",
+    "Nothing matches that",
+    "Nothing matches those"
+  ],
+  "catalogues": [
+    {
+      "file": "data/catalogue.json",
+      "id": 0,
+      "required": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11
+      ],
+      "removedId": "gone",
+      "sheet": "m/cat/s{n}.webp",
+      "perSheet": 48,
+      "columns": 8,
+      "minimum": 20000
+    },
+    {
+      "file": "data/curated_top.json",
+      "id": "id",
+      "required": [
+        "t",
+        "m",
+        "cat",
+        "lic",
+        "u",
+        "p"
+      ],
+      "picture": "i",
+      "minimum": 5000
+    },
+    {
+      "file": "data/curated_p1.json",
+      "id": "id",
+      "required": [
+        "t",
+        "m",
+        "cat",
+        "lic",
+        "u",
+        "p"
+      ],
+      "picture": "i",
+      "minimum": 24
+    },
+    {
+      "file": "data/premium_models.json",
+      "list": [
+        "designers",
+        "models"
+      ],
+      "id": "id",
+      "required": [
+        "name",
+        "designer",
+        "url",
+        "section"
+      ],
+      "slot": "sprite_idx",
+      "sheet": "m/pm/s{n}.webp",
+      "perSheet": 48,
+      "columns": 8,
+      "minimum": 300
+    }
+  ],
+  "catalogueTotals": [
+    {
+      "file": "data/catalog_meta.json",
+      "key": "catalogue_count",
+      "adds": [
+        "data/catalogue.json"
+      ]
+    },
+    {
+      "file": "data/catalog_meta.json",
+      "key": "curated_count",
+      "adds": [
+        "data/curated_top.json"
+      ]
+    },
+    {
+      "file": "data/catalog_meta.json",
+      "key": "premium_count",
+      "adds": [
+        "data/premium_models.json"
+      ]
+    },
+    {
+      "file": "data/catalog_meta.json",
+      "key": "total_designs",
+      "adds": [
+        "data/catalogue.json",
+        "data/premium_models.json",
+        "showcase_count"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "open": [
+        "shop.html#all",
+        "premium.html#all"
+      ]
+    },
+    {
+      "from": "data/catalog_meta.json",
+      "find": "\"k\":\\s*\"([a-z-]+)\"",
+      "minimum": 6,
+      "open": [
+        "shop.html#{id}"
+      ]
+    },
+    {
+      "from": "data/premium_models.json",
+      "find": "\"k\":\\s*\"([a-z0-9-]+)\"",
+      "minimum": 5,
+      "open": [
+        "premium.html#{id}"
+      ]
+    }
+  ]
+}

@@ -235,3 +235,6 @@ html.gb-lt .gq-b1,html.gb-lt .gq-b2{box-sizing:border-box;max-width:100%;padding
 html.gb-lt .gq-econ-grid{grid-template-columns:minmax(0,1fr)}
 html.gb-lt .stl-swatches{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr))}
 html.gb-lt .stl-use-btn{max-width:100%;padding:10px 18px}
+/* Privacy line beside every button that opens the enquiry form */
+.gq-priv{grid-column:1/-1}
+.gq-priv a{color:#14434E;font-weight:700;text-decoration:underline}

@@ -310,13 +310,14 @@
       +"<span>"+cnt+(cnt===1?" print":" prints")+" \u00b7 Estimate before postage (or Free Stanthorpe pickup)</span>";
   }
 
+  var PRIV='<p class="gq-n gq-priv">Your request reaches us through Google Forms. <a href="privacy.html" target="_blank" rel="noopener">See how we handle your details</a> (opens a new tab).</p>';
   function splitBox(fp){
     if(!fp||!fp.split)return"";
     return '<div class="gq-split" role="status" data-split-warn><b>Long list ('+fp.totalItems+' prints): split into '+fp.parts.length+' complete quote links so nothing is cut off</b>'
       +'<p>One Google Form link cannot hold all '+fp.totalItems+' prints without dropping text. Open each part below, or copy the full list to paste into one blank form.</p>'
       +'<div class="gq-split-btns">'+fp.parts.map(function(pt){
         return '<a class="gq-b1" data-gform-part="'+pt.index+'" href="'+esc(pt.url)+'" target="_blank" rel="noopener noreferrer">Part '+pt.index+' of '+pt.total+' (prints '+pt.from+'\u2013'+pt.to+')</a>';
-      }).join("")+'<button type="button" class="gq-b2" data-gqcopybag>Copy full list ('+fp.totalItems+' prints)</button></div></div>';
+      }).join("")+'<button type="button" class="gq-b2" data-gqcopybag>Copy full list ('+fp.totalItems+' prints)</button></div>'+PRIV+'</div>';
   }
 
   function draw(overrideBag,failClosed){
@@ -332,7 +333,7 @@
         +econNote(failClosed?[]:b)
         +'</div>'
         +(failClosed?'<div class="gq-bag-ft"><div class="gq-f"><div class="gq-a" style="width:100%"><button type="button" class="gq-b2" style="width:100%" data-gqx>Close</button></div></div></div>'
-          :(b.length?'<div class="gq-bag-ft"><div class="gq-f"><p class="gq-t">'+total(b)+'</p><div class="gq-a"><a class="gq-b2" href="quote.html?bag=1">Review on quote page</a>'+(fp&&!fp.split?'<a class="gq-b1" data-gform href="'+esc(fp.parts[0].url)+'" target="_blank" rel="noopener noreferrer">Open quote form</a>':'<button type="button" class="gq-b1" data-gqcopybag>Copy full list ('+b.length+' prints)</button>')+'</div></div></div>'
+          :(b.length?'<div class="gq-bag-ft"><div class="gq-f"><p class="gq-t">'+total(b)+'</p><div class="gq-a"><a class="gq-b2" href="quote.html?bag=1">Review on quote page</a>'+(fp&&!fp.split?'<a class="gq-b1" data-gform href="'+esc(fp.parts[0].url)+'" target="_blank" rel="noopener noreferrer">Open quote form</a>':'<button type="button" class="gq-b1" data-gqcopybag>Copy full list ('+b.length+' prints)</button>')+'</div>'+(fp&&!fp.split?PRIV:'')+'</div></div>'
           :'<div class="gq-bag-ft"><div class="gq-f"><div class="gq-a" style="width:100%"><button type="button" class="gq-b1" style="width:100%" data-gqx>Browse Ready to Order prints</button></div></div></div>'));
     }
     if(page==="quote")quoteBag(b,failClosed);
