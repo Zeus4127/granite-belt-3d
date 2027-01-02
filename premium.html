@@ -1345,9 +1345,7 @@ function ae(){
   };
   let popBlock=(secHref,rows,h,p,lbl)=>`<div class="lh gb-poph"><div><h2>${h}</h2><p>${p}</p></div><div class="tools"><a class="btn light" href="#${secHref}">${lbl} →</a></div></div><div class="grid gb-pop">${rows.map((idx,pos)=>z(idx,pos)).join("")}</div>`;
 
-  let favDragons=["1110782","1060836","1060500","1060536","1060839","1060535"].map(id=>c.findIndex(x=>x.id===id)).filter(i=>i>=0);
-  favDragons.forEach(i=>used.add(i));
-  let r1=favDragons.length===6?favDragons:pick6(it=>it.section==="articulated-dragons"||/(dragon|serpent)$/i.test(it.name));
+  let r1=pick6(it=>it.section==="articulated-dragons"||/(dragon|serpent)$/i.test(it.name));
   let r2=pick6(it=>it.section==="eggs-hatchlings"||it.section==="baby-dragons");
   let r3=pick6(it=>it.section==="woodland-creatures"||it.section==="ocean-creatures"||it.section==="seasonal-fidgets");
 
@@ -1475,7 +1473,7 @@ function se(idx){
   n("#d-sub").textContent=`${e.category} \xB7 ${e.subcategory}`;
   n("#d-name").textContent=e.name;
   n("#d-dl").innerHTML=`<dt>Licensed designer</dt><dd>${m(e.designer_name)} (active commercial licence)</dd><dt>Details</dt><dd>${m(e.spec)}</dd><dt>What you receive</dt><dd>Physical 3D print made in Stanthorpe on our 255 mm X2D (files are never sold or shared)</dd>`;
-  n("#d-price").innerHTML=`Custom quote — priced to your size &amp; colours<small>We confirm the exact fixed price before anything is printed before printing anything.</small>`;
+  n("#d-price").innerHTML=`Custom quote — priced to your size &amp; colours<small>We confirm the exact fixed price before anything is printed.</small>`;
   let src=n("#d-src");
   src.hidden=false;
   src.href=e.url;
