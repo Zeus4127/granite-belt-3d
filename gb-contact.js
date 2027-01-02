@@ -14,6 +14,17 @@ window.GB_CONTACT = {
   var C = window.GB_CONTACT, MAX_URL = 1800;
   function copy(t) { try { return navigator.clipboard.writeText(t).then(function () { return true }, function () { return false }) } catch (e) { return Promise.resolve(false) } }
   function clean(s) { return String(s || "").replace(/\s+/g, " ").trim() }
+  /* Shorten long notes by whole characters, so an emoji or an accented letter is never cut in half.
+     maxLink also keeps them short enough for one link, because an emoji takes far more room there than a letter. */
+  function shorten(s, maxChars, maxLink) {
+    var ch = typeof Intl !== "undefined" && Intl.Segmenter
+      ? Array.from(new Intl.Segmenter("en", { granularity: "grapheme" }).segment(s), function (x) { return x.segment })
+      : Array.from(s);
+    var size = function (c) { return new URLSearchParams([["", c]]).toString().length - 1 };
+    var used = 0, n = 0;
+    while (n < ch.length && n < maxChars && used + size(ch[n]) <= maxLink) used += size(ch[n++]);
+    return n < ch.length ? ch.slice(0, n).join("") + " ... (tap Copy summary text for full notes)" : s;
+  }
   var SIZES = { small: "Small (75%)", std: "Standard", large: "Large (125%)", max: "Biggest (up to 25.5 cm)" };
   var MATS = { pla: "Indoors (PLA)", silk: "Indoors silk (PLA Silk)", petg: "Everyday tough (PETG)", asa: "Outdoors (ASA)", tpu: "Tough Flex TPU (Price on request)", other: "Other / flexible (Price on request)" };
   function ownMat(own) { return window.GB_PRICING ? window.GB_PRICING.ownMatKey(own) : "pla"; }
@@ -22,10 +33,10 @@ window.GB_CONTACT = {
   function fmtMat(x) { return (x.col || "Our colour pick") + ", " + (MATS[x.mat] || x.mat || "Indoors (PLA)") }
   function fmtName(x) { return clean(x.name) + (x.cid ? " (#" + x.cid + ")" : x.id ? " (#" + x.id + ")" : "") }
 
-  function buildBatchUrl(slice, startIdx, totalCount, batchNo, batchTotal) {
+  function buildBatchUrl(slice, startIdx, totalCount, batchNo, batchTotal, notes) {
     var base = C.formUrl, F = C.fields, multi = totalCount > 1;
     var prefix = batchTotal > 1 ? "[Part " + batchNo + " of " + batchTotal + "] " : "";
-    var prints = prefix + slice.map(function (x, i) { return (multi ? (startIdx + i + 1) + ". " : "") + fmtName(x) }).join("; ");
+    var prints = prefix + slice.map(function (x, i) { return (multi ? (startIdx + i + 1) + ". " : "") + fmtName(x) }).join("; ") + (notes ? " | Notes: " + notes : "");
     var sizes = slice.map(function (x, i) { return (multi ? (startIdx + i + 1) + ". " : "") + fmtSize(x) }).join("; ");
     var mats = slice.map(function (x, i) { return (multi ? (startIdx + i + 1) + ". " : "") + fmtMat(x) }).join("; ");
     var qtys = multi ? slice.map(function (x, i) { return (multi ? (startIdx + i + 1) + ". " : "") + (+x.qty || 1) }).join("; ") : String(+slice[0].qty || 1);
@@ -68,8 +79,7 @@ window.GB_CONTACT = {
 
     var u = makeUrl(printVal);
     if (u.length <= MAX_URL) return u;
-    var trimmed = printVal.slice(0, 650) + " ... (tap Copy summary text for full notes)";
-    return makeUrl(trimmed);
+    return makeUrl(shorten(printVal, 650, 1100));
   };
 
   /* Full copyable plain-text list covering EVERY bag item with zero truncation */
@@ -99,11 +109,13 @@ window.GB_CONTACT = {
   };
 
   /* Build complete, un-truncated Google Form link(s) for quote bag items. */
-  window.gbFormParts = function (items) {
+  window.gbFormParts = function (items, notes) {
     var base = C.formUrl;
+    /* typed notes go with the first link; a very long note says so instead of being cut off quietly */
+    notes = shorten(clean(notes), 400, 900);
     if (!items || !items.length) return { split: false, totalItems: 0, parts: [{ index: 1, total: 1, from: 0, to: 0, url: base, items: [] }], copyText: "" };
     var list = Array.isArray(items) ? items : [items];
-    var singleUrl = buildBatchUrl(list, 0, list.length, 1, 1);
+    var singleUrl = buildBatchUrl(list, 0, list.length, 1, 1, notes);
     if (singleUrl.length <= MAX_URL) {
       return {
         split: false,
@@ -116,7 +128,7 @@ window.GB_CONTACT = {
     while (pos < list.length) {
       var end = pos + 1;
       while (end < list.length) {
-        var testUrl = buildBatchUrl(list.slice(pos, end + 1), pos, list.length, chunks.length + 1, 9);
+        var testUrl = buildBatchUrl(list.slice(pos, end + 1), pos, list.length, chunks.length + 1, 9, chunks.length ? "" : notes);
         if (testUrl.length > MAX_URL) break;
         end++;
       }
@@ -129,7 +141,7 @@ window.GB_CONTACT = {
         total: chunks.length,
         from: ch.from,
         to: ch.to,
-        url: buildBatchUrl(ch.items, ch.startIdx, list.length, idx + 1, chunks.length),
+        url: buildBatchUrl(ch.items, ch.startIdx, list.length, idx + 1, chunks.length, idx ? "" : notes),
         items: ch.items
       };
     });

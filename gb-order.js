@@ -116,17 +116,20 @@
     if(!b.length)return Promise.resolve({bag:[],removed:0,failClosed:false});
     return loadAllow().then(function(map){
       if(!map)return{bag:[],removed:0,failClosed:true};
-      var clean=[],clamped=false;
+      b=bag();
+      var clean=[],changed=false;
       b.forEach(function(x){
         var rec=map[norm(x.id)];
         if(!rec)return;
         var fixed=Object.assign({},x,{name:rec.name,base:rec.base,g:rec.g||x.g||0,own:rec.own||x.own||"PLA",nd:!!rec.nd});
-        if(rec.nd&&fixed.size!=="std"){fixed.size="std";clamped=true}
+        if(rec.nd&&fixed.size!=="std"){fixed.size="std"}
+        /* save the corrected details too, or the next + or - would bring the old price back */
+        if(["name","base","g","own","nd","size"].some(function(k){return fixed[k]!==x[k]}))changed=true;
         clean.push(fixed);
       });
       var n=b.length-clean.length;
       if(n>0)removedNotice+=n;
-      if(n||clamped){put(KEY,clean);pill()}
+      if(n||changed){put(KEY,clean);pill()}
       return{bag:clean,removed:n,failClosed:false};
     });
   }
@@ -316,13 +319,13 @@
     return '<div class="gq-split" role="status" data-split-warn><b>Long list ('+fp.totalItems+' prints): split into '+fp.parts.length+' complete quote links so nothing is cut off</b>'
       +'<p>One Google Form link cannot hold all '+fp.totalItems+' prints without dropping text. Open each part below, or copy the full list to paste into one blank form.</p>'
       +'<div class="gq-split-btns">'+fp.parts.map(function(pt){
-        return '<a class="gq-b1" data-gform-part="'+pt.index+'" href="'+esc(pt.url)+'" target="_blank" rel="noopener noreferrer">Part '+pt.index+' of '+pt.total+' (prints '+pt.from+'\u2013'+pt.to+')</a>';
+        return '<a class="gq-b1" data-gform-part="'+pt.index+'" data-prints="'+pt.from+'-'+pt.to+'" href="'+esc(pt.url)+'" target="_blank" rel="noopener noreferrer">Part '+pt.index+' of '+pt.total+' (prints '+pt.from+'\u2013'+pt.to+')</a>';
       }).join("")+'<button type="button" class="gq-b2" data-gqcopybag>Copy full list ('+fp.totalItems+' prints)</button></div>'+PRIV+'</div>';
   }
 
   function draw(overrideBag,failClosed){
     var b=overrideBag||bag(),d=$("#gq-bag"),cnt=b.reduce(function(a,x){return a+(+x.qty||1)},0);
-    var fp=window.gbFormParts?window.gbFormParts(b):null;
+    var fp=window.gbFormParts?window.gbFormParts(b,window.gbBagNotes?window.gbBagNotes():""):null;
     var goneHtml=removedNotice>0?'<p class="gq-gone" role="status">No longer available: '+removedNotice+(removedNotice>1?' saved items in your basket are no longer available and were removed.':' saved item in your basket is no longer available and was removed.')+'</p>':"";
     var offHtml=failClosed?'<p class="gq-gone" role="alert">You appear to be offline, so we cannot verify your saved prints right now. Reconnect to check availability and open the quote form.</p>':"";
     if(d){
@@ -348,6 +351,20 @@
   }
 
   /* ---- quote page ---- */
+  /* What the visitor typed in the quote box, without the bag lines we wrote ourselves. */
+  var lastLines=[];
+  function typedNotes(t,b){
+    t=String(t||"").trim();
+    if(t.indexOf("Quote bag:")!==0)return t;
+    var known=lastLines.concat((b||[]).map(line)).sort(function(a,c){return c.length-a.length});
+    return t.split("\n").slice(1).map(function(l){
+      var k=known.find(function(x){return l.indexOf(x)===0});
+      if(k!=null)return l.slice(k.length).trim()||null;
+      return/^\d+\. .+, .+, .+, (?:about )?(?:\$|Price on request)/.test(l)?null:l;
+    }).filter(function(l){return l!=null}).join("\n").trim().replace(/^Notes:\s*/,"");
+  }
+  window.gbSplitBox=splitBox;
+  window.gbBagNotes=function(){var f=$("#qf");return f&&f.part&&f.part.dataset.gq?typedNotes(f.part.value,bag()):""};
   function quoteBag(overrideBag,failClosed){
     var f=$("#qf"),b=overrideBag||bag(),x=$("#gq-qb");if(!f)return;
     var goneEl=$("#q-gone");
@@ -370,22 +387,22 @@
       goneEl.textContent="No longer available: "+removedNotice+(removedNotice>1?" saved items in your basket are no longer available and were removed.":" saved item in your basket is no longer available and was removed.");
     }
     if(!b.length){
-      if(x){x.remove();if(f.part.dataset.gq){f.part.value="";delete f.part.dataset.gq}}
+      if(x){x.remove();if(f.part.dataset.gq){f.part.value=typedNotes(f.part.value,b);delete f.part.dataset.gq;lastLines=[]}}
       if(window.gbSyncQuoteForm)window.gbSyncQuoteForm([],false);
       return;
     }
     if(!x){x=document.createElement("div");x.id="gq-qb";x.className="wide";f.insertBefore(x,f.firstChild)}
-    var fp=window.gbFormParts?window.gbFormParts(b):null;
-    x.innerHTML='<p class="gq-l"><span>Your Quote Bag</span><small>Batch stepper synced</small></p><ul class="gq-li">'+list(b)+'</ul>'+splitBox(fp)+econNote(b)+'<div class="gq-t"><div>'+total(b)+'</div><button type="button" class="gq-cl" data-gqclear>Empty bag</button></div>';
+    var fp=window.gbFormParts?window.gbFormParts(b,window.gbBagNotes?window.gbBagNotes():""):null;
+    x.innerHTML='<p class="gq-l"><span>Your Quote Bag</span><small>Batch stepper synced</small></p><ul class="gq-li">'+list(b)+'</ul><div data-gqsplit>'+splitBox(fp)+'</div>'+econNote(b)+'<div class="gq-t"><div>'+total(b)+'</div><button type="button" class="gq-cl" data-gqclear>Empty bag</button></div>';
     var fromBag=new URLSearchParams(location.search).get("bag");
     if(fromBag){try{sessionStorage.removeItem("gb3d-order")}catch(e){}}
     var curVal=String(f.part.value||"");
-    var stlMarker="STL guide:";
-    var stlIdx=curVal.indexOf(stlMarker);
-    var preservedStl=stlIdx>=0?curVal.slice(stlIdx).trim():"";
     if(!curVal||f.part.dataset.gq||fromBag||curVal.indexOf("Quote bag:")===0){
-      var bagTxt="Quote bag:\n"+b.map(line).join("\n");
-      f.part.value=preservedStl?(bagTxt+"\n\n"+preservedStl):bagTxt;
+      /* keep what was typed, whether the bag was just opened or a quantity changed; a note left from an older order is dropped */
+      var stlAt=curVal.indexOf("STL guide:");
+      var notes=f.part.dataset.gq||curVal.indexOf("Quote bag:")===0?typedNotes(curVal,b):(stlAt>=0?curVal.slice(stlAt).trim():"");
+      lastLines=b.map(line);
+      f.part.value="Quote bag:\n"+lastLines.join("\n")+(notes?"\n\n"+(notes.indexOf("STL guide:")===0?"":"Notes: ")+notes:"");
       f.part.dataset.gq=1;
       f.part.rows=Math.min(18,Math.max(4,f.part.value.split("\n").length+1));
     }

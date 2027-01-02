@@ -678,10 +678,13 @@ html body #menu .navl .navopt:hover{background:rgba(255,255,255,.08)!important}
 }
 </style><style id="gb-quote-wave5">
 .qf{align-items:start}
+/* long choices such as "Garden concrete (coming soon)" need the full row beside the photo */
+@media(min-width:960px){.qf>label:has(>select[name=how]),.qf>label[data-mat]{grid-column:1/-1}}
 .gb-clim-bar{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
 .gb-clim-bar button{min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid rgba(20,67,78,.28);background:#eef4f5;color:#14434E;font:700 0.7812rem/1.2 var(--fb,sans-serif);cursor:pointer;text-align:left}
 .gb-clim-bar button[aria-pressed="true"]{background:#1D5A67;border-color:#1D5A67;color:#fff}
 </style><script id="gb-quote-clim-js">(function(){var f=document.getElementById("qf");if(!f||!f.mat)return;var btns=[].slice.call(f.querySelectorAll("[data-qclim]"));function sync(){btns.forEach(function(b){b.setAttribute("aria-pressed",f.mat.value===b.getAttribute("data-qclim")?"true":"false")})}btns.forEach(function(b){b.addEventListener("click",function(){f.mat.value=b.getAttribute("data-qclim");try{f.mat.dispatchEvent(new Event("change",{bubbles:true}))}catch(e){}sync()})});f.mat.addEventListener("change",sync);document.addEventListener("DOMContentLoaded",sync);sync()})();</script><style id="gb-stl-host">.q-choose{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}.q-choose a{display:grid;place-items:center;min-height:52px;padding:10px 14px;border:2px solid #F3C79B;border-radius:12px;text-align:center;font:800 0.9062rem/1.2 var(--fb);text-decoration:none;color:#FFFFFF;background:rgba(255,255,255,.10);transition:background .16s ease,color .16s ease}.q-choose a:first-child{background:#9E4229;border-color:#F3C79B;color:#FFFFFF}.q-choose a:hover,.q-choose a:focus-visible{background:#FAF5EC;border-color:#FAF5EC;color:#14434E}#stl-quote{scroll-margin-top:84px}@media (max-width:640px){.q-choose a{min-height:48px;font-size:0.8438rem;padding:8px 10px}}</style><link rel="stylesheet" href="gb-stl-quote.css"><link rel="stylesheet" href="gb-order.css"><script id="gb-quote-direct">(function(){var Q=new URLSearchParams(location.search),f=document.getElementById("qf");if(f&&!Q.get("bag")&&(/^(?:preorder|premium|concrete|laser)$/.test(Q.get("about")||"")||Q.get("item")==="Custom Photo to 3D Print"))f.dataset.direct="1"})()</script><script src="gb-contact.js"></script><script src="gb-order.js"></script><script src="gb-stl-quote.js"></script>
+<script src="gb-preorder.js"></script>
 <script id="gb-r7-quote-sync">
 (function(){
   var f=document.getElementById("qf"),btn=document.getElementById("q-open-form"),gone=document.getElementById("q-gone");
@@ -691,7 +694,16 @@ html body #menu .navl .navopt:hover{background:rgba(255,255,255,.08)!important}
     if(isOffline){btn.hidden=true;return}
     btn.hidden=false;
     if(activeBag&&activeBag.length&&window.gbFormParts){
-      var fp=window.gbFormParts(activeBag);
+      var fp=window.gbFormParts(activeBag,window.gbBagNotes?window.gbBagNotes():"");
+      /* long typed notes can push the list into another part, so keep the part links in step */
+      var sb=document.querySelector("#gq-qb [data-gqsplit]");
+      if(sb&&window.gbSplitBox){
+        /* draw the buttons again when any part's prints or count change; otherwise just refresh every link */
+        var want=fp.split?fp.parts:[],links=[].slice.call(sb.querySelectorAll("[data-gform-part]"));
+        var key=want.map(function(p){return p.from+"-"+p.to}).join();
+        if(links.map(function(a){return a.dataset.prints}).join()!==key)sb.innerHTML=window.gbSplitBox(fp);
+        else links.forEach(function(a,i){a.href=want[i].url});
+      }
       btn.href=fp.parts[0].url;
       btn.textContent=fp.split?"Open quote form (Part 1 of "+fp.parts.length+")":"Open quote form with these details";
       return;
@@ -726,14 +738,14 @@ html body #menu .navl .navopt:hover{background:rgba(255,255,255,.08)!important}
     syncFormLink();
     f.scrollIntoView({behavior:"smooth",block:"start"});
   };
-  f.addEventListener("input",function(){if(!activeBag||!activeBag.length)syncFormLink()});
-  f.addEventListener("change",function(){if(!activeBag||!activeBag.length)syncFormLink()});
+  f.addEventListener("input",syncFormLink);
+  f.addEventListener("change",syncFormLink);
   syncFormLink();
 
-  /* Links from our own pages. A pre-order link must carry a piece number from the list below (the same 101 pieces as
+  /* Links from our own pages. A pre-order link must carry a piece number from gb-preorder.js (the same list as
      preorder.html), and a premium link must name a model in data/premium_models.json. The name shown comes from
      our list, never from the link. Any other ?item= link still says "No longer available". */
-  var PRE={"c3757019":"Nefertiti bust","c2799155":"Angled planters","c4848649":"Wall lamp","c335019":"Rectangular tray","c105551":"Sappho head","c4737521":"Round ball pot, 8 cm wide","c2297356":"Table lamp base","c4178586":"Stone path paver","c1237135":"Letters A to Z","c196037":"Venus de Milo","c4578341":"Faceted succulent pots","c5400135":"Industrial lamp base","c4937105":"Retaining wall block","c4820319":"Round coasters","c3666953":"Classical head planter","c2242643":"Five-sided planter","c3152718":"Tall floor lamp base","c4657811":"Garden sphere","c2834267":"Wall clock","c32276":"Bust of Paris","c3114744":"Staircase planter","c4574077":"Tealight holder","c1797772":"Star pattern floor tile","c6234947":"Small trays and dishes","c2515921":"Buddha with lotus","c2385626":"Small faceted pot","c3080890":"Faceted candle holder","c2788654":"Garden tortoise","c2438365":"Galloping horse","c3868748":"Tapered pot with wood ribs","c3578974":"Desk lamp base","c3701440":"Hexagon stepping stone","c1680205":"Roman emperor bust","c4732064":"Heart pot","c3397524":"Round lamp base","c18879":"Pair of owls","c2996967":"Hexagon pot","c3912744":"Wall light","c579484":"Garden birds","c3246246":"Folded planter","c4702800":"Glowing cylinder lamp","c967868":"Fat cat statue","c3599039":"Wide geometric pot","c4982375":"Hedgehog family planter","c3686102":"Triangle planter with dimples","c2462065":"Little hedgehogs","c160600":"Round bonsai pot","c23902":"Garden toads","c5385908":"Bonsai bowl","c32228":"Horse of Selene head","c4333253":"Tall round planter","c2445547":"Great Buddha of Kamakura","c3305470":"Two-tone desk pot","c963610":"Sleeping cat","c4829780":"Pot and drip tray","c3671804":"Lion of Belfort","c3344878":"Self-watering pot","c3055315":"Lion on a plinth","c4957122":"Patterned square planter","c6407803":"Buddha on steps","c3246363":"Classic round pot","c25189":"Olmec head","c4791094":"Round pot, any size","c4623034":"White owls","c2827767":"Pentagon pot","c3590741":"Ornate owl","c5702868":"Faceted bowl pot","c940948":"Chinese lion","c2122742":"Rough-cut pot","c2956858":"Lying lion","c3805472":"Hexagon planter","c1976843":"Abstract twist sculpture","c6332032":"Lychee pot","c1414767":"Spiky hedgehog planter","c6727118":"Large hexagon planter","c2166247":"Grass hedgehog planter","c2128859":"Small twelve-sided pot","c911104":"Atlas statue","c6455864":"Plant saucer","c6308759":"Grass paver","l389075":"Swirl wall art","l12930":"Flex box with a bending lid","l4935869":"Street map coasters","l398193":"Rounded flex boxes","x13464115":"Christmas ornaments","x30233163":"Engraved keepsake box","x4403775":"Cut-out word sign","x38030790":"Names and text on timber","x7415265":"Engraved chopping board","x11705954":"Garden and farm signs","x1328495":"Keyrings and tags","x8341831":"Desk name plate","c2156108":"Seated Buddha","c34277":"Wall deer head","c635242":"Guardian lions","c1823300":"Buddha face","l265763":"Hinged keepsake box","l14437":"Snap-shut flex box","l2925474":"Dice tower","x9523755":"Snowflake decorations","x41548769":"Engraved coasters"};
+  var PRE={};(window.GB_PREORDER||[]).forEach(function(r){PRE[r[0]]=r[3]});
   var sp=new URLSearchParams(location.search);
   var qItem=sp.get("item")||"",about=sp.get("about")||"",ref=sp.get("ref")||"";
   var GONE="No longer available: that older direct link is no longer available. Add a Ready to Order print to your Quote Bag from the Shop, or describe what you need below for a custom quote.";
@@ -763,6 +775,7 @@ html body #menu .navl .navopt:hover{background:rgba(255,255,255,.08)!important}
       fill("Licensed premium model (Cinderwing3D)","Premium model: "+hit.name+" (Design by "+hit.designer_name+", printed by Granite Belt 3D under licence). Preferred size and colours: ");
     }).catch(function(){say("We could not check that premium model just now. Reload this page when you are back online, or type its name below.")});
   }else if(qItem==="Custom Photo to 3D Print"){
+    dropOldNote();
     fill("I'll send photos and sizes","Custom Photo to 3D Print. What is in the photo, and the size you want: ");
   }else if(qItem||about==="premium"){
     say(GONE);
