@@ -16,20 +16,21 @@
     "preorder.html",
     "concrete.html",
     "laser.html",
-    "app.html"
+    "app.html",
+    "privacy.html"
   ],
   "minimum": {
-    "files": 6000,
+    "files": 1084,
     "textFiles": 25,
     "links": 600,
-    "pages": 11
+    "pages": 12
   },
   "publicPhoneNumbers": {},
   "scriptFolders": {},
   "unusedScripts": {},
   "knownMissing": {},
   "offlineList": {
-    "minimum": 0
+    "minimum": 35
   },
   "hashRoutes": {
     "shop.html": {
@@ -68,10 +69,10 @@
         11
       ],
       "removedId": "gone",
-      "sheet": "m/cat/s{n}.webp",
+      "sheet": "m/cat/c{n}.webp",
       "perSheet": 48,
       "columns": 8,
-      "minimum": 20000
+      "minimum": 894
     },
     {
       "file": "data/curated_top.json",
@@ -85,7 +86,7 @@
         "p"
       ],
       "picture": "i",
-      "minimum": 5000
+      "minimum": 897
     },
     {
       "file": "data/curated_p1.json",
@@ -115,10 +116,10 @@
         "section"
       ],
       "slot": "sprite_idx",
-      "sheet": "m/pm/s{n}.webp",
+      "sheet": "m/pm/c{n}.webp",
       "perSheet": 48,
       "columns": 8,
-      "minimum": 300
+      "minimum": 47
     }
   ],
   "catalogueTotals": [
